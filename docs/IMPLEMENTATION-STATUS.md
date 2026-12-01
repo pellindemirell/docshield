@@ -6,18 +6,38 @@ Durumlar: TODO, IN_PROGRESS, PASS, BLOCKED. PASS yalnız gerçekleşmiş kabul k
 
 | Faz | Durum | Kanıt / komut | Test sayısı | Commit | Açık risk / sonraki adım |
 |---|---|---|---|---|---|
-| P01 Başlangıç | PASS | Private repo tarayıcıda oluşturuldu; `git push -u origin main` exit 0 | 0 | cc31279 | https://github.com/pellindemirell/docshield ; eklenti Issues erişimi 404, yerel takip |
+| P01 Başlangıç | PASS | Private repo ve origin doğrulandı; push exit 0 | 0 | cc31279 | [Issue 1](https://github.com/pellindemirell/docshield/issues/1) tamamlandı |
 | P02 Ortam/OCR | PASS | Python 3.13.14; pip install exit 0; gerçek OCR 44 token; tur+eng | Smoke 1 | 57a9526 | Tesseract 5.5.3.20260724, proje içi portable; Linux/Cloud ayrıca doğrulanacak |
-| P03 Kapsam/gizlilik | PASS | compileall exit 0; backend fail-closed modu unit test edildi | Unit grubunda | 060d755 | Mimari/gizlilik belgeleri mevcut |
-| P04 Sentetik veri | PASS | generate_samples.py exit 0: 40 belge, 5 public; manifest doğrulandı | 7 | Commit hazırlanıyor | Font OFL-1.1; gerçek veri yok |
-| P05 Görüntü doğrulama | PASS | pytest tests/unit exit 0 | İlgili testler unit grubunda | Commit hazırlanıyor | Bozuk/limit/alpha/EXIF/animasyon/bomb testleri |
-| P06 OCR/eşleme | IN_PROGRESS | Gerçek OCR çalıştı; split-token eşleme unit testleri geçiyor | İlgili testler unit grubunda | Commit hazırlanıyor | Fixture OCR entegrasyonu tamamlanacak |
-| P07 Dedektörler | IN_PROGRESS | pytest tests/unit: 79 passed, exit 0 | Unit toplamı 79 | Commit hazırlanıyor | Gerçek OCR IBAN karakter karışıklığı inceleniyor |
-| P08 UI/düzenleyici | IN_PROGRESS | Gerçek tarayıcıda render doğrulandı | Browser E2E hazırlanıyor | — | JSON float/int aktarımı düzeltildi; tekrar test gerekli |
-| P09 PNG redaksiyon | IN_PROGRESS | Piksel/metadata/onay unit testleri geçiyor | Unit toplamı içinde | — | Gerçek indirme E2E hazırlanıyor |
-| P10 Test/ölçüm/CI | IN_PROGRESS | 79 unit geçti, exit 0; ilk tur 1 fail düzeltildi | 79 | — | Holdout ve CI sırada |
-| P11 Canlı demo | TODO | — | — | — | Deploy onayı ve bağımsız cihaz doğrulaması gerekli |
-| P12 Sürüm/portföy | TODO | — | — | — | Lisans, public yayın ve release onayı gerekli |
+| P03 Kapsam/gizlilik | PASS | Fail-closed backend ve AppTest; compileall exit 0 | 93 test içinde | 060d755 | [Issue 3](https://github.com/pellindemirell/docshield/issues/3) tamamlandı |
+| P04 Sentetik veri | PASS | generate_samples.py exit 0: 40 belge, 5 public; manifest/geometri doğrulandı | 8 | b3aa681 | [Issue 4](https://github.com/pellindemirell/docshield/issues/4); Noto OFL-1.1; gerçek veri yok |
+| P05 Görüntü doğrulama | PASS | Bozuk/limit/alpha/EXIF/animasyon/bomb/allowlist testleri | 93 test içinde | b8bbf06 | [Issue 5](https://github.com/pellindemirell/docshield/issues/5) tamamlandı |
+| P06 OCR/eşleme | PASS | Gerçek Tesseract tur+eng, EXIF fixture ve geçici dosya temizliği testleri geçti | 2 gerçek OCR entegrasyonu + eşleme unit testleri | 949619d | [Issue 6](https://github.com/pellindemirell/docshield/issues/6) tamamlandı |
+| P07 Dedektörler | PASS | Checksum, sınır/negatif/parçalı alan ve OCR IBAN belirsizliği testleri geçti | 93 test içinde | bc8d293 | [Issue 7](https://github.com/pellindemirell/docshield/issues/7); aidiyet doğrulanmaz |
+| P08 UI/düzenleyici | PASS | Gerçek Chromium: çiz/sil/taşı/resize/sayısal düzenle; belge/revizyon, yeniden analiz, mobil zoom, yerel upload, OCR hatası | 3 E2E | e372d60 | [Issue 8](https://github.com/pellindemirell/docshield/issues/8) tamamlandı |
+| P09 PNG redaksiyon | PASS | İndirilen PNG tüm pikseller karşılaştırıldı; metadata ve onay iptali doğrulandı | Unit + gerçek indirme E2E | 9a463e8 | [Issue 9](https://github.com/pellindemirell/docshield/issues/9) tamamlandı |
+| P10 Test/ölçüm/CI | PASS | pytest: 93 passed, exit 0; pip check exit 0; Linux verify succeeded; evaluate.py exit 0 | 93 yerel; 20 holdout belge | 122ccfd | [Issue 10](https://github.com/pellindemirell/docshield/issues/10); [CI](https://github.com/pellindemirell/docshield/actions/runs/46689330020) başarılı |
+| P11 Canlı demo | BLOCKED | Deploy ayarları/yönergesi hazır; canlı yayın yapılmadı | Yerel demo güvenliği E2E geçti | b2c4cf8 | [Issue 11](https://github.com/pellindemirell/docshield/issues/11) açık: kullanıcı deploy onayı, platform erişimi, ikinci cihaz gerekli |
+| P12 Sürüm/portföy | BLOCKED | README, 3 gerçek ekran görüntüsü, 1200×630 sosyal görsel hazır | Görseller incelendi | 87498d2 | [Issue 12](https://github.com/pellindemirell/docshield/issues/12) açık: lisans/tag/release onayı ve gerçek ekran kaydı henüz yok |
+
+P02 kaydı: [Issue 2](https://github.com/pellindemirell/docshield/issues/2) tamamlandı. GitHub eklentisi yeni repoda 404 verdiği için 12 faz kaydı yetkili tarayıcı oturumunda oluşturuldu; yinelenen issue yok.
+
+## Son doğrulama ve ölçümler
+
+- Kaynak sürümü: `87498d27653cd25ee16b86307cf449e5b1f84e17`; sonraki rapor commit'leri yalnız belgeleri günceller.
+- `python -m pytest -q --tb=short --basetemp artifacts/validated-tests`: **93 passed in 43.89s**, exit **0**. Bu komut gerçek tur+eng Tesseract ve Chromium'u çalıştırdı; OCR yerine sahte sonuç konmadı. Mock timeout testi ayrı bir hata-akışı testidir.
+- `python -m pip check`: No broken requirements found, exit **0**. `node --check src/ui/editor_assets/editor.js` ve `compileall`: exit **0**.
+- Linux GitHub Actions: [run 46689330020](https://github.com/pellindemirell/docshield/actions/runs/46689330020), commit `87498d2`, verify **succeeded**, 2m 22s. Apt OCR kurulumu, pip kurulumu, unit/integration/Chromium ve holdout adımları başarılı; hiçbir zorunlu adım continue-on-error değil.
+- `python scripts/evaluate.py`: exit **0**, 20 holdout belge, 59 TP / 2 FP / 13 FN; precision **%96,72**, recall **%81,94**, F1 **%88,72**. Hassas piksel kapsaması **%83,89**; fazla kapatılan alan oranı **%24,77**. OCR hatası 0. p50 **0,427 sn**, p95 **0,503 sn**. Detaylar EVALUATION.md / evaluation.json.
+- Bilinen yanlış negatifler: EXIF'siz 90° dönük grupta 8, çok satırlı e-posta grubunda 2, bulanık grupta 2, düşük çözünürlükte 1. Bunlar küçük sentetik set sonuçlarıdır; insan incelemesi zorunlu.
+- `python scripts/create_social_preview.py`: exit **0**; gerçek uygulama ekranıyla 1200×630 görsel üretildi ve görsel olarak incelendi. Video üretilmedi; çekim adımları RELEASE.md içinde.
+
+## Geliştirme sırasında düzeltilen hatalar
+
+İlk unit turunda yabancı ülke kodundan yerel telefon kuyruğu yakalanması düzeltildi. Gerçek tarayıcı testleriyle bileşen durum/trigger ayrımı, kayıt sonrası kontrol durumları, ekran koordinatı yuvarlaması, aynı adlı örnek seçimi ve analiz düğmesinin yenilenmesi düzeltildi. Başarısız turlar PASS sayılmadı; yukarıdaki son grup tamamı yeşildir.
+
+## Yayın durumu ve sonraki adım
+
+Repo **Private** ve `main` branch'inde. Public repo, LICENSE, v0.1.0 tag/GitHub release ve canlı demo oluşturulmadı. Kullanıcıdan MIT lisansı ve yalnız sentetik demo deploy'u için ayrı karar istendi. Kaynak görünürlüğü kendiliğinden değiştirilmeyecek. Platform hesabı/yetkisi veya ikinci cihaz doğrulaması olmadan P11 PASS yapılmayacak.
 
 ## Ortam
 

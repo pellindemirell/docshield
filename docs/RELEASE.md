@@ -17,9 +17,9 @@ OCR'nin tespit ettiği her aday gerçek veri değildir. Tüm hassas alanlar bulu
 
 ## Yayın kapıları
 
-- [ ] Son kaynak commit'i üzerinde tüm yerel testler başarılı, sonuç ve exit code kaydedilmiş.
-- [ ] Uzak GitHub Actions sonucu ayrıca doğrulanmış.
-- [ ] Gerçek OCR holdout raporu ve bilinen yanlış negatifler incelenmiş.
+- [x] Son kaynak commit'i üzerinde 93 yerel test başarılı; pytest exit 0.
+- [x] Uzak GitHub Actions sonucu ayrıca doğrulanmış: run 46689330020, verify succeeded (2m 22s).
+- [x] Gerçek OCR holdout raporu ve bilinen yanlış negatifler kaydedilmiş; 59 TP, 2 FP, 13 FN.
 - [ ] Kullanıcı proje lisansını seçmiş; LICENSE ancak bundan sonra eklenmiş.
 - [ ] Kullanıcı canlı demo deploy'unu ve erişim kitlesini onaylamış.
 - [ ] Public repo gerekiyorsa bunun için ayrı açık onay alınmış; private tercih kendiliğinden değiştirilmemiş.

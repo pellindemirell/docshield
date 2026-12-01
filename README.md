@@ -96,6 +96,8 @@ Tesseract PATH'te değilse önce ortam değişkenini tanımlayın. Portable orta
 
 [Ölçüm raporu](docs/EVALUATION.md) sabit 20 belgeli sentetik holdout'ta gerçek OCR sonuçlarını içerir; bunlar gerçek belge performansı değildir. Tür eşitliği ve union IoU ≥ 0.5 ile bire bir eşleme; precision/recall/F1, piksel kapsaması, fazla kapatılan alan ve p50/p95 süreleri raporlanır. Henüz doğrulanmamış uzak CI başarısı iddia edilmez.
 
+1 Aralık 2026 doğrulaması: **93 yerel test geçti** (gerçek OCR ve 3 Chromium E2E dahil). [Linux CI çalışması](https://github.com/pellindemirell/docshield/actions/runs/46689330020) başarılı. Windows sentetik holdout: precision **%96,72**, recall **%81,94**, F1 **%88,72**, piksel kapsaması **%83,89**; **13 FN** ve **2 FP**. Bu rakamlar gerçek belge garantisi değildir; kalite grupları ve yanlış negatifler raporda yer alır.
+
 ## Mimari ve gizlilik
 
 ```mermaid
