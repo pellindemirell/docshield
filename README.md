@@ -14,6 +14,8 @@ PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adayların
 
 ![Veilnexa inceleme stüdyosu](assets/screenshots/02-review-editor.png)
 
+[Ana ekran](assets/screenshots/01-sample-selection.png) · [Önce/sonra](assets/screenshots/03-before-after.png) · [43,92 sn gerçek aday videosu](assets/promo/veilnexa-demo.mp4) · [1200×630 kapak](assets/social-preview.png). [Release açıklaması](docs/RELEASE-NOTES-v0.1.0.md) ve [TR/EN LinkedIn taslakları](docs/MARKETING.md) incelemeye hazır; yayımlanmadı.
+
 ## Ne yapar?
 
 - PNG/JPEG doğrulama: en fazla 10 MiB, 12 milyon piksel, 6000 px kenar. EXIF yön düzeltme; şeffaflığı beyaz zeminle birleştirme.
@@ -110,7 +112,7 @@ Tesseract PATH'te değilse önce ortam değişkenini tanımlayın. Portable orta
 
 2 Aralık aday kalite kapısı: **125 test geçti**, hata/başarısız/atlanan yok; mevcut93 ve32 yeni test. [Geliştirme deneyleri](docs/benchmarks/development-ablation-initial.md), [aday seçimi](docs/benchmarks/development-chosen.md), [veri protokolü](data/recall-v1/PROTOCOL.md). 36 geliştirme ve108 yeni değerlendirme belgesinin şablon aileleri ayrıldı ve hash'leri optimizasyondan önce kilitlendi. Geliştirme skorları bağımsız başarı olarak sunulmaz; eski20 belge ve docs/evaluation.json tarihsel baseline olarak korunur.
 
-Nihai bağımsız karşılaştırma, aday kaynak hash'leri dondurulduktan sonra tek kez yapılır. Aynı-kind union IoU>=0.5 eşlemesi, TP/FP/FN, tür/kalite grupları, hassas piksel kapsaması, fazla sansür, P50/P95 ve örneklenmiş süreç ağacı belleği raporlanır. Referans: i7-13700H,31,7GiB RAM, Windows/Python3.13.14, OMP_THREAD_LIMIT=1. Gerçek belgeler ve farklı cihazlar için hız/başarı garantisi yoktur.
+Nihai bağımsız karşılaştırma, aday kaynak hash'leri dondurulduktan sonra tek kez yapılır. Tür eşitliği ve union IoU>=0.5 eşlemesi, TP/FP/FN, tür/kalite grupları, hassas piksel kapsaması, fazla sansür, P50/P95 ve örneklenmiş süreç ağacı belleği raporlanır. Referans: i7-13700H, 31,7 GiB RAM, Windows/Python 3.13.14, OMP_THREAD_LIMIT=1. Gerçek belgeler ve farklı cihazlar için hız/başarı garantisi yoktur.
 
 **Tek seferlik bağımsız sonuç — 108 yeni sentetik belge:**
 

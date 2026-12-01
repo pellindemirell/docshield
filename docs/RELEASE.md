@@ -50,32 +50,12 @@ Güncel resmî kaynaklar 1 Aralık 2026'da kontrol edildi: [bağımlılıklar](h
 
 ## Ekran kaydı ve portföy
 
-`assets/screenshots` altındaki görseller gerçek Chromium oturumundan, yalnız sentetik belgelerle üretilir. Sosyal önizleme hedefi 1200×630'dur. Görüntülerde hesap bildirimi, token, kişisel dosya yolu veya gerçek belge bulunmamalıdır.
+Gerçek Chromium aday oturumundan üç ekran `assets/screenshots` içinde, aynı şablondaki 1200×630 kapak `assets/social-preview.png` içinde güncellendi. UI/CSS/logo tasarımı değiştirilmedi.
 
-30–45 saniyelik gerçek ekran kaydı planı:
+**Gerçek aday videosu:** `assets/promo/veilnexa-demo.mp4`, **43,92 saniye**, H.264, 1440×1000, Türkçe altyazı, ses yok. Ayrı altyazı `assets/promo/veilnexa-demo.tr.srt`. Sentetik örnek seçimi, gerçek OCR, çiz/taşı/resize/sil, kullanıcı onayı, önce/sonra ve gerçek PNG indirme gösterilir. İlk/çıktı kareleri görsel olarak incelendi. Altyazıdaki ölçümler dondurulmuş 108 belgeye aittir; mevcut main demosu ile yeni adayın henüz ayrı olduğu açıkça belirtilir. Bu bir maket değildir; hiçbir sosyal platforma gönderilmedi.
 
-1. 0–5 sn: Veilnexa ve paylaşım öncesi hassas veri problemi.
-2. 5–15 sn: sentetik örneği aç ve Analiz et.
-3. 15–25 sn: bir adayı sil, yeni kutu çiz, taşı ve boyutlandır.
-4. 25–35 sn: inceleme onayı, önce/sonra, PNG indir.
-5. 35–45 sn: yalnız doğrulanmış GitHub/demo bağlantıları ve rapordan bir sentetik ölçüm.
+## GitHub Release ve LinkedIn taslakları
 
-Gerçek yerel Veilnexa oturumundan **43,8 saniyelik** kayıt hazırlandı: `artifacts/veilnexa-demo.mp4` (H.264, 1440×1000, ses yok, Türkçe altyazı görüntüye işlendi). Ayrı altyazı: `artifacts/veilnexa-demo.tr.srt`. Örnek seçimi, gerçek OCR, kutu çizme/taşıma/boyutlandırma/silme, inceleme onayı, kalıcı PNG sansürü ve indirme gösterilir. Kayıt sentetik belge kullanır; son karede canlı demonun henüz yayımlanmadığı belirtilir. İlk ekran ve sansürlü çıktı kareleri incelendi. Video yerel, Git dışında tutulan bir teslimdir; yüklenmedi veya yayımlanmadı. `assets/screenshots` ve sosyal önizleme yeni markayla yenilendi; mevcut tasarım korundu.
-
-## LinkedIn — kullanıcı paylaşım taslağı
-
-Bu taslak yayımlanmadı. Yayın beklerken canlı demo iddiası içermez; paylaşımı kullanıcı yapar.
-
-> Veilnexa — Privacy Beyond the Surface.
->
-> Intelligent Sensitive Data Redaction Studio: belge ve ekran görüntülerindeki hassas alanları paylaşmadan önce kullanıcı incelemesiyle kalıcı olarak sansürleyen projem. Önceki adı DocShield; aynı işlevsellik ve tasarım yeni marka adıyla devam ediyor.
->
-> Türkçe/İngilizce Tesseract OCR, T.C. kimlik/TR IBAN/telefon/e-posta adayları, elle düzenlenen kutular ve metadata taşımayan PNG çıktısı.
->
-> 93 otomatik test geçti. Sabit 20 belgeli sentetik holdout'ta precision %96,72, recall %81,94, F1 %88,72; 13 kaçırılan alan ve 2 yanlış pozitif var. Bunlar gerçek belge performansı değildir; insan incelemesi gerekir. Demo modu yalnız kurgu örnekleri kabul eder.
->
-> GitHub: https://github.com/pellindemirell/veilnexa · Canlı demo ve v0.1.0 release yayını şu anda beklemede.
->
-> #Python #SoftwareDevelopment #DataPrivacy #ComputerVision
-
-İlk paylaşım gerçek kısa videoyla yapılır. Kullanıcı isterse gönderiyi profil Öne Çıkanlar bölümüne ekler. Sonraki içerik konusu OCR token koordinatları veya metadata kontrolü olabilir. İlk 7 gün yalnız anonim platform istatistikleri ve gönüllü geri bildirimler izlenir; kullanıcı verisi takip eden tracker eklenmez. OpenSource etiketi yalnız uygun proje lisansı ve public repo olduğunda kullanılır.
+- [v0.1.0 Release açıklaması](RELEASE-NOTES-v0.1.0.md): incelemeye hazır; tag veya Release oluşturulmadı.
+- [Türkçe ve İngilizce LinkedIn metinleri](MARKETING.md): gerçek sayılar, sınırlar, aday branch bağlantısı ve mevcut main demo ayrımıyla hazır; paylaşılmadı.
+- Son yayın kararı için main merge, aday canlı güncelleme, runtime farkı ve release/final lansman kapıları açık tutulur. Link veya yayın başarısı uydurulmaz.
