@@ -24,3 +24,7 @@ Kaynak marka denetimi PASS: app.py başlığı/sloganı/PNG adı, src/ui/styles.
 ## Faz 3 — Issue management
 
 GitHub bağlayıcısının issue yazma isteği 403, gh oturumu geçersiz olduğundan mevcut yetkili GitHub tarayıcı oturumu kullanıldı. #11 ve #12 açıklamaları mevcut Public repo, bulunan canlı URL, eski canlı wordmark, gerçek yerel video ve onay kapılarıyla güncellendi; ikisi de OPEN. Benzer issue bulunmadıktan sonra [#13 — Improve OCR recall to 95–98% with independent validation](https://github.com/pellindemirell/veilnexa/issues/13) oluşturuldu; baseline, sabit bağımsız set, hedefler, ablation ve koordinat kabul kriterleri açıkça kaydedildi. Hiçbir issue kapatılmadı. Baseline regresyon: **93 passed in 40.28s**, gerçek OCR/Chromium dahil.
+
+## Faz 5 ön koşulu — veri kilidi
+
+Faz 4 optimizasyonundan önce `data/recall-v1` içinde 36 geliştirme / 108 bağımsız değerlendirme belgesi ve hash kilidi üretildi. Şablon aileleri ayrık; dokuz kalite grubu ve negatifler var. Üretici lock üzerine yazmayı reddediyor; tüm 144 görüntü hash'i ve aile ayrımı doğrulandı. Mevcut sample manifesti, 20 holdout belge ve benchmark raporu aynen korundu. Final değerlendirme henüz açılmadı. Protokol: data/recall-v1/PROTOCOL.md.
