@@ -44,3 +44,24 @@ Bağımsız set açılmadan önce **125 test geçti, 60,78 sn; failure/error/ski
 Dev Container Python3.13 olarak eşitlendi; sabitlenmemiş ikinci Streamlit kurulumu, genel apt upgrade ve CORS/XSRF kapatma bayrakları kaldırıldı. Var olan kullanıcı commit'i tarihte korunuyor. Container'ın kendisi bu makinede çalıştırılmadı; Python3.13 Windows ve Linux CI ayrı doğrulanır. Cloud sürümüne dokunan değişiklik yapılmadı.
 
 Kullanıcı mevcut main için reboot'u açıkça onayladı. Aynı Cloud uygulaması/URL yeniden başlatıldı; **Veilnexa wordmark artık doğru**. Loglarda `veilnexa/main/app.py`, tur+eng apt kurulumu, Python3.14.10 ve platformun PyArrow26.0.1→24.0.0 değişikliği doğrulandı. Recall branch'i Cloud'a bağlanmadı. Bu runtime farklılığı giderilmiş gibi gösterilmez; anonim işlevsel test ayrıca kaydedilecek.
+
+## Faz 5 — tek seferlik bağımsız benchmark
+
+Kaynak/dependency26 dosya hash'i ve aday seçimi b53db50 commit'iyle sabitlendikten sonra108 evaluation belge açıldı. Final testten sonra algoritma veya parametre değiştirilmedi. Eski ve yeni pipeline aynı koşullarda, sırayı belge bazında değiştirerek ölçüldü. Dosyalar: docs/benchmarks/independent-recall-v1.json/.md; veri açılış kaydı: data/recall-v1/evaluation-opened.json.
+
+| Ölçüm | Aynı108 belgede baseline | Dondurulmuş aday |
+|---|---:|---:|
+| TP / FP / FN | 302 / 4 / 82 | 384 / 0 / 0 |
+| Precision | %98,69 | %100 |
+| Recall | %78,65 | %100 |
+| F1 | %87,54 | %100 |
+| Hassas piksel kapsaması | %76,08 | %99,90 |
+| Fazla sansür / kapatılan alan | %18,59 | %21,04 |
+| P50 analiz | 0,387 sn | 1,415 sn |
+| P95 analiz | 0,572 sn | 2,920 sn |
+| Örneklenmiş süreç ağacı RSS | 158,4 MiB | 173,3 MiB |
+| OCR hatası | 0 | 0 |
+
+Minimum ve ideal recall, precision/F1, kapsama ve referans P95 hedefleri bu tek sentetik karşılaştırmada sağlandı. P95 sınırına yalnız yaklaşık80ms pay vardır; genel cihaz/Cloud hız garantisi değildir. Fazla sansür ve gecikme arttı. Tek font/sınırlı şablon çeşitliliği, programatik sentetik veri ve IoU0.5 ölçütü gerçek belge genellemesini kanıtlamaz; insan incelemesi zorunlu. Tür/kalite bazında tüm sonuçlar ve örneklenmiş bellek yöntemi rapordadır. Orijinal20 belge ile tarihsel59/2/13 sonucu değiştirilmedi.
+
+Freeze bütünlüğü için ek test sonradan eklendi: iki veri/hash testi0,88sn içinde geçti (biri125-test turunda zaten vardı). Böylece126 farklı otomatik kontrol vardır; bütün126'nın Linux çalışması ayrıca izlenir. Ölçümden sonra kaynak değişikliği benchmark'ı sessizce geçersiz kılamaz.
