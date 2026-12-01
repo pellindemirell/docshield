@@ -1,0 +1,2865 @@
+{
+  "split": "development",
+  "commit": "15eff97020bedc526846857c4d91146a8babaac7",
+  "environment": {
+    "python": "3.13.14",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel Core i7-13700H",
+    "logical_cpus": 20,
+    "ram_gib": 31.7,
+    "tesseract": {
+      "version": "5.5.3.20260724",
+      "languages": [
+        "eng",
+        "tur"
+      ]
+    },
+    "OMP_THREAD_LIMIT": "1",
+    "memory_method": "10ms sampled process-tree RSS"
+  },
+  "scoring": "unchanged scripts.evaluate.score: same-kind union IoU>=0.5, one-to-one",
+  "manifest_sha256": "0903b745e2ae7fe5000e4c7af7442380e106356be6b038909ac9a98091e08db2",
+  "profiles": {
+    "baseline": {
+      "documents": 36,
+      "overall": {
+        "tp": 95,
+        "fp": 3,
+        "fn": 33,
+        "precision": 0.9693877551020408,
+        "recall": 0.7421875,
+        "f1": 0.8407079646017699
+      },
+      "by_kind": {
+        "tckn": {
+          "tp": 28,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333
+        },
+        "iban_tr": {
+          "tp": 19,
+          "fp": 3,
+          "fn": 13,
+          "precision": 0.8636363636363636,
+          "recall": 0.59375,
+          "f1": 0.7037037037037037
+        },
+        "phone_tr": {
+          "tp": 28,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333
+        },
+        "email": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692307692307693
+        }
+      },
+      "by_quality": {
+        "normal": {
+          "documents": 4,
+          "tp": 14,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333333333333333,
+          "p50_seconds": 0.38791314999980386,
+          "p95_seconds": 0.40260485499989046
+        },
+        "rotated": {
+          "documents": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "p50_seconds": 0.5942951499996525,
+          "p95_seconds": 0.6040828550002516
+        },
+        "skewed": {
+          "documents": 4,
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.967741935483871,
+          "p50_seconds": 0.3446533499995894,
+          "p95_seconds": 0.3524014699999952
+        },
+        "blurred": {
+          "documents": 4,
+          "tp": 14,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "p50_seconds": 0.35323979999975563,
+          "p95_seconds": 0.3826091399999768
+        },
+        "low_resolution": {
+          "documents": 4,
+          "tp": 14,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9333333333333333,
+          "recall": 0.875,
+          "f1": 0.9032258064516129,
+          "p50_seconds": 0.2872912000002543,
+          "p95_seconds": 0.31723084500044935
+        },
+        "low_contrast": {
+          "documents": 4,
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.967741935483871,
+          "p50_seconds": 0.4023352999997769,
+          "p95_seconds": 0.4238080600003286
+        },
+        "jpeg": {
+          "documents": 4,
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.967741935483871,
+          "p50_seconds": 0.38005894999969314,
+          "p95_seconds": 0.39739351499952136
+        },
+        "multiline": {
+          "documents": 4,
+          "tp": 8,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "p50_seconds": 0.34194985000021916,
+          "p95_seconds": 0.3529712500000642
+        },
+        "negative": {
+          "documents": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "p50_seconds": 0.342930100000558,
+          "p95_seconds": 0.35958161500016106
+        }
+      },
+      "geometry": {
+        "expected_pixels": 1027169,
+        "covered_pixels": 709861,
+        "redacted_pixels": 911293,
+        "excess_pixels": 201432,
+        "coverage": 0.6910849139722869,
+        "excess_fraction": 0.22103977535216446
+      },
+      "p50_seconds": 0.3540574500002549,
+      "p95_seconds": 0.5935264749998623,
+      "sampled_peak_tree_rss_bytes": 158822400,
+      "ocr_errors": 0,
+      "records": [
+        {
+          "id": "development-000",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 17476,
+            "redacted_pixels": 22722,
+            "excess_pixels": 5246
+          },
+          "seconds": 0.34778499999993073,
+          "peak_rss": 155344896,
+          "ocr_error": false
+        },
+        {
+          "id": "development-001",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.5958324999992328,
+          "peak_rss": 153292800,
+          "ocr_error": false
+        },
+        {
+          "id": "development-002",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 47715,
+            "covered_pixels": 41706,
+            "redacted_pixels": 46092,
+            "excess_pixels": 4386
+          },
+          "seconds": 0.33158430000003136,
+          "peak_rss": 153812992,
+          "ocr_error": false
+        },
+        {
+          "id": "development-003",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 40828,
+            "excess_pixels": 10880
+          },
+          "seconds": 0.3382838999996238,
+          "peak_rss": 154599424,
+          "ocr_error": false
+        },
+        {
+          "id": "development-004",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 6393,
+            "covered_pixels": 6117,
+            "redacted_pixels": 13990,
+            "excess_pixels": 7873
+          },
+          "seconds": 0.2742425999995248,
+          "peak_rss": 139833344,
+          "ocr_error": false
+        },
+        {
+          "id": "development-005",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 18688,
+            "redacted_pixels": 24212,
+            "excess_pixels": 5524
+          },
+          "seconds": 0.39789959999961866,
+          "peak_rss": 156356608,
+          "ocr_error": false
+        },
+        {
+          "id": "development-006",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 18748,
+            "redacted_pixels": 24372,
+            "excess_pixels": 5624
+          },
+          "seconds": 0.37249249999968015,
+          "peak_rss": 156143616,
+          "ocr_error": false
+        },
+        {
+          "id": "development-007",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29808,
+            "covered_pixels": 8296,
+            "redacted_pixels": 10658,
+            "excess_pixels": 2362
+          },
+          "seconds": 0.3331065000002127,
+          "peak_rss": 156463104,
+          "ocr_error": false
+        },
+        {
+          "id": "development-008",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.3360909000002721,
+          "peak_rss": 156434432,
+          "ocr_error": false
+        },
+        {
+          "id": "development-009",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33269,
+            "redacted_pixels": 41707,
+            "excess_pixels": 8438
+          },
+          "seconds": 0.3777351999997336,
+          "peak_rss": 157093888,
+          "ocr_error": false
+        },
+        {
+          "id": "development-010",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.412782899999911,
+          "peak_rss": 157560832,
+          "ocr_error": false
+        },
+        {
+          "id": "development-011",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 62238,
+            "covered_pixels": 35218,
+            "redacted_pixels": 38498,
+            "excess_pixels": 3280
+          },
+          "seconds": 0.34291489999941405,
+          "peak_rss": 154148864,
+          "ocr_error": false
+        },
+        {
+          "id": "development-012",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33269,
+            "redacted_pixels": 53533,
+            "excess_pixels": 20264
+          },
+          "seconds": 0.34647399999994377,
+          "peak_rss": 156291072,
+          "ocr_error": false
+        },
+        {
+          "id": "development-013",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 7301,
+            "covered_pixels": 6976,
+            "redacted_pixels": 10434,
+            "excess_pixels": 3458
+          },
+          "seconds": 0.3217872000004718,
+          "peak_rss": 140541952,
+          "ocr_error": false
+        },
+        {
+          "id": "development-014",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33185,
+            "redacted_pixels": 41604,
+            "excess_pixels": 8419
+          },
+          "seconds": 0.40677099999993516,
+          "peak_rss": 156446720,
+          "ocr_error": false
+        },
+        {
+          "id": "development-015",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33269,
+            "redacted_pixels": 41742,
+            "excess_pixels": 8473
+          },
+          "seconds": 0.39911729999948875,
+          "peak_rss": 157458432,
+          "ocr_error": false
+        },
+        {
+          "id": "development-016",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 33101,
+            "covered_pixels": 10973,
+            "redacted_pixels": 13844,
+            "excess_pixels": 2871
+          },
+          "seconds": 0.34736720000000787,
+          "peak_rss": 157143040,
+          "ocr_error": false
+        },
+        {
+          "id": "development-017",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.3613132000000405,
+          "peak_rss": 157302784,
+          "ocr_error": false
+        },
+        {
+          "id": "development-018",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 35005,
+            "redacted_pixels": 43655,
+            "excess_pixels": 8650
+          },
+          "seconds": 0.40340139999989333,
+          "peak_rss": 157761536,
+          "ocr_error": false
+        },
+        {
+          "id": "development-019",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.6055388000004314,
+          "peak_rss": 154304512,
+          "ocr_error": false
+        },
+        {
+          "id": "development-020",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 73140,
+            "covered_pixels": 61488,
+            "redacted_pixels": 65552,
+            "excess_pixels": 4064
+          },
+          "seconds": 0.34639179999976477,
+          "peak_rss": 154447872,
+          "ocr_error": false
+        },
+        {
+          "id": "development-021",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 34961,
+            "redacted_pixels": 59939,
+            "excess_pixels": 24978
+          },
+          "seconds": 0.3600055999995675,
+          "peak_rss": 156954624,
+          "ocr_error": false
+        },
+        {
+          "id": "development-022",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 7664,
+            "covered_pixels": 5222,
+            "redacted_pixels": 7702,
+            "excess_pixels": 2480
+          },
+          "seconds": 0.2831709000001865,
+          "peak_rss": 140701696,
+          "ocr_error": false
+        },
+        {
+          "id": "development-023",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 34939,
+            "redacted_pixels": 43515,
+            "excess_pixels": 8576
+          },
+          "seconds": 0.42681460000039806,
+          "peak_rss": 157847552,
+          "ocr_error": false
+        },
+        {
+          "id": "development-024",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 33466,
+            "redacted_pixels": 41741,
+            "excess_pixels": 8275
+          },
+          "seconds": 0.38762539999970613,
+          "peak_rss": 157016064,
+          "ocr_error": false
+        },
+        {
+          "id": "development-025",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 34829,
+            "covered_pixels": 11431,
+            "redacted_pixels": 14367,
+            "excess_pixels": 2936
+          },
+          "seconds": 0.33653250000043045,
+          "peak_rss": 157716480,
+          "ocr_error": false
+        },
+        {
+          "id": "development-026",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.34976930000084394,
+          "peak_rss": 157913088,
+          "ocr_error": false
+        },
+        {
+          "id": "development-027",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 18748,
+            "redacted_pixels": 24372,
+            "excess_pixels": 5624
+          },
+          "seconds": 0.39809109999987413,
+          "peak_rss": 158478336,
+          "ocr_error": false
+        },
+        {
+          "id": "development-028",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.5927578000000722,
+          "peak_rss": 155856896,
+          "ocr_error": false
+        },
+        {
+          "id": "development-029",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 47929,
+            "covered_pixels": 41934,
+            "redacted_pixels": 47307,
+            "excess_pixels": 5373
+          },
+          "seconds": 0.3534620000000359,
+          "peak_rss": 156221440,
+          "ocr_error": false
+        },
+        {
+          "id": "development-030",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 40828,
+            "excess_pixels": 10880
+          },
+          "seconds": 0.38659800000004907,
+          "peak_rss": 157065216,
+          "ocr_error": false
+        },
+        {
+          "id": "development-031",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 6393,
+            "covered_pixels": 6117,
+            "redacted_pixels": 9661,
+            "excess_pixels": 3544
+          },
+          "seconds": 0.2914115000003221,
+          "peak_rss": 140980224,
+          "ocr_error": false
+        },
+        {
+          "id": "development-032",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 38066,
+            "excess_pixels": 8118
+          },
+          "seconds": 0.39161540000077366,
+          "peak_rss": 158519296,
+          "ocr_error": false
+        },
+        {
+          "id": "development-033",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 38014,
+            "excess_pixels": 8066
+          },
+          "seconds": 0.3541547000004357,
+          "peak_rss": 158212096,
+          "ocr_error": false
+        },
+        {
+          "id": "development-034",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "areas": {
+            "expected_pixels": 29808,
+            "covered_pixels": 9568,
+            "redacted_pixels": 12338,
+            "excess_pixels": 2770
+          },
+          "seconds": 0.3539602000000741,
+          "peak_rss": 158822400,
+          "ocr_error": false
+        },
+        {
+          "id": "development-035",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 0.29926199999954406,
+          "peak_rss": 158715904,
+          "ocr_error": false
+        }
+      ]
+    },
+    "selected": {
+      "documents": 36,
+      "overall": {
+        "tp": 122,
+        "fp": 6,
+        "fn": 6,
+        "precision": 0.953125,
+        "recall": 0.953125,
+        "f1": 0.953125
+      },
+      "by_kind": {
+        "tckn": {
+          "tp": 28,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "iban_tr": {
+          "tp": 30,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9375,
+          "recall": 0.9375,
+          "f1": 0.9375
+        },
+        "phone_tr": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "email": {
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "by_quality": {
+        "normal": {
+          "documents": 4,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "p50_seconds": 1.1935646499996437,
+          "p95_seconds": 1.2665578899996945
+        },
+        "rotated": {
+          "documents": 4,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "p50_seconds": 2.4590579000005164,
+          "p95_seconds": 2.6658498650000637
+        },
+        "skewed": {
+          "documents": 4,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "p50_seconds": 1.6766229999998359,
+          "p95_seconds": 1.6811113549998935
+        },
+        "blurred": {
+          "documents": 4,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "p50_seconds": 1.3363361999995504,
+          "p95_seconds": 1.7489502349998927
+        },
+        "low_resolution": {
+          "documents": 4,
+          "tp": 10,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1": 0.625,
+          "p50_seconds": 1.2717035000000578,
+          "p95_seconds": 1.4446665799993752
+        },
+        "low_contrast": {
+          "documents": 4,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "p50_seconds": 1.2429220000003625,
+          "p95_seconds": 1.3698975650005194
+        },
+        "jpeg": {
+          "documents": 4,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "p50_seconds": 1.2679948499999227,
+          "p95_seconds": 1.361816099999669
+        },
+        "multiline": {
+          "documents": 4,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "p50_seconds": 1.1872099999995953,
+          "p95_seconds": 1.3925609799999619
+        },
+        "negative": {
+          "documents": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "p50_seconds": 1.1956923500001722,
+          "p95_seconds": 1.2575160450000566
+        }
+      },
+      "geometry": {
+        "expected_pixels": 1027169,
+        "covered_pixels": 1000333,
+        "redacted_pixels": 1456133,
+        "excess_pixels": 455800,
+        "coverage": 0.9738738221266413,
+        "excess_fraction": 0.3130208572980627
+      },
+      "p50_seconds": 1.270823400000154,
+      "p95_seconds": 2.373737550000442,
+      "sampled_peak_tree_rss_bytes": 169799680,
+      "ocr_errors": 0,
+      "records": [
+        {
+          "id": "development-000",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 43798,
+            "excess_pixels": 13850
+          },
+          "seconds": 0.9944955999999365,
+          "peak_rss": 156729344,
+          "ocr_error": false
+        },
+        {
+          "id": "development-001",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29924,
+            "redacted_pixels": 43658,
+            "excess_pixels": 13734
+          },
+          "seconds": 2.2884172000003673,
+          "peak_rss": 166723584,
+          "ocr_error": false
+        },
+        {
+          "id": "development-002",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 47715,
+            "covered_pixels": 42340,
+            "redacted_pixels": 55968,
+            "excess_pixels": 13628
+          },
+          "seconds": 1.6769987999996374,
+          "peak_rss": 161394688,
+          "ocr_error": false
+        },
+        {
+          "id": "development-003",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 48028,
+            "excess_pixels": 18080
+          },
+          "seconds": 1.1458759999995891,
+          "peak_rss": 156704768,
+          "ocr_error": false
+        },
+        {
+          "id": "development-004",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 6393,
+            "covered_pixels": 6393,
+            "redacted_pixels": 12426,
+            "excess_pixels": 6033
+          },
+          "seconds": 1.39229400000022,
+          "peak_rss": 155099136,
+          "ocr_error": false
+        },
+        {
+          "id": "development-005",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29928,
+            "redacted_pixels": 43618,
+            "excess_pixels": 13690
+          },
+          "seconds": 1.2701357000005373,
+          "peak_rss": 157147136,
+          "ocr_error": false
+        },
+        {
+          "id": "development-006",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 45695,
+            "excess_pixels": 15747
+          },
+          "seconds": 1.2544815999999628,
+          "peak_rss": 158162944,
+          "ocr_error": false
+        },
+        {
+          "id": "development-007",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29808,
+            "covered_pixels": 29808,
+            "redacted_pixels": 43974,
+            "excess_pixels": 14166
+          },
+          "seconds": 1.2163144999994984,
+          "peak_rss": 157495296,
+          "ocr_error": false
+        },
+        {
+          "id": "development-008",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 1.1361090000000331,
+          "peak_rss": 157294592,
+          "ocr_error": false
+        },
+        {
+          "id": "development-009",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33269,
+            "redacted_pixels": 47809,
+            "excess_pixels": 14540
+          },
+          "seconds": 1.148639600000024,
+          "peak_rss": 158134272,
+          "ocr_error": false
+        },
+        {
+          "id": "development-010",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33269,
+            "redacted_pixels": 47778,
+            "excess_pixels": 14509
+          },
+          "seconds": 2.6296986000006655,
+          "peak_rss": 167264256,
+          "ocr_error": false
+        },
+        {
+          "id": "development-011",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 62238,
+            "covered_pixels": 59587,
+            "redacted_pixels": 75610,
+            "excess_pixels": 16023
+          },
+          "seconds": 1.6483651999997164,
+          "peak_rss": 162689024,
+          "ocr_error": false
+        },
+        {
+          "id": "development-012",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33269,
+            "redacted_pixels": 53004,
+            "excess_pixels": 19735
+          },
+          "seconds": 1.3510948999992252,
+          "peak_rss": 157302784,
+          "ocr_error": false
+        },
+        {
+          "id": "development-013",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 7301,
+            "covered_pixels": 7301,
+            "redacted_pixels": 13762,
+            "excess_pixels": 6461
+          },
+          "seconds": 1.1511129999998957,
+          "peak_rss": 155176960,
+          "ocr_error": false
+        },
+        {
+          "id": "development-014",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33227,
+            "redacted_pixels": 47620,
+            "excess_pixels": 14393
+          },
+          "seconds": 1.2157083000001876,
+          "peak_rss": 157863936,
+          "ocr_error": false
+        },
+        {
+          "id": "development-015",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33269,
+            "covered_pixels": 33269,
+            "redacted_pixels": 50771,
+            "excess_pixels": 17502
+          },
+          "seconds": 1.3759880999996312,
+          "peak_rss": 158732288,
+          "ocr_error": false
+        },
+        {
+          "id": "development-016",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 33101,
+            "covered_pixels": 33101,
+            "redacted_pixels": 47947,
+            "excess_pixels": 14846
+          },
+          "seconds": 1.1581054999996923,
+          "peak_rss": 158375936,
+          "ocr_error": false
+        },
+        {
+          "id": "development-017",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 1.2579114000000118,
+          "peak_rss": 158318592,
+          "ocr_error": false
+        },
+        {
+          "id": "development-018",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 35005,
+            "redacted_pixels": 49771,
+            "excess_pixels": 14766
+          },
+          "seconds": 1.2715110999997705,
+          "peak_rss": 158666752,
+          "ocr_error": false
+        },
+        {
+          "id": "development-019",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 35005,
+            "redacted_pixels": 49771,
+            "excess_pixels": 14766
+          },
+          "seconds": 1.2792247000006682,
+          "peak_rss": 167596032,
+          "ocr_error": false
+        },
+        {
+          "id": "development-020",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 73140,
+            "covered_pixels": 62756,
+            "redacted_pixels": 77474,
+            "excess_pixels": 14718
+          },
+          "seconds": 1.6818370999999388,
+          "peak_rss": 163119104,
+          "ocr_error": false
+        },
+        {
+          "id": "development-021",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 33547,
+            "redacted_pixels": 52366,
+            "excess_pixels": 18819
+          },
+          "seconds": 1.8191600000000108,
+          "peak_rss": 158248960,
+          "ocr_error": false
+        },
+        {
+          "id": "development-022",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 7664,
+            "covered_pixels": 7664,
+            "redacted_pixels": 13984,
+            "excess_pixels": 6320
+          },
+          "seconds": 1.4539087999992262,
+          "peak_rss": 156213248,
+          "ocr_error": false
+        },
+        {
+          "id": "development-023",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 34983,
+            "redacted_pixels": 49611,
+            "excess_pixels": 14628
+          },
+          "seconds": 1.2128947000001062,
+          "peak_rss": 158474240,
+          "ocr_error": false
+        },
+        {
+          "id": "development-024",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 35005,
+            "covered_pixels": 33520,
+            "redacted_pixels": 48853,
+            "excess_pixels": 15333
+          },
+          "seconds": 1.2006318000003375,
+          "peak_rss": 158527488,
+          "ocr_error": false
+        },
+        {
+          "id": "development-025",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 34829,
+            "covered_pixels": 34829,
+            "redacted_pixels": 50019,
+            "excess_pixels": 15190
+          },
+          "seconds": 1.1331137999995917,
+          "peak_rss": 158875648,
+          "ocr_error": false
+        },
+        {
+          "id": "development-026",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 1.2552757000003112,
+          "peak_rss": 159178752,
+          "ocr_error": false
+        },
+        {
+          "id": "development-027",
+          "group": "normal",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 47452,
+            "excess_pixels": 17504
+          },
+          "seconds": 1.2384896999992634,
+          "peak_rss": 159555584,
+          "ocr_error": false
+        },
+        {
+          "id": "development-028",
+          "group": "rotated",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 43798,
+            "excess_pixels": 13850
+          },
+          "seconds": 2.6722294999999576,
+          "peak_rss": 169799680,
+          "ocr_error": false
+        },
+        {
+          "id": "development-029",
+          "group": "skewed",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 47929,
+            "covered_pixels": 42554,
+            "redacted_pixels": 57548,
+            "excess_pixels": 14994
+          },
+          "seconds": 1.6762472000000344,
+          "peak_rss": 164265984,
+          "ocr_error": false
+        },
+        {
+          "id": "development-030",
+          "group": "blurred",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 48028,
+            "excess_pixels": 18080
+          },
+          "seconds": 1.3215774999998757,
+          "peak_rss": 158830592,
+          "ocr_error": false
+        },
+        {
+          "id": "development-031",
+          "group": "low_resolution",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 6393,
+            "covered_pixels": 6393,
+            "redacted_pixels": 12809,
+            "excess_pixels": 6416
+          },
+          "seconds": 1.1410445999999865,
+          "peak_rss": 155914240,
+          "ocr_error": false
+        },
+        {
+          "id": "development-032",
+          "group": "low_contrast",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 43798,
+            "excess_pixels": 13850
+          },
+          "seconds": 1.3875026000005164,
+          "peak_rss": 159965184,
+          "ocr_error": false
+        },
+        {
+          "id": "development-033",
+          "group": "jpeg",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29948,
+            "covered_pixels": 29948,
+            "redacted_pixels": 45219,
+            "excess_pixels": 15271
+          },
+          "seconds": 1.2815080999998827,
+          "peak_rss": 160415744,
+          "ocr_error": false
+        },
+        {
+          "id": "development-034",
+          "group": "multiline",
+          "counts": {
+            "tckn": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 29808,
+            "covered_pixels": 29808,
+            "redacted_pixels": 44166,
+            "excess_pixels": 14358
+          },
+          "seconds": 1.4236633000000438,
+          "peak_rss": 159899648,
+          "ocr_error": false
+        },
+        {
+          "id": "development-035",
+          "group": "negative",
+          "counts": {
+            "tckn": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "iban_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "phone_tr": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "email": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "areas": {
+            "expected_pixels": 0,
+            "covered_pixels": 0,
+            "redacted_pixels": 0,
+            "excess_pixels": 0
+          },
+          "seconds": 1.133495000000039,
+          "peak_rss": 160096256,
+          "ocr_error": false
+        }
+      ]
+    }
+  },
+  "development_note": "Rejected: added2 original-pixel margin hurt IoU matching."
+}

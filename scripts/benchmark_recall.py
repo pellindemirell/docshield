@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from scripts.evaluate import KINDS, percentile, ratios, score
 from src.detectors.pipeline import detect
-from src.high_recall import analyze, fuse
+from src.high_recall import analyze, analyze_document, fuse
 from src.image_io import load_image
 from src.ocr import extract_tokens
 from src.runtime import OcrError, runtime_info
@@ -51,6 +51,7 @@ def verify_data():
 
 def run_profile(image, profile):
     if profile=="baseline": return detect(extract_tokens(image),*image.size)
+    if profile=="selected": return analyze_document(image)
     options=PROFILES[profile]
     result=analyze(image,**options)
     if profile=="multipass":

@@ -28,3 +28,11 @@ GitHub bağlayıcısının issue yazma isteği 403, gh oturumu geçersiz olduğu
 ## Faz 5 ön koşulu — veri kilidi
 
 Faz 4 optimizasyonundan önce `data/recall-v1` içinde 36 geliştirme / 108 bağımsız değerlendirme belgesi ve hash kilidi üretildi. Şablon aileleri ayrık; dokuz kalite grubu ve negatifler var. Üretici lock üzerine yazmayı reddediyor; tüm 144 görüntü hash'i ve aile ayrımı doğrulandı. Mevcut sample manifesti, 20 holdout belge ve benchmark raporu aynen korundu. Final değerlendirme henüz açılmadı. Protokol: data/recall-v1/PROTOCOL.md.
+
+## Faz 4 — development deneyleri ve aday seçimi
+
+İlk 12 profilin tüm sonuçları docs/benchmarks/development-ablation-initial.json/.md içinde. Development baseline: TP95/FP3/FN33, recall74,22%. Yön düzeltme86,72%; PSM11 ile96,09%; PSM6+11 ile96,88%. Deskew/büyütme, sparse PSM ve yerel eşikleme tamamlayıcı bulundu. CLAHE ve geniş karakter düzeltmesi seçilen zorunlu akışa alınmadı; geliştirme denemeleri API seçenekleri olarak deney modülünde kalır.
+
+Üç geçiş + küçük kutu önceliği development128/0/0, coverage97,14% verdi. Ek2px koruma deneyi eşleşmeyi122/6/6'ya düşürdü, reddedildi. Son seçim: yön kontrollü PSM6, deskew/upscale PSM11, deskew/upscale yerel eşikleme PSM6; çok satırlı parçalar ve karşılaştırılabilir kutuların union füzyonu. Büyük kutu anlaşmazlığında eşikleme/deskew geometrisi öncelikli; ek koruma payı yok. Tüm geçişler ortak30sn deadline kullanır.
+
+Seçilen development sonucu: **TP128/FP0/FN0; precision/recall/F1 %100; kapsama %99,28; P95 2,268 sn**. Bunlar yalnız ayarlama verisidir, final başarı iddiası değildir. Ara başarılı ve reddedilen deneyler de development-*.json dosyalarında korunmuştur. Uygulamanın yalnız analiz çağrısı aday pipeline'a bağlandı; UI/CSS/editör/girdi allowlist'i/PNG redaksiyon kodu ve MIT aynı. NumPy zaten sabitli2.5.5 sürümünde doğrudan bağımlılık olarak belirtildi; psutil7.2.2 yalnız ölçüm/geliştirme bağımlılığıdır.

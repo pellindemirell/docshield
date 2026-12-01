@@ -140,23 +140,30 @@ def fuse(detections, width, height):
     # Prefer multi-line candidates over their partial same-kind matches.
     for item in sorted(detections,key=lambda d:(-len(d.boxes),d.kind)):
         duplicate=False
-        for existing in results:
+        for index,existing in enumerate(results):
             if item.kind!=existing.kind: continue
             intersection=overlap_area(list(item.boxes),list(existing.boxes))
             minimum=min(union_area(list(item.boxes)),union_area(list(existing.boxes)))
             if minimum and intersection/minimum>=.65:
+                if len(item.boxes)==len(existing.boxes)==1:
+                    areas=[item.boxes[0].area,existing.boxes[0].area]
+                    if max(areas)<=min(areas)*1.35:
+                        results[index]=replace(existing,boxes=(union_box([*existing.boxes,*item.boxes],width,height,0),))
                 duplicate=True
                 break
         if not duplicate:
-            identity=item.kind+":"+":".join(str(b.to_dict()) for b in item.boxes)
-            results.append(replace(item,id=sha256(identity.encode()).hexdigest()[:16]))
-    return sorted(results,key=lambda d:(d.boxes[0].y1,d.boxes[0].x1,d.kind))
+            results.append(item)
+    identified=[]
+    for item in results:
+        identity=item.kind+":"+":".join(str(b.to_dict()) for b in item.boxes)
+        identified.append(replace(item,id=sha256(identity.encode()).hexdigest()[:16]))
+    return sorted(identified,key=lambda d:(d.boxes[0].y1,d.boxes[0].x1,d.kind))
 
 
 def analyze(image, *, psm=6, mode="none", orientation=True, deskew=False, upscale=False,
-            multi=True, correction=False):
+            multi=True, correction=False, _deadline=None):
     runtime_info()
-    deadline=monotonic()+OCR_TIMEOUT
+    deadline=_deadline if _deadline is not None else monotonic()+OCR_TIMEOUT
     gray=ImageOps.autocontrast(image.convert("L"))
     small=gray.copy(); small.thumbnail((400,400))
     ink=np.asarray(small)<160
@@ -171,7 +178,10 @@ def analyze(image, *, psm=6, mode="none", orientation=True, deskew=False, upscal
         scale=2. if upscale and max(turned.size)<1000 else 1.
         processed,matrix=transformed(image,turn,angle,scale)
         processed=preprocess(processed,mode)
-        tokens=read_tokens(processed,psm,deadline-monotonic())
+        remaining=deadline-monotonic()
+        if remaining<=0:
+            raise OcrError("OCR süresi doldu. Alanları elle ekleyebilirsiniz.")
+        tokens=read_tokens(processed,psm,remaining)
         if correction:
             # Only digit-heavy single tokens; never convert arbitrary words or emails.
             repaired=[]
@@ -193,3 +203,14 @@ def analyze(image, *, psm=6, mode="none", orientation=True, deskew=False, upscal
         boxes=tuple(b for box in d.boxes if (b:=inverse_box(box,matrix,image.size)) is not None)
         if boxes: mapped.append(replace(d,boxes=boxes))
     return fuse(mapped,*image.size)
+
+
+def analyze_document(image):
+    """Chosen development candidate; global timeout includes all three OCR passes."""
+    deadline=monotonic()+OCR_TIMEOUT
+    primary=analyze(image,_deadline=deadline)
+    sparse=analyze(image,psm=11,deskew=True,upscale=True,_deadline=deadline)
+    threshold=analyze(image,deskew=True,upscale=True,mode="threshold",_deadline=deadline)
+    # Thresholded/deskewed geometry wins large disagreements; comparable boxes use union.
+    # Multi-line candidates always retain their separate line regions.
+    return fuse([*threshold,*sparse,*primary],*image.size)
