@@ -16,8 +16,8 @@ Durumlar: TODO, IN_PROGRESS, PASS, BLOCKED. PASS yalnız gerçekleşmiş kabul k
 | P08 UI/düzenleyici | PASS | Gerçek Chromium: çiz/sil/taşı/resize/sayısal düzenle; belge/revizyon, yeniden analiz, mobil zoom, yerel upload, OCR hatası | 3 E2E | e372d60 | [Issue 8](https://github.com/pellindemirell/docshield/issues/8) tamamlandı |
 | P09 PNG redaksiyon | PASS | İndirilen PNG tüm pikseller karşılaştırıldı; metadata ve onay iptali doğrulandı | Unit + gerçek indirme E2E | 9a463e8 | [Issue 9](https://github.com/pellindemirell/docshield/issues/9) tamamlandı |
 | P10 Test/ölçüm/CI | PASS | pytest: 93 passed, exit 0; pip check exit 0; Linux verify succeeded; evaluate.py exit 0 | 93 yerel; 20 holdout belge | 122ccfd | [Issue 10](https://github.com/pellindemirell/docshield/issues/10); [CI](https://github.com/pellindemirell/docshield/actions/runs/46689330020) başarılı |
-| P11 Canlı demo | BLOCKED | Deploy ayarları/yönergesi hazır; canlı yayın yapılmadı | Yerel demo güvenliği E2E geçti | b2c4cf8 | [Issue 11](https://github.com/pellindemirell/docshield/issues/11) açık: kullanıcı deploy onayı, platform erişimi, ikinci cihaz gerekli |
-| P12 Sürüm/portföy | BLOCKED | README, 3 gerçek ekran görüntüsü, 1200×630 sosyal görsel hazır | Görseller incelendi | 87498d2 | [Issue 12](https://github.com/pellindemirell/docshield/issues/12) açık: lisans/tag/release onayı ve gerçek ekran kaydı henüz yok |
+| P11 Canlı demo | BLOCKED | Deploy onayı alındı; Cloud giriş ekranına ulaşıldı; canlı yayın yapılmadı | Yerel demo güvenliği E2E geçti | b2c4cf8 | [Issue 11](https://github.com/pellindemirell/docshield/issues/11) açık: kullanıcı Cloud girişi/şart kabulü, platform erişimi ve ikinci cihaz gerekli |
+| P12 Sürüm/portföy | BLOCKED | MIT eklendi; README, 3 gerçek ekran görüntüsü, 1200×630 sosyal görsel hazır | Görseller incelendi | 87498d2; MIT 2fd3a44 | [Issue 12](https://github.com/pellindemirell/docshield/issues/12) açık: tag/release onayı ve gerçek ekran kaydı henüz yok |
 
 P02 kaydı: [Issue 2](https://github.com/pellindemirell/docshield/issues/2) tamamlandı. GitHub eklentisi yeni repoda 404 verdiği için 12 faz kaydı yetkili tarayıcı oturumunda oluşturuldu; yinelenen issue yok.
 
@@ -38,6 +38,10 @@ P02 kaydı: [Issue 2](https://github.com/pellindemirell/docshield/issues/2) tama
 ## Yayın durumu ve sonraki adım
 
 Repo **Private** ve `main` branch'inde. Kullanıcı 1 Aralık 2026'da MIT lisansını ve yalnız sentetik demo deploy'unu açıkça onayladı. LICENSE eklendi. Public repo ve v0.1.0 tag/GitHub release onayı verilmedi; bunlar oluşturulmadı. Platform hesabı/yetkisi, canlı HTTPS ve ikinci cihaz doğrulaması olmadan P11 PASS yapılmayacak. P11'in onay engeli kalktı; platform adımları sürüyor. P12'de lisans engeli kalktı; gerçek kayıt ve release hâlâ bekliyor.
+
+Streamlit Cloud'da `https://share.streamlit.io/` giriş ekranı görüldü. “Continue to sign-in” yanında kullanım şartlarının kabul edildiği bildiriliyor. Hesap girişi ve bu şart kabulü kullanıcıya bırakıldı; butona basılmadı ve yeni GitHub OAuth yetkisi verilmedi. Kullanıcı giriş yapıp kontrolü geri verdiğinde repo/branch/app.py ile deploy sürdürülecek. Bu bir uygulama/test hatası değil, harici hesap adımıdır. Cloud ortamında sistem paketlerinin kurulumu henüz doğrulanmış değildir; Linux CI kurulumu doğrulanmıştır.
+
+P01–P10 GitHub issue'ları tamamlandı olarak kapatıldı; P11–P12 açık bırakıldı. Kullanıcının çalışma klasörüne eklediği `01-docshield.md` ve `DOCSHIELD-CODEX-MASTER.md` dosyaları değiştirilmedi veya izinsiz commit edilmedi.
 
 ## Ortam
 

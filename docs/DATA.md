@@ -6,6 +6,6 @@ Kaynak: `scripts/generate_samples.py`. Seed: 20261201; sürüm: 1. Üretilen 40 
 
 Public TCKN ve IBAN değerleri checksum açısından bilerek geçersizdir; `needs_review` adaylarıdır. E-postalar rezerv `example.org` alanındadır. Telefonlar kurgu etiketiyle sunulur; numaraların atanmadığı iddia edilmez. İzole checksum testleri herhangi bir kişiye/hesaba sorgu göndermez, hesap aidiyeti iddia etmez.
 
-Font: Noto Sans Regular, SIL Open Font License 1.1. Font ve lisans `assets/fonts` altında; kaynak: https://github.com/notofonts/noto-fonts. Fontun Türkçe karakterleri üretimde kullanılır. Proje kodunun lisans kararı font lisansından ayrıdır; kullanıcı kararı beklenir. Sentetik görseller proje içinde test/demo amaçlı üretilmiştir, üçüncü taraf belge içermez.
+Font: Noto Sans Regular, SIL Open Font License 1.1. Font ve lisans `assets/fonts` altında; kaynak: https://github.com/notofonts/noto-fonts. Fontun Türkçe karakterleri üretimde kullanılır. Proje kodu kullanıcı onayıyla MIT lisanslıdır; fontun OFL lisansı ayrı korunur. Sentetik görseller proje içinde test/demo amaçlı üretilmiştir, üçüncü taraf belge içermez.
 
 Yeniden üretim: `.venv/Scripts/python.exe scripts/generate_samples.py`. Aynı font/Pillow sürümü ve seed ile aynı ortamda görüntü/manifest yeniden üretilebilir; rasterizer/platform farkları piksel farkına yol açabilir. 40 örnek gerçek belge performansını temsil etmez. El yazısı, farklı yazı tipleri ve ağır bozulmalar kapsam dışıdır.

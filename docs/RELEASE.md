@@ -2,6 +2,8 @@
 
 **Canlı yayın henüz doğrulanmadı.** Repo Private. Kullanıcı 1 Aralık 2026'da MIT lisansını ve yalnız sentetik örnekli demo deploy'unu onayladı. LICENSE eklendi; platform erişimi ve dağıtım doğrulaması izleniyor. Public repo ve GitHub release onayı verilmedi; tag henüz oluşturulmadı.
 
+Mevcut harici adım: `https://share.streamlit.io/` hesabında giriş. Giriş ekranı kullanım şartlarının kabulünü içerdiğinden kullanıcı bu adımı tamamlamalıdır. Hesap girişi veya yeni GitHub erişim izni otomatik kabul edilmedi. Girişten sonra aşağıdaki repo/branch/app.py ayarları uygulanacak; Private repo korunacak.
+
 ## Changelog
 
 - PNG/JPEG doğrulama, EXIF yönü, opak beyaz zemin ve limitler.
