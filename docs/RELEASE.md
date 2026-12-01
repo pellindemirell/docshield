@@ -23,6 +23,7 @@ OCR'nin tespit ettiği her aday gerçek veri değildir. Tüm hassas alanlar bulu
 
 - [x] Recall adayında125-test tam turu60,78sn, exit0;93 mevcut +32 yeni, gerçek tur+eng OCR ve3 Chromium E2E. Sonradan eklenen freeze kontrolüyle126 farklı test; ek iki veri/hash testi0,88sn geçti.
 - [x] Önceki sürümün uzak GitHub Actions sonucu ayrıca doğrulanmış: run 46689330020, verify succeeded (2m 22s). Marka commit'inin CI sonucu ayrıca kontrol edilir; önceki sonuç yeni commit'in kanıtı değildir.
+- [x] Recall branch Linux CI46751149057:126 passed24,89sn; ac1a0aa CI46751934863 success. Yeni adayın kaynak/dependency freeze kontrolü dahil; [draft PR #14](https://github.com/pellindemirell/veilnexa/pull/14) açık.
 - [x] Gerçek OCR holdout raporu ve bilinen yanlış negatifler kaydedilmiş; 59 TP, 2 FP, 13 FN.
 - [x] Kullanıcı MIT lisansını seçti; LICENSE eklendi.
 - [x] Güncel onay kaydı: Public korunur; mevcut-main reboot onaylandı ve yapıldı. Aday merge/canlı sürüm/release için ayrı onay beklenir.

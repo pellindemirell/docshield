@@ -112,6 +112,8 @@ Tesseract PATH'te değilse önce ortam değişkenini tanımlayın. Portable orta
 
 2 Aralık aday kalite kapısı: **125 test geçti**, hata/başarısız/atlanan yok; mevcut93 ve32 yeni test. [Geliştirme deneyleri](docs/benchmarks/development-ablation-initial.md), [aday seçimi](docs/benchmarks/development-chosen.md), [veri protokolü](data/recall-v1/PROTOCOL.md). 36 geliştirme ve108 yeni değerlendirme belgesinin şablon aileleri ayrıldı ve hash'leri optimizasyondan önce kilitlendi. Geliştirme skorları bağımsız başarı olarak sunulmaz; eski20 belge ve docs/evaluation.json tarihsel baseline olarak korunur.
 
+Ek freeze bütünlüğü testiyle **126 farklı kontrol** vardır; [Linux CI](https://github.com/pellindemirell/veilnexa/actions/runs/46751934863) başarılı. [Draft PR #14](https://github.com/pellindemirell/veilnexa/pull/14), [son denetim ve tüm dosya/commit envanteri](docs/FINAL-AUDIT.md). Henüz main'e merge edilmedi.
+
 Nihai bağımsız karşılaştırma, aday kaynak hash'leri dondurulduktan sonra tek kez yapılır. Tür eşitliği ve union IoU>=0.5 eşlemesi, TP/FP/FN, tür/kalite grupları, hassas piksel kapsaması, fazla sansür, P50/P95 ve örneklenmiş süreç ağacı belleği raporlanır. Referans: i7-13700H, 31,7 GiB RAM, Windows/Python 3.13.14, OMP_THREAD_LIMIT=1. Gerçek belgeler ve farklı cihazlar için hız/başarı garantisi yoktur.
 
 **Tek seferlik bağımsız sonuç — 108 yeni sentetik belge:**

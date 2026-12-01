@@ -1,0 +1,15 @@
+{
+  "tracked_files": 279,
+  "utf8_files_scanned": 89,
+  "patterns": [
+    "private_key",
+    "github_token",
+    "aws_access",
+    "openai_token"
+  ],
+  "findings": [],
+  "history_pattern_findings": [],
+  "sensitive_tracked_names": [],
+  "protected_original_files_verified": 72,
+  "scope": "credential-pattern scan, filename inventory and protected-code/hash review; not a complete security guarantee"
+}
