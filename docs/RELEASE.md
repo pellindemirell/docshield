@@ -1,6 +1,6 @@
 # v0.1.0 sürüm adayı ve yayın yönergesi
 
-**Canlı değil.** Repo private; uygulama geliştirme sürümü. Public paylaşım, proje lisansı, deploy ve GitHub release onayı bekleniyor. Tag henüz oluşturulmadı. Eksik kontroller geçilmiş sayılmaz.
+**Canlı yayın henüz doğrulanmadı.** Repo Private. Kullanıcı 1 Aralık 2026'da MIT lisansını ve yalnız sentetik örnekli demo deploy'unu onayladı. LICENSE eklendi; platform erişimi ve dağıtım doğrulaması izleniyor. Public repo ve GitHub release onayı verilmedi; tag henüz oluşturulmadı.
 
 ## Changelog
 
@@ -20,8 +20,8 @@ OCR'nin tespit ettiği her aday gerçek veri değildir. Tüm hassas alanlar bulu
 - [x] Son kaynak commit'i üzerinde 93 yerel test başarılı; pytest exit 0.
 - [x] Uzak GitHub Actions sonucu ayrıca doğrulanmış: run 46689330020, verify succeeded (2m 22s).
 - [x] Gerçek OCR holdout raporu ve bilinen yanlış negatifler kaydedilmiş; 59 TP, 2 FP, 13 FN.
-- [ ] Kullanıcı proje lisansını seçmiş; LICENSE ancak bundan sonra eklenmiş.
-- [ ] Kullanıcı canlı demo deploy'unu ve erişim kitlesini onaylamış.
+- [x] Kullanıcı MIT lisansını seçti; LICENSE eklendi.
+- [x] Kullanıcı yalnız sentetik örnekli canlı demo deploy'unu, kaynak repo Private kalacak şekilde onayladı.
 - [ ] Public repo gerekiyorsa bunun için ayrı açık onay alınmış; private tercih kendiliğinden değiştirilmemiş.
 - [ ] Cloud'da Python ve apt paketleri gerçekten kurulmuş; `tur` + `eng` doğrulanmış.
 - [ ] Demo uploader içermez; backend örnek allowlist'i çalışır; `DOCSHIELD_MODE=local` bulutta kullanılmaz.

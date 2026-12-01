@@ -37,7 +37,7 @@ P02 kaydı: [Issue 2](https://github.com/pellindemirell/docshield/issues/2) tama
 
 ## Yayın durumu ve sonraki adım
 
-Repo **Private** ve `main` branch'inde. Public repo, LICENSE, v0.1.0 tag/GitHub release ve canlı demo oluşturulmadı. Kullanıcıdan MIT lisansı ve yalnız sentetik demo deploy'u için ayrı karar istendi. Kaynak görünürlüğü kendiliğinden değiştirilmeyecek. Platform hesabı/yetkisi veya ikinci cihaz doğrulaması olmadan P11 PASS yapılmayacak.
+Repo **Private** ve `main` branch'inde. Kullanıcı 1 Aralık 2026'da MIT lisansını ve yalnız sentetik demo deploy'unu açıkça onayladı. LICENSE eklendi. Public repo ve v0.1.0 tag/GitHub release onayı verilmedi; bunlar oluşturulmadı. Platform hesabı/yetkisi, canlı HTTPS ve ikinci cihaz doğrulaması olmadan P11 PASS yapılmayacak. P11'in onay engeli kalktı; platform adımları sürüyor. P12'de lisans engeli kalktı; gerçek kayıt ve release hâlâ bekliyor.
 
 ## Ortam
 

@@ -4,7 +4,7 @@
 
 PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adaylarını OCR ile bulur. Kutuları inceleyin, çizin, taşıyın veya boyutlandırın; onaydan sonra seçilen pikselleri opak siyaha dönüştüren yeni PNG indirin.
 
-**Sürüm adayı: v0.1.0 — henüz canlı yayın yok.** GitHub deposu private. Kaynak kodunun lisans seçimi bekleniyor; şu anda açık kaynak lisansı verilmemiştir.
+**Sürüm adayı: v0.1.0 — henüz canlı yayın doğrulanmadı.** GitHub deposu private. Kaynak kodu kullanıcı onayıyla [MIT lisanslıdır](LICENSE).
 
 ![DocShield inceleme stüdyosu](assets/screenshots/02-review-editor.png)
 
@@ -116,8 +116,8 @@ Görüntüler ve OCR metni global cache'e, uygulama loguna veya kullanıcı veri
 
 ## Yayın ve katkı
 
-Streamlit Community Cloud için `app.py`, `requirements.txt`, `constraints.txt` ve `packages.txt` kökte hazırdır. Canlı demo, public repo, proje lisansı ve release kararı beklenmektedir. Gerçek canlı bağlantı doğrulanana kadar canlı URL eklenmez. Kurulum ve yayın kapıları: [RELEASE.md](docs/RELEASE.md).
+Streamlit Community Cloud için `app.py`, `requirements.txt`, `constraints.txt` ve `packages.txt` kökte hazırdır. Kullanıcı MIT lisansını ve sentetik demo deploy'unu onayladı; dağıtımın tamamlanması ve erişim doğrulaması izleniyor. Repo Private kalır; public repo veya GitHub release onayı verilmedi. Gerçek canlı bağlantı doğrulanana kadar canlı URL eklenmez. Kurulum ve yayın kapıları: [RELEASE.md](docs/RELEASE.md).
 
-Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje için öneri MIT; kullanıcı onaylamadan LICENSE eklenmez. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
+Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje kaynak kodu MIT lisanslıdır; depo görünürlüğü Private kalır. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
 
 Geri bildirim ve test örnekleri yalnız sentetik olmalı; gerçek kimlik, banka, telefon, müşteri belgesi veya secret içeren issue/PR göndermeyin.
