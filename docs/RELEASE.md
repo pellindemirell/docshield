@@ -1,8 +1,10 @@
 # v0.1.0 sürüm adayı ve yayın yönergesi
 
-**Canlı yayın henüz doğrulanmadı.** Repo Private. Kullanıcı 1 Aralık 2026'da MIT lisansını ve yalnız sentetik örnekli demo deploy'unu onayladı. LICENSE eklendi; platform erişimi ve dağıtım doğrulaması izleniyor. Public repo ve GitHub release onayı verilmedi; tag henüz oluşturulmadı.
+**Güncel durum: canlı demo ve release yayını kullanıcı talimatıyla beklemede.** Ürün adı Veilnexa, sloganı **Privacy Beyond the Surface**, açıklaması **Intelligent Sensitive Data Redaction Studio**. Mevcut repo [pellindemirell/veilnexa](https://github.com/pellindemirell/veilnexa) olarak yeniden adlandırıldı; repo kimliği, Git geçmişi, issue kayıtları ve MIT lisansı korundu.
 
-Mevcut harici adım: `https://share.streamlit.io/` hesabında giriş. Giriş ekranı kullanım şartlarının kabulünü içerdiğinden kullanıcı bu adımı tamamlamalıdır. Hesap girişi veya yeni GitHub erişim izni otomatik kabul edilmedi. Girişten sonra aşağıdaki repo/branch/app.py ayarları uygulanacak; Private repo korunacak.
+Repo bu çalışmanın başında Public olarak doğrulandı. Kullanıcıya bildirildikten sonra gelen **“Görünürlüğe dokunma; yayını beklet”** yanıtı gereği görünürlük değiştirilmedi, Cloud deploy'u veya tag/release oluşturulmadı. Önceki deploy ve release onayları şu anda yayın başlatmak için kullanılmıyor. Kullanıcı Cloud girişini tamamladığını bildirdi; canlı ortam kurulumu ve erişim testleri henüz yapılmadı. Aşağıdaki Cloud adımları yalnız gelecekte yayın yeniden istendiğinde uygulanacak yönergedir.
+
+Uzak depoya ayrıca eklenen `.devcontainer/devcontainer.json` kullanıcı commit'i değiştirilmeden korundu. Python 3.11 imajı ve CORS/XSRF kapatma seçenekleri bu kaydın Python 3.13 testleri kapsamında değildir; yayın öncesi ayrı değerlendirilmelidir. `requirements.txt`, `constraints.txt`, `packages.txt` ve `.streamlit/config.toml` marka çalışmasında değiştirilmedi.
 
 ## Changelog
 
@@ -19,12 +21,12 @@ OCR'nin tespit ettiği her aday gerçek veri değildir. Tüm hassas alanlar bulu
 
 ## Yayın kapıları
 
-- [x] Son kaynak commit'i üzerinde 93 yerel test başarılı; pytest exit 0.
-- [x] Uzak GitHub Actions sonucu ayrıca doğrulanmış: run 46689330020, verify succeeded (2m 22s).
+- [x] Veilnexa marka değişikliği üzerinde mevcut 93 yerel test başarılı; 49,62 sn, pytest exit 0; gerçek tur+eng OCR ve 3 Chromium E2E dahil.
+- [x] Önceki sürümün uzak GitHub Actions sonucu ayrıca doğrulanmış: run 46689330020, verify succeeded (2m 22s). Marka commit'inin CI sonucu ayrıca kontrol edilir; önceki sonuç yeni commit'in kanıtı değildir.
 - [x] Gerçek OCR holdout raporu ve bilinen yanlış negatifler kaydedilmiş; 59 TP, 2 FP, 13 FN.
 - [x] Kullanıcı MIT lisansını seçti; LICENSE eklendi.
-- [x] Kullanıcı yalnız sentetik örnekli canlı demo deploy'unu, kaynak repo Private kalacak şekilde onayladı.
-- [ ] Public repo gerekiyorsa bunun için ayrı açık onay alınmış; private tercih kendiliğinden değiştirilmemiş.
+- [x] Son yayın kararı kaydedildi: mevcut Public görünürlüğe dokunulmayacak; demo ve release yayını bekletilecek.
+- [x] İzlenen kaynak ve 15 commit'in metin farkları üzerinde gizli anahtar kalıpları/gizli dosya adları tarandı; eşleşme yok. Bu sınırlı tarama tam güvenlik garantisi değildir; mevcut Public görünürlük bu çalışma tarafından açılmadı.
 - [ ] Cloud'da Python ve apt paketleri gerçekten kurulmuş; `tur` + `eng` doğrulanmış.
 - [ ] Demo uploader içermez; backend örnek allowlist'i çalışır; `DOCSHIELD_MODE=local` bulutta kullanılmaz.
 - [ ] Bağımsız ikinci cihaz/ağda HTTPS, soğuk açılış, analiz, düzenleme, indirme ve mobil görünüm doğrulanmış.
@@ -36,12 +38,12 @@ OCR'nin tespit ettiği her aday gerçek veri değildir. Tüm hassas alanlar bulu
 Güncel resmî kaynaklar 1 Aralık 2026'da kontrol edildi: [bağımlılıklar](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies), [durum/sınırlamalar](https://docs.streamlit.io/deploy/streamlit-community-cloud/status), [deploy](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app).
 
 1. Kullanıcı Streamlit Community Cloud hesabında giriş yapar. Hesap açma, şart kabulü veya geniş GitHub yetkisi istenirse kullanıcı tamamlar.
-2. Private repo erişimi için platformun istediği GitHub yetkileri ve deploy key mekanizmasını kullanıcı inceler; mevcut Private repo tercihi değiştirilmez. Kaynak görünürlüğü ile uygulama erişimini ayrı değerlendirir.
-3. **Create app** alanında repository `pellindemirell/docshield`, branch `main`, main file path `app.py` seçilir.
+2. Platform yeni GitHub yetkileri isterse kullanıcı inceler. Repo görünürlüğüne dokunulmaz. Kaynak görünürlüğü ile uygulama erişimi ayrı değerlendirilir.
+3. **Create app** alanında repository `pellindemirell/veilnexa`, branch `main`, main file path `app.py` seçilir.
 4. Advanced settings içinde Python 3.13 seçeneğinin gerçekten mevcut olduğu doğrulanır. Yerelde bu sürüm doğrulandı; başka sürüme test yapmadan geçilmez.
 5. Ortamda `DOCSHIELD_MODE` tanımlanmaz (varsayılan demo) veya açıkça `demo` kullanılır. `local` hiçbir zaman verilmez. Harici OCR secret/API anahtarı gerekmez.
 6. `requirements.txt`/`constraints.txt` Python paketlerini, `packages.txt` apt sistem paketlerini tanımlar. Build logunda Tesseract ve tur/eng kurulumu doğrulanır. Ücretsiz kaynak sınırları o günkü platform ekranından kontrol edilir; ücretsiz çalışma garanti edilmez.
-7. Kullanıcı deploy'u onayladıktan sonra **Deploy** yapılır. Ücretli plan, domain veya tunnel kullanılmaz.
+7. Kullanıcı yayın bekletme kararını kaldırıp yeniden deploy istediğinde **Deploy** yapılır. Ücretli plan, domain veya tunnel kullanılmaz.
 8. Gerçek HTTPS adresinde örnek seç → analiz → kutu düzenle → onay → PNG indir akışı ikinci cihazda denenir. Ancak bundan sonra canlı URL ve yayın durumu güncellenir.
 
 ## Ekran kaydı ve portföy
@@ -50,25 +52,27 @@ Güncel resmî kaynaklar 1 Aralık 2026'da kontrol edildi: [bağımlılıklar](h
 
 30–45 saniyelik gerçek ekran kaydı planı:
 
-1. 0–5 sn: DocShield ve paylaşım öncesi hassas veri problemi.
+1. 0–5 sn: Veilnexa ve paylaşım öncesi hassas veri problemi.
 2. 5–15 sn: sentetik örneği aç ve Analiz et.
 3. 15–25 sn: bir adayı sil, yeni kutu çiz, taşı ve boyutlandır.
 4. 25–35 sn: inceleme onayı, önce/sonra, PNG indir.
 5. 35–45 sn: yalnız doğrulanmış GitHub/demo bağlantıları ve rapordan bir sentetik ölçüm.
 
-Gerçek ekran kaydı henüz üretilmedi. Maket video, gerçek ürün kaydı olarak sunulmaz. Kullanıcı Windows ekran kayıt aracıyla yalnız uygulama penceresini kaydedip bildirimleri kapatarak bu akışı çekebilir.
+Gerçek yerel Veilnexa oturumundan **43,8 saniyelik** kayıt hazırlandı: `artifacts/veilnexa-demo.mp4` (H.264, 1440×1000, ses yok, Türkçe altyazı görüntüye işlendi). Ayrı altyazı: `artifacts/veilnexa-demo.tr.srt`. Örnek seçimi, gerçek OCR, kutu çizme/taşıma/boyutlandırma/silme, inceleme onayı, kalıcı PNG sansürü ve indirme gösterilir. Kayıt sentetik belge kullanır; son karede canlı demonun henüz yayımlanmadığı belirtilir. İlk ekran ve sansürlü çıktı kareleri incelendi. Video yerel, Git dışında tutulan bir teslimdir; yüklenmedi veya yayımlanmadı. `assets/screenshots` ve sosyal önizleme yeni markayla yenilendi; mevcut tasarım korundu.
 
-## LinkedIn — yayın sonrası kullanıcı taslağı
+## LinkedIn — kullanıcı paylaşım taslağı
 
-Bu metin şu an yayımlanacak bir lansman değildir. Canlı demo doğrulandıktan sonra gerçek bağlantı ve ölçümlerle tamamlanır; paylaşımı kullanıcı yapar.
+Bu taslak yayımlanmadı. Yayın beklerken canlı demo iddiası içermez; paylaşımı kullanıcı yapar.
 
-> DocShield ile belge ve ekran görüntülerindeki hassas alanları, paylaşmadan önce kullanıcı incelemesiyle kalıcı olarak sansürlemek için bir araç geliştirdim.
+> Veilnexa — Privacy Beyond the Surface.
+>
+> Intelligent Sensitive Data Redaction Studio: belge ve ekran görüntülerindeki hassas alanları paylaşmadan önce kullanıcı incelemesiyle kalıcı olarak sansürleyen projem. Önceki adı DocShield; aynı işlevsellik ve tasarım yeni marka adıyla devam ediyor.
 >
 > Türkçe/İngilizce Tesseract OCR, T.C. kimlik/TR IBAN/telefon/e-posta adayları, elle düzenlenen kutular ve metadata taşımayan PNG çıktısı.
 >
-> Testler ve küçük sentetik holdout sonuçları: [docs/EVALUATION.md içindeki doğrulanmış değerler]. Demo yalnız kurgu örnekleri kabul eder; otomatik tespit alan kaçırabilir.
+> 93 otomatik test geçti. Sabit 20 belgeli sentetik holdout'ta precision %96,72, recall %81,94, F1 %88,72; 13 kaçırılan alan ve 2 yanlış pozitif var. Bunlar gerçek belge performansı değildir; insan incelemesi gerekir. Demo modu yalnız kurgu örnekleri kabul eder.
 >
-> Demo: [yalnız doğrulanmış URL] · GitHub: [erişilebilir repo URL]
+> GitHub: https://github.com/pellindemirell/veilnexa · Canlı demo ve v0.1.0 release yayını şu anda beklemede.
 >
 > #Python #SoftwareDevelopment #DataPrivacy #ComputerVision
 

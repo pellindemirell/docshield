@@ -36,7 +36,7 @@ def generate():
         small = ImageFont.truetype(str(FONT), 21)
         heading = ImageFont.truetype(str(FONT), 40)
         draw.rectangle((0, 0, 1200, 12), fill="#087F8C")
-        draw.text((64, 48), "DOCSHIELD / KURGUSAL ÖRNEK", fill="#172B45", font=small)
+        draw.text((64, 48), "VEILNEXA / KURGUSAL ÖRNEK", fill="#172B45", font=small)
         draw.text((64, 105), templates[index // 10], fill="#172B45", font=heading)
         draw.text((64, 178), "Yalnız test içindir. Gerçek kişi veya hesap bilgisi değildir.", fill="#475569", font=small)
         annotations = []
@@ -87,7 +87,7 @@ def generate():
         if variant == "exif":
             exif = Image.Exif()
             exif[274] = 6
-            exif[315] = "DocShield synthetic generator"
+            exif[315] = "Veilnexa synthetic generator"
             image.transpose(Image.Transpose.ROTATE_90).save(destination, quality=94, exif=exif)
         else:
             image.save(destination)

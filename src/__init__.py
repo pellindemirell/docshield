@@ -1,1 +1,1 @@
-"""DocShield image redaction studio."""
+"""Veilnexa image redaction studio."""

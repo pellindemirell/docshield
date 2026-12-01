@@ -155,7 +155,7 @@ def test_full_review_export_and_invalidation(browser, servers, tmp_path):
     with page.expect_download() as download_info:
         download_button.click()
     download = download_info.value
-    assert download.suggested_filename == "docshield-redacted.png"
+    assert download.suggested_filename == "veilnexa-redacted.png"
     path = tmp_path / download.suggested_filename
     download.save_as(path)
     with Image.open(path) as result:

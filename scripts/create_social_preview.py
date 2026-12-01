@@ -19,7 +19,7 @@ def create():
     .tag{{display:inline-block;margin-top:28px;padding:10px 14px;background:#e0f1f2;color:#075d67;font-size:16px;border-radius:5px}}
     .screen{{margin-top:30px;height:490px;border:1px solid #bdcbd8;border-radius:12px;overflow:hidden;background:white;box-shadow:0 12px 36px #172b4514}}
     img{{width:100%;height:100%;object-fit:cover;object-position:center}}
-    </style><main><section><div class="brand">DocShield</div><h1>Paylaşmadan önce,<br>kontrol sizde.</h1><p>Hassas alanları inceleyin.<br>Seçtiğiniz pikselleri kalıcı olarak kapatın.</p><span class="tag">OCR · İnsan incelemesi · Temiz PNG</span></section><section class="screen"><img alt="Gerçek DocShield inceleme stüdyosu; kurgusal belge" src="data:image/png;base64,{screenshot}"></section></main></html>"""
+    </style><main><section><div class="brand">Veilnexa</div><h1>Privacy Beyond<br>the Surface</h1><p>Intelligent Sensitive Data<br>Redaction Studio</p><span class="tag">OCR · İnsan incelemesi · Temiz PNG</span></section><section class="screen"><img alt="Gerçek Veilnexa inceleme stüdyosu; kurgusal belge" src="data:image/png;base64,{screenshot}"></section></main></html>"""
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(viewport={"width":1200,"height":630},device_scale_factor=1)

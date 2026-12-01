@@ -17,4 +17,4 @@ div[data-testid="stButton"] button,div[data-testid="stDownloadButton"] button {m
 </style>
 """
 
-BRAND = """<div class="ds-brand"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2L36 8V24C36 34 29 41 20 46C11 41 4 34 4 24V8Z" fill="#087f8c"/><path d="M13 15H27V19H13ZM13 23H27V27H13ZM13 31H22V35H13Z" fill="white"/></svg><span class="ds-wordmark">DocShield <small>Sensitive Data Redaction Studio</small></span></div>"""
+BRAND = """<div class="ds-brand"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2L36 8V24C36 34 29 41 20 46C11 41 4 34 4 24V8Z" fill="#087f8c"/><path d="M13 15H27V19H13ZM13 23H27V27H13ZM13 31H22V35H13Z" fill="white"/></svg><span class="ds-wordmark">Veilnexa <small>Intelligent Sensitive Data Redaction Studio</small></span></div>"""

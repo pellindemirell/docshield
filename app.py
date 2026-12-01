@@ -10,7 +10,7 @@ from src.ui.editor import render_editor
 from src.ui.styles import BRAND, STYLE
 from src.workflow import DocumentSession
 
-st.set_page_config(page_title="DocShield · Sansür stüdyosu", page_icon="assets/favicon.svg", layout="wide")
+st.set_page_config(page_title="Veilnexa · Intelligent Sensitive Data Redaction Studio", page_icon="assets/favicon.svg", layout="wide")
 st.html(STYLE)
 st.html(BRAND)
 mode = get_mode()
@@ -37,7 +37,7 @@ def open_document(image):
 heading, controls = st.columns([5, 1])
 with heading:
     st.html(f'<span class="ds-mode">{"Demo · yalnız kurgu örnekler" if mode == "demo" else "Yerel · bu bilgisayarda"}</span>')
-    st.html('<div class="ds-title">Paylaşmadan önce, kontrol sizde.</div><p class="ds-subtitle">Hassas alanları bulun, kutuları gözden geçirin ve seçtiğiniz alanları kalıcı olarak kapatan yeni bir PNG indirin.</p>')
+    st.html('<div class="ds-title">Privacy Beyond the Surface</div><p class="ds-subtitle">Hassas alanları bulun, kutuları gözden geçirin ve seçtiğiniz alanları kalıcı olarak kapatan yeni bir PNG indirin.</p>')
 with controls:
     st.button("Temizle", on_click=clear_document, width="stretch")
 st.html('<div class="ds-steps">Belge seç &nbsp; / &nbsp; Analiz et &nbsp; / &nbsp; İncele ve düzenle &nbsp; / &nbsp; Onayla ve indir</div>')
@@ -113,7 +113,7 @@ if document is not None:
         with after:
             st.markdown("**Sonra · indirilecek gerçek PNG**")
             st.image(document.output, width="stretch")
-        st.download_button("PNG indir", data=document.output, file_name="docshield-redacted.png",
+        st.download_button("PNG indir", data=document.output, file_name="veilnexa-redacted.png",
                            mime="image/png", type="primary", on_click="ignore")
 else:
     st.info("Örneği seçip açın. Gerçek belgeler için README’deki yerel çalışma adımlarını izleyin.")

@@ -1,12 +1,14 @@
-# DocShield
+# Veilnexa
 
-**Hassas bilgileri paylaşmadan önce kontrol sizde.** Türkçe odaklı, insan incelemeli görüntü sansürleme stüdyosu.
+**Privacy Beyond the Surface**
+
+Intelligent Sensitive Data Redaction Studio — Türkçe odaklı, insan incelemeli görüntü sansürleme stüdyosu.
 
 PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adaylarını OCR ile bulur. Kutuları inceleyin, çizin, taşıyın veya boyutlandırın; onaydan sonra seçilen pikselleri opak siyaha dönüştüren yeni PNG indirin.
 
-**Sürüm adayı: v0.1.0 — henüz canlı yayın doğrulanmadı.** GitHub deposu private. Kaynak kodu kullanıcı onayıyla [MIT lisanslıdır](LICENSE).
+**Sürüm adayı: v0.1.0 — canlı demo ve release yayını beklemede.** Mevcut [GitHub deposu](https://github.com/pellindemirell/veilnexa) Public olarak gözlendi; kullanıcının son talimatıyla görünürlüğüne dokunulmadı. Kaynak kodu kullanıcı onayıyla [MIT lisanslıdır](LICENSE).
 
-![DocShield inceleme stüdyosu](assets/screenshots/02-review-editor.png)
+![Veilnexa inceleme stüdyosu](assets/screenshots/02-review-editor.png)
 
 ## Ne yapar?
 
@@ -34,14 +36,14 @@ PDF, video, yüz tanıma, NER, el yazısı garantisi, hesaplar ve abonelikler bu
 Doğrulanan geliştirme ortamı: Python **3.13.14**, Streamlit **1.67.0**, Pillow **13.0.0**, pytesseract **0.3.13**, Tesseract **5.5.3.20260724**. Tam paket sürümleri `constraints.txt` içindedir. `py` launcher bu makinede Python bulamadığından `python` kullanıldı.
 
 ```powershell
-git clone https://github.com/pellindemirell/docshield.git
-cd docshield
+git clone https://github.com/pellindemirell/veilnexa.git
+cd veilnexa
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
 ```
 
-Private repoyu klonlamak için GitHub erişiminiz olmalıdır. Tesseract ve Türkçe/İngilizce dil paketlerini [resmî Windows yönergesine](https://tesseract-ocr.github.io/tessdoc/Installation.html#windows) göre ayrıca kurun. İhtiyaç varsa yalnız terminal oturumunda yolu tanımlayın:
+Tesseract ve Türkçe/İngilizce dil paketlerini [resmî Windows yönergesine](https://tesseract-ocr.github.io/tessdoc/Installation.html#windows) göre ayrıca kurun. İhtiyaç varsa yalnız terminal oturumunda yolu tanımlayın:
 
 ```powershell
 $env:DOCSHIELD_TESSERACT_CMD = 'C:\Program Files\Tesseract-OCR\tesseract.exe'
@@ -116,8 +118,8 @@ Görüntüler ve OCR metni global cache'e, uygulama loguna veya kullanıcı veri
 
 ## Yayın ve katkı
 
-Streamlit Community Cloud için `app.py`, `requirements.txt`, `constraints.txt` ve `packages.txt` kökte hazırdır. Kullanıcı MIT lisansını ve sentetik demo deploy'unu onayladı; dağıtımın tamamlanması ve erişim doğrulaması izleniyor. Repo Private kalır; public repo veya GitHub release onayı verilmedi. Gerçek canlı bağlantı doğrulanana kadar canlı URL eklenmez. Kurulum ve yayın kapıları: [RELEASE.md](docs/RELEASE.md).
+Streamlit Community Cloud için `app.py`, `requirements.txt`, `constraints.txt` ve `packages.txt` kökte hazırdır. Kullanıcı daha önce sentetik demo deploy'unu ve v0.1.0 release oluşturulmasını onayladı; son talimatı **“Görünürlüğe dokunma; yayını beklet”** olduğundan ikisi de bekletiliyor. Mevcut repo yeniden oluşturulmadan `veilnexa` olarak adlandırıldı; görünürlük değiştirilmedi. Doğrulanmış canlı demo adresi yoktur. Kurulum ve yayın kapıları: [RELEASE.md](docs/RELEASE.md).
 
-Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje kaynak kodu MIT lisanslıdır; depo görünürlüğü Private kalır. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
+Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje kaynak kodu MIT lisanslıdır; mevcut LICENSE ve tarihsel telif satırı korundu. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
 
 Geri bildirim ve test örnekleri yalnız sentetik olmalı; gerçek kimlik, banka, telefon, müşteri belgesi veya secret içeren issue/PR göndermeyin.

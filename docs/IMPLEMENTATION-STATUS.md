@@ -1,6 +1,8 @@
-# DocShield uygulama durumu
+# Veilnexa uygulama durumu
 
 Hedef: v0.1.0. Tarih: 1 Aralık 2026. Yerel branch: `main`.
+
+**Güncel marka ve yayın kararı:** Veilnexa; mevcut repo Public olarak gözlendi ve kullanıcının “Görünürlüğe dokunma; yayını beklet” talimatıyla görünürlüğü değiştirilmedi. Canlı demo ve release yayını bekliyor. Aşağıdaki P01–P12 tablosu ve önceki doğrulama/onay kayıtları tarihsel kayıttır; güncel ek rapor dosyanın sonundadır.
 
 Durumlar: TODO, IN_PROGRESS, PASS, BLOCKED. PASS yalnız gerçekleşmiş kabul koşulları içindir. Uzak CI ile yerel sonuçlar ayrı izlenir. GitHub Issues mevcut olmadığında bu dosya yerel kayıt olarak kullanılır.
 
@@ -53,3 +55,19 @@ P01–P10 GitHub issue'ları tamamlandı olarak kapatıldı; P11–P12 açık b�
 - `git push -u origin main` exit 0; Git credential manager mevcut erişimi kullandı. Yeni parola/token alınmadı.
 - Tesseract conda-forge Windows paketi bulunamadı. Resmî Windows dağıtımı ve 7-Zip MSI dosya çıkarımıyla yalnız `.tools` altında portable ortam hazırlandı; sistem kurulumu yapılmadı. `TESSDATA_PREFIX` göreli ASCII yolu, Türkçe çalışma dizininde native dosya yolu hatasını önler.
 - Streamlit AppTest sandbox içinde bekledi; yükseltilmiş yerel çalıştırmada exit 0, exception yok. Önizleme sadece loopback üzerinde.
+
+## Veilnexa marka değişikliği — 1–2 Aralık 2026
+
+- Başlangıç commit'i `864608acf34cec7c7fc3185c8a574fb4def935f1`; izlenen dosyalarda başlangıç diff'i boştu. Kullanıcıya ait iki izlenmeyen Markdown dosyası değiştirilmedi ve commit kapsamına alınmadı. P01–P10 yeniden uygulanmadı.
+- Mevcut repo silinmeden `docshield` → `veilnexa` olarak yeniden adlandırıldı. GitHub repo kimliği **1479507942** aynı; önceki 15 commit ve 12 issue korundu. Yeni adres ve origin: `https://github.com/pellindemirell/veilnexa.git`.
+- Repo görünürlüğü işlem öncesinde **Public** idi. Kullanıcı bunu öğrendikten sonra görünürlüğe dokunulmamasını ve yayının bekletilmesini istedi. Görünürlük değiştirilmedi; Cloud deploy'u, tag veya release oluşturulmadı. Kullanıcı Cloud girişini tamamladığını bildirmiş olsa da canlı HTTPS, canlı tur+eng OCR, canlı demo yükleme engeli ve canlı PNG indirme doğrulanmış değildir. P11 tamamlanmış sayılmaz.
+- Başlık, marka metni, tarayıcı başlığı, ürün açıklaması ve indirilen PNG adı Veilnexa olarak güncellendi. Slogan **Privacy Beyond the Surface**, açıklama **Intelligent Sensitive Data Redaction Studio**. Teknik `DOCSHIELD_*` ortam değişkenleri, çalışan modül/fonksiyon/bileşen tanımlayıcıları korundu.
+- Altı değişen Python dosyasının AST karşılaştırması yalnız metin sabitlerinin değiştiğini doğruladı. UI CSS'i ve logo SVG simgesi aynı; favicon aynı. Backend/OCR/dedektör/redaksiyon/editör kodu, bağımlılık ve Cloud ayarları, MIT LICENSE, veri manifesti ve sabit değerlendirme raporları dahil 30 korunan dosya başlangıç SHA-256 değerleriyle aynı.
+- 40 sentetik görsel yalnız başlık marka metni için yeniden üretildi; anotasyonlar ve manifest değişmedi. Mevcut üç gerçek uygulama ekran görüntüsü ile aynı şablondaki 1200×630 sosyal görsel yeni marka metniyle yenilendi. Testlerde yalnız indirme dosya adı beklentisi güncellendi; test silinmedi veya devre dışı bırakılmadı.
+- `python -m pytest -q --tb=short --junitxml=artifacts/branding-tests.xml --basetemp artifacts/branding-pytest`: **93 passed in 49.62s**, exit **0**. Gerçek tur+eng OCR, hassas veri tespiti, kutu düzenleme, demo allowlist/yükleme engeli ve indirilen PNG pikselleri/metadata testleri dahil. `pip check`: exit **0**, bozuk bağımlılık yok. Python **3.13.14**; requirements/constraints/packages dosyaları değiştirilmedi.
+- Uygulama `127.0.0.1:8501` üzerinde başlatıldı; gerçek tarayıcıda Veilnexa, slogan, açıklama ve sentetik demo ekranı görsel olarak doğrulandı. Cloud ortamı için başarı iddiası yok.
+- İzlenen 105 dosyanın okunabilir metinlerinde ve önceki 15 commit'in metin farklarında özel anahtar/servis tokenı kalıpları ve gizli dosya adları tarandı; eşleşme **0**. Bu sınırlı tarama genel güvenlik garantisi değildir. Ayrıntılı yerel rapor: `artifacts/branding-security-review.json`.
+- P12 yerel materyalleri hazırlandı: gerçek uygulamadan **43,8 sn** H.264 video `artifacts/veilnexa-demo.mp4`, Türkçe altyazı `artifacts/veilnexa-demo.tr.srt`, yenilenmiş ekranlar/sosyal görsel ve RELEASE.md içinde LinkedIn taslağı. Video yalnız sentetik belge kullanır, yerel tutulur; hiçbir platformda yayımlanmadı. Release ve canlı demo beklediği için P12 tamamlanmış sayılmaz.
+- Marka commit'inden sonra [GitHub Actions](https://github.com/pellindemirell/veilnexa/actions/workflows/ci.yml) ayrıca kontrol edilir; önceki yeşil CI sonucu yeni commit için kanıt sayılmaz. Commit sonrası doğrulanmış sonuç teslim raporunda verilir.
+- Tarihsel DocShield geliştirme kayıtları, eski commit/issue bağlantıları, MIT telif satırı ve sabit performans sonuçları korunmuştur. Uzak depoda eski adla görülen geçmiş referanslar marka değişikliği için yeniden yazılmadı.
+- Push öncesinde uzak depoya kullanıcı tarafından `7277a740db21cebb0fa8d757f6db18c34137d671` (`Added Dev Container Folder`) eklendiği görüldü. Bu commit ve `.devcontainer/devcontainer.json` aynen korundu; tek marka commit'i onun üzerine yerleştirildi. Yeni dosyada gizli anahtar görülmedi; ancak Python 3.11 imajı, sabitlenmemiş ek Streamlit kurulumu ve CORS/XSRF korumalarını kapatan Codespaces başlatma seçenekleri içeriyor. Bu yapılandırma marka değişikliğinin parçası değildir, Python 3.13 doğrulamasına dahil değildir ve Cloud yayın yapılandırması olarak doğrulanmamıştır. Marka kapsamında değiştirilmedi; yayın yeniden ele alındığında ayrıca incelenmelidir.

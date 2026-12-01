@@ -1,4 +1,4 @@
-name: DocShield checks
+name: Veilnexa checks
 
 on:
   push:
