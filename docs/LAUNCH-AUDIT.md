@@ -36,3 +36,11 @@ Faz 4 optimizasyonundan önce `data/recall-v1` içinde 36 geliştirme / 108 bağ
 Üç geçiş + küçük kutu önceliği development128/0/0, coverage97,14% verdi. Ek2px koruma deneyi eşleşmeyi122/6/6'ya düşürdü, reddedildi. Son seçim: yön kontrollü PSM6, deskew/upscale PSM11, deskew/upscale yerel eşikleme PSM6; çok satırlı parçalar ve karşılaştırılabilir kutuların union füzyonu. Büyük kutu anlaşmazlığında eşikleme/deskew geometrisi öncelikli; ek koruma payı yok. Tüm geçişler ortak30sn deadline kullanır.
 
 Seçilen development sonucu: **TP128/FP0/FN0; precision/recall/F1 %100; kapsama %99,28; P95 2,268 sn**. Bunlar yalnız ayarlama verisidir, final başarı iddiası değildir. Ara başarılı ve reddedilen deneyler de development-*.json dosyalarında korunmuştur. Uygulamanın yalnız analiz çağrısı aday pipeline'a bağlandı; UI/CSS/editör/girdi allowlist'i/PNG redaksiyon kodu ve MIT aynı. NumPy zaten sabitli2.5.5 sürümünde doğrudan bağımlılık olarak belirtildi; psutil7.2.2 yalnız ölçüm/geliştirme bağımlılığıdır.
+
+## Faz 6 — yerel kalite kapısı
+
+Bağımsız set açılmadan önce **125 test geçti, 60,78 sn; failure/error/skipped0**: mevcut93 korunarak32 yeni dönüşüm, füzyon, çok satır, veri kilidi, deadline ve gerçek OCR entegrasyonu eklendi. Üç Chromium E2E, tüm indirilen PNG pikselleri, metadata temizliği ve demo fail-closed testleri dahil. pip check başarılı. Kanıt: docs/benchmarks/qa-local.json ve yerel artifacts/launch-candidate-tests.xml.
+
+Dev Container Python3.13 olarak eşitlendi; sabitlenmemiş ikinci Streamlit kurulumu, genel apt upgrade ve CORS/XSRF kapatma bayrakları kaldırıldı. Var olan kullanıcı commit'i tarihte korunuyor. Container'ın kendisi bu makinede çalıştırılmadı; Python3.13 Windows ve Linux CI ayrı doğrulanır. Cloud sürümüne dokunan değişiklik yapılmadı.
+
+Kullanıcı mevcut main için reboot'u açıkça onayladı. Aynı Cloud uygulaması/URL yeniden başlatıldı; **Veilnexa wordmark artık doğru**. Loglarda `veilnexa/main/app.py`, tur+eng apt kurulumu, Python3.14.10 ve platformun PyArrow26.0.1→24.0.0 değişikliği doğrulandı. Recall branch'i Cloud'a bağlanmadı. Bu runtime farklılığı giderilmiş gibi gösterilmez; anonim işlevsel test ayrıca kaydedilecek.
