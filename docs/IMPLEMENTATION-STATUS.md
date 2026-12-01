@@ -6,6 +6,8 @@ Hedef: v0.1.0. Tarih: 1 Aralık 2026. Yerel branch: `main`.
 
 2 Aralık 2026 yeni görev: repository/QA/lansman hazırlığı ve bağımsız recall geliştirmesi `codex/recall-launch-readiness` branch'inde yürütülüyor. Mevcut Cloud uygulaması bulundu; canlı wordmark eski, kaynak yeni. Main merge, canlı güncelleme ve release onay bekler. Güncel faz kanıtları: [LAUNCH-AUDIT.md](LAUNCH-AUDIT.md).
 
+Yeni görev güncellemesi: onaylı mevcut-main reboot sonrası canlı wordmark düzeldi. [Main demosu](https://veilnexa.streamlit.app/) iki temiz anonim Chromium oturumunda gerçek OCR, çiz/taşı/resize/sil, inceleme onayı, tam PNG piksel/metadata/indirme ve ziyaretçinin local modu açamaması testlerini geçti. Aday henüz canlı değil; Cloud3.14.10/PyArrow24 ile yerel/CI3.13 pinleri farklı. Bağımsız108 belgede dondurulmuş aday384/0/0, P/R/F1%100, kapsama%99,90, P95 2,920sn; mevcut20 belge ve59/2/13 baseline korunuyor.125-test tam turu geçti; ek freeze testiyle126 farklı kontrol var. Yeni Linux CI sonucu ayrıca doğrulanacak; P11/P12 tamamlandı sayılmadı.
+
 Durumlar: TODO, IN_PROGRESS, PASS, BLOCKED. PASS yalnız gerçekleşmiş kabul koşulları içindir. Uzak CI ile yerel sonuçlar ayrı izlenir. GitHub Issues mevcut olmadığında bu dosya yerel kayıt olarak kullanılır.
 
 | Faz | Durum | Kanıt / komut | Test sayısı | Commit | Açık risk / sonraki adım |

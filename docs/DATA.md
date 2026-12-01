@@ -1,5 +1,13 @@
 # Sentetik veri seti
 
+## Bağımsız recall seti — 2 Aralık 2026
+
+`data/recall-v1`: 36 development,108 evaluation; dokuz kalite grubu. Aileler practice-row-* / dossier-stack-* olarak ayrıdır; aynı belge/şablon türevleri split'ler arasında paylaşılmaz. Görüntü/manifest hash'leri optimizasyon öncesi commit edildi, aday kaynakları final testten önce ayrıca kilitlendi. Final set ayar için kullanılmaz; tek karşılaştırmadan sonra metriklere göre tekrar tuning yapılmaz. Üretici lock üzerine yazmayı reddeder; görüntü/anotasyon/split değişikliği yeni veri sürümü gerektirir. [Protokol](../data/recall-v1/PROTOCOL.md).
+
+Tek font ailesi, programatik belge düzeni ve küçük sentetik setler gerçek dünya genellemesini kanıtlamaz. Kimlik/telefon/IBAN değerleri kurgu olarak üretilir; gerçek kayıt sorgusu yapılmaz veya atanmadıkları iddia edilmez. Bu yeni belgeler public demo girdisi değildir. Mevcut40 örnek ve20 holdout aynen korunur; aşağıdaki kayıt orijinal veri sürümüne aittir.
+
+## Orijinal örnek seti
+
 Kaynak: `scripts/generate_samples.py`. Seed: 20261201; sürüm: 1. Üretilen 40 belge kurgu içerir; gerçek belge toplanmaz. 20 development ve ayrı seed/şablon grubuyla 20 holdout. İlk 5 development örneği public allowlist'tedir. Değerlendirme holdout üzerinde yapılır; geliştirme sonuçları final metrik diye sunulmaz.
 
 Şablonlar: müşteri formu, fatura, destek mesajı, belge paylaşımı. Gruplar: clean, spaced, blurred, low_resolution, exif, rotated, multiline, punctuation, negative. Görüntüler ve beklenen kutular aynı üretimden çıkar. Ölçek ve 90 derece dönüşüm anotasyonlara da uygulanır; EXIF örneğinin anotasyonu normalize edilmiş görüntü koordinatındadır. Çok satırlı e-posta bilinçli bir sınırlama örneğidir. Döndürülmüş görüntü EXIF olmadan otomatik düzeltilmez.

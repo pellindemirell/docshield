@@ -8,6 +8,8 @@ Uygulama kullanıcı görüntüsünü, OCR metnini ve çıktı bytes'ını yaln�
 
 pytesseract, Pillow görüntüsünü Tesseract alt sürecine verirken işletim sisteminin geçici klasörüne görüntü/TSV dosyaları yazar; normal başarı ve hata akışında context manager ile bunları siler. Ani süreç sonlandırma, işletim sistemi swap'i, tarayıcı belleği ve hosting altyapısı için tam bellek silme veya sıfır veri tutma garantisi yoktur. Hassas gerçek belgelerde disk şifreleme ve yerel ortam sorumluluğu kullanıcıdadır.
 
-Otomatik tespit alan kaçırabilir. Her çıktıyı gözle inceleyin. Kutunun dışında kalan hassas içerik korunur. Metin bir OCR tokenının yalnız bir bölümünde eşleşirse bütün token kapatılabilir. Satır sonuna bölünen alanlar otomatik birleştirilmez; elle kapatın. Düşük çözünürlük, dönük/bulanık görüntü ve el yazısı destek sınırlarıdır.
+Otomatik tespit alan kaçırabilir. Her çıktıyı gözle inceleyin. Kutunun dışında kalan hassas içerik korunur. Metin bir OCR tokenının yalnız bir bölümünde eşleşirse bütün token kapatılabilir. Main'in önceki pipeline'ında satır sonuna bölünen alanlar birleştirilmez; recall adayı yalnız geometrik olarak yakın e-posta/IBAN parçalarını birleştirmeyi dener. Yanlış birleştirme ve kaçırma mümkündür. Düşük çözünürlük, dönük/bulanık görüntü ve el yazısı destek sınırlarıdır.
+
+Recall adayının ek OCR geçişleri aynı oturum içinde, aynı yerel Tesseract alt süreçleriyle çalışır; dış servis veya ortak kullanıcı veri deposu eklenmez. Kaynak görüntü değiştirilmez; dönüşümler çalışma kopyalarıdır. Benchmark görüntüleri yalnız sentetiktir, geliştirme/değerlendirme manifestleri public demo allowlist'ine eklenmemiştir. Ziyaretçi URL parametresi sunucunun DOCSHIELD_MODE değerini değiştiremez.
 
 Checksum yalnız matematiksel tutarlılık gösterir; bir kimliğin, kişinin, telefonun veya banka hesabının gerçekliğini/aidiyetini doğrulamaz. KVKK uyumu, %100 güvenlik veya hatasız tespit garantisi verilmez.
