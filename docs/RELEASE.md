@@ -1,10 +1,10 @@
 # v0.1.0 sürüm adayı ve yayın yönergesi
 
-**Güncel durum: canlı demo ve release yayını kullanıcı talimatıyla beklemede.** Ürün adı Veilnexa, sloganı **Privacy Beyond the Surface**, açıklaması **Intelligent Sensitive Data Redaction Studio**. Mevcut repo [pellindemirell/veilnexa](https://github.com/pellindemirell/veilnexa) olarak yeniden adlandırıldı; repo kimliği, Git geçmişi, issue kayıtları ve MIT lisansı korundu.
+**Güncel durum: mevcut main demosu doğrulandı; recall adayı ve release onay bekliyor.** Ürün adı Veilnexa, sloganı **Privacy Beyond the Surface**, açıklaması **Intelligent Sensitive Data Redaction Studio**. [Public repo](https://github.com/pellindemirell/veilnexa), geçmiş, issue kayıtları ve MIT korundu.
 
-Repo bu çalışmanın başında Public olarak doğrulandı. Kullanıcıya bildirildikten sonra gelen **“Görünürlüğe dokunma; yayını beklet”** yanıtı gereği görünürlük değiştirilmedi, Cloud deploy'u veya tag/release oluşturulmadı. Önceki deploy ve release onayları şu anda yayın başlatmak için kullanılmıyor. Kullanıcı Cloud girişini tamamladığını bildirdi; canlı ortam kurulumu ve erişim testleri henüz yapılmadı. Aşağıdaki Cloud adımları yalnız gelecekte yayın yeniden istendiğinde uygulanacak yönergedir.
+2 Aralık yeni görevinde mevcut `veilnexa/main/app.py` Cloud uygulaması bulundu. Kullanıcı yalnız mevcut main için reboot'u onayladı; aynı [HTTPS demosu](https://veilnexa.streamlit.app/) iki temiz anonim Chromium oturumunda OCR, kutu düzenleme, onay, tüm PNG pikselleri/metadata/indirme ve ziyaretçinin local modu açamaması kontrollerini geçti. Yeni deployment/URL veya tag/release oluşturulmadı. Recall adayı `codex/recall-launch-readiness` üzerinde; main merge, yeni canlı sürüm ve release/final lansman ayrı onay bekler.
 
-Uzak depoya ayrıca eklenen `.devcontainer/devcontainer.json` kullanıcı commit'i değiştirilmeden korundu. Python 3.11 imajı ve CORS/XSRF kapatma seçenekleri bu kaydın Python 3.13 testleri kapsamında değildir; yayın öncesi ayrı değerlendirilmelidir. `requirements.txt`, `constraints.txt`, `packages.txt` ve `.streamlit/config.toml` marka çalışmasında değiştirilmedi.
+Güncel aday Dev Container Python3.13 kullanır; CORS/XSRF kapatma ve sabitlenmemiş ek Streamlit kurulumu kaldırıldı. Kullanıcı commit'i geçmişte korunur; container ayrıca çalıştırılmadı. Cloud loglarında Python3.14.10, tur+eng kurulumu ve platformun PyArrow26.0.1→24.0.0 değişikliği görüldü. Yerel/CI3.13 pinleriyle tam eşitlik yoktur. Python sürümünü mevcut Cloud uygulamasında değiştirmek resmî yönergede silip yeniden deploy gerektirir; kullanıcı silmeyi yasakladığından yapılmadı. Tam sürüm/ortam eşitlemesi bekleyen kapıdır.
 
 ## Changelog
 
@@ -21,16 +21,18 @@ OCR'nin tespit ettiği her aday gerçek veri değildir. Tüm hassas alanlar bulu
 
 ## Yayın kapıları
 
-- [x] Veilnexa marka değişikliği üzerinde mevcut 93 yerel test başarılı; 49,62 sn, pytest exit 0; gerçek tur+eng OCR ve 3 Chromium E2E dahil.
+- [x] Recall adayında125-test tam turu60,78sn, exit0;93 mevcut +32 yeni, gerçek tur+eng OCR ve3 Chromium E2E. Sonradan eklenen freeze kontrolüyle126 farklı test; ek iki veri/hash testi0,88sn geçti.
 - [x] Önceki sürümün uzak GitHub Actions sonucu ayrıca doğrulanmış: run 46689330020, verify succeeded (2m 22s). Marka commit'inin CI sonucu ayrıca kontrol edilir; önceki sonuç yeni commit'in kanıtı değildir.
 - [x] Gerçek OCR holdout raporu ve bilinen yanlış negatifler kaydedilmiş; 59 TP, 2 FP, 13 FN.
 - [x] Kullanıcı MIT lisansını seçti; LICENSE eklendi.
-- [x] Son yayın kararı kaydedildi: mevcut Public görünürlüğe dokunulmayacak; demo ve release yayını bekletilecek.
+- [x] Güncel onay kaydı: Public korunur; mevcut-main reboot onaylandı ve yapıldı. Aday merge/canlı sürüm/release için ayrı onay beklenir.
 - [x] İzlenen kaynak ve 15 commit'in metin farkları üzerinde gizli anahtar kalıpları/gizli dosya adları tarandı; eşleşme yok. Bu sınırlı tarama tam güvenlik garantisi değildir; mevcut Public görünürlük bu çalışma tarafından açılmadı.
-- [ ] Cloud'da Python ve apt paketleri gerçekten kurulmuş; `tur` + `eng` doğrulanmış.
-- [ ] Demo uploader içermez; backend örnek allowlist'i çalışır; `DOCSHIELD_MODE=local` bulutta kullanılmaz.
-- [ ] Bağımsız ikinci cihaz/ağda HTTPS, soğuk açılış, analiz, düzenleme, indirme ve mobil görünüm doğrulanmış.
-- [ ] Yalnız doğrulanmış gerçek URL README'ye eklenmiş.
+- [x] Mevcut Cloud Python3.14.10 ve apt tur+eng logda; gerçek OCR akışı doğrulandı. Yerel/CI sürümüyle eşit değildir.
+- [x] Mevcut demo uploader içermez; ziyaretçi query parametresiyle local modu açamadı. Backend allowlist regresyon testleri geçti.
+- [x] İki bağımsız boş-cookie Chromium oturumunda HTTPS/analiz/düzenleme/onay/PNG pikselleri ve indirme doğrulandı; ikinci fiziksel cihaz iddiası yok.
+- [x] Doğrulanmış mevcut-main URL'si README'ye eklenmiş; aday sürümle karıştırılmıyor.
+- [ ] Recall adayının onaylı main merge ve canlı sürüm eşitlemesi tamamlanmış.
+- [ ] Cloud runtime/dependency farkı giderilmiş veya açık kapsam kararıyla tam doğrulanmış.
 - [ ] Tag yokluğu kontrol edilip kullanıcı onayıyla v0.1.0 tag/release hazırlanmış.
 
 ## Community Cloud ekran adımları

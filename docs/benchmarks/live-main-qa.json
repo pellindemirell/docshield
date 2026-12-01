@@ -1,0 +1,20 @@
+{
+  "url": "https://veilnexa.streamlit.app/",
+  "date": "2026-12-02T00:36:02.190674",
+  "status": "PASS",
+  "anonymous_contexts": 2,
+  "checks": [
+    "HTTPS strict certificate validation",
+    "Veilnexa branding",
+    "synthetic selection",
+    "real OCR4 candidates (runtime requires tur+eng)",
+    "draw/move/resize/delete",
+    "approval gate",
+    "PNG download name",
+    "all output pixels",
+    "RGB/no metadata",
+    "no uploader",
+    "query cannot enable local mode"
+  ],
+  "limitation": "Existing main only; candidate branch not deployed. No second physical device. Live Python3.14.10/PyArrow24 differs from local/CI pins."
+}
