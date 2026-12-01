@@ -2,7 +2,13 @@
 
 Hedef: v0.1.0. Tarih: 1 Aralık 2026. Yerel branch: `main`.
 
-**Güncel marka ve yayın kararı:** Veilnexa; mevcut repo Public olarak gözlendi ve kullanıcının “Görünürlüğe dokunma; yayını beklet” talimatıyla görünürlüğü değiştirilmedi. Canlı demo ve release yayını bekliyor. Aşağıdaki P01–P12 tablosu ve önceki doğrulama/onay kayıtları tarihsel kayıttır; güncel ek rapor dosyanın sonundadır.
+**Güncel durum:** Public repo ve MIT korunur. Onaylı reboot sonrası mevcut main demosu Veilnexa markasıyla anonim işlevsel kontrolü geçti. Recall adayı ayrı branch'te; main merge, aday canlı güncelleme ve release/final lansman onay bekler. Cloud runtime farkı açıktır. Aşağıdaki P01–P12 tablosu ve önceki onay kayıtları tarihseldir; yeni görev kanıtları [LAUNCH-AUDIT.md](LAUNCH-AUDIT.md) içindedir.
+
+2 Aralık 2026 ilk denetiminde mevcut Cloud uygulaması bulundu; o anda canlı wordmark eskiydi. Repository/QA/lansman hazırlığı ve bağımsız recall geliştirmesi `codex/recall-launch-readiness` branch'inde yürütülüyor. Sonraki doğrulanmış durum aşağıdadır.
+
+Yeni görev güncellemesi: onaylı mevcut-main reboot sonrası canlı wordmark düzeldi. [Main demosu](https://veilnexa.streamlit.app/) iki temiz anonim Chromium oturumunda gerçek OCR, çiz/taşı/resize/sil, inceleme onayı, tam PNG piksel/metadata/indirme ve ziyaretçinin local modu açamaması testlerini geçti. Aday henüz canlı değil; Cloud3.14.10/PyArrow24 ile yerel/CI3.13 pinleri farklı. Bağımsız108 belgede dondurulmuş aday384/0/0, P/R/F1%100, kapsama%99,90, P95 2,920sn; mevcut20 belge ve59/2/13 baseline korunuyor.125-test tam turu geçti; ek freeze testiyle126 farklı kontrol var. Yeni Linux CI sonucu ayrıca doğrulanacak; P11/P12 tamamlandı sayılmadı.
+
+Son kanıt: Linux CI [46751149057](https://github.com/pellindemirell/veilnexa/actions/runs/46751149057) **126 passed in24.89s**, tüm adımlar success; sonraki ac1a0aa [46751934863](https://github.com/pellindemirell/veilnexa/actions/runs/46751934863) success. [Draft PR #14](https://github.com/pellindemirell/veilnexa/pull/14) açıldı. #11/#12/#13 güncel ve OPEN; hiçbir issue kapatılmadı. Main85b2a97 korundu.43,92sn gerçek aday videosu, TR/EN taslaklar ve release açıklaması hazır. Nihai tablo, değiştirilen dosyalar, commit'ler ve onay kapıları: [FINAL-AUDIT.md](FINAL-AUDIT.md).
 
 Durumlar: TODO, IN_PROGRESS, PASS, BLOCKED. PASS yalnız gerçekleşmiş kabul koşulları içindir. Uzak CI ile yerel sonuçlar ayrı izlenir. GitHub Issues mevcut olmadığında bu dosya yerel kayıt olarak kullanılır.
 

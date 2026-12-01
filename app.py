@@ -2,9 +2,8 @@
 import streamlit as st
 
 from src.config import get_mode
-from src.detectors.pipeline import detect
+from src.high_recall import analyze_document
 from src.image_io import ImageInputError, document_input, public_samples
-from src.ocr import extract_tokens
 from src.runtime import OcrError
 from src.ui.editor import render_editor
 from src.ui.styles import BRAND, STYLE
@@ -79,9 +78,7 @@ if document is not None:
                 document.replace([])
                 invalidate_review()
                 try:
-                    tokens = extract_tokens(document.image)
-                    document.replace(detect(tokens, *document.image.size))
-                    del tokens
+                    document.replace(analyze_document(document.image))
                     document.ocr_error = None
                 except OcrError as error:
                     document.ocr_error = str(error)

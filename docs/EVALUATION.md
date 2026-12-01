@@ -1,5 +1,15 @@
 # Gerçek OCR değerlendirmesi
 
+## Güncel bağımsız karşılaştırma — 2 Aralık 2026
+
+Recall adayı main'e/canlıya alınmamıştır. Dondurulmuş pipeline, optimizasyon öncesi kilitlenmiş108 yeni evaluation belgede tek kez değerlendirildi: **TP384/FP0/FN0; precision/recall/F1 %100; hassas piksel kapsaması %99,90; fazla sansür %21,04; P50 1,415 sn/P95 2,920 sn; örneklenmiş tepe süreç ağacı RSS173,3MiB**. Aynı108 belgede eski pipeline: TP302/FP4/FN82, precision%98,69/recall%78,65/F1%87,54, kapsama%76,08, fazla sansür%18,59, P50 0,387/P95 0,572sn,158,4MiB.
+
+Tür ve kalite bazında tüm sayılar, kaynak/veri hash'leri, referans ortam ve yöntem: [bağımsız rapor](benchmarks/independent-recall-v1.md) / [JSON](benchmarks/independent-recall-v1.json). İlk36 development belgeyle aday seçildi; final108'e göre yeniden ayar yapılmadı. Tek font/sınırlı sentetik aileler, IoU0.5 eşlemesi ve örneklenmiş bellek yöntemi gerçek belge başarısı veya Cloud hız garantisi değildir. Fazla sansür/gecikme arttı; referans P95 hedefinin payı yaklaşık80ms'dir.
+
+## Korunan orijinal20 belgeli baseline
+
+Aşağıdaki tarihsel ölçüm ve `docs/evaluation.json` değiştirilmemiş baseline sayılarıdır. Yeni sonuçlar ayrı JSON'da tutulur; farklı setlerin skorları doğrudan algoritma farkı gibi yorumlanmamalıdır.
+
 Küçük sentetik holdout sonuçlarıdır; gerçek belge performansı veya güvenlik garantisi değildir.
 
 Tarih: 2026-12-01T19:17:04.191582+03:00. Ortam: Windows / Python 3.13.14 / Tesseract 5.5.3.20260724 tur+eng.

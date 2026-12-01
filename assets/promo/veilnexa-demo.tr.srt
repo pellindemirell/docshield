@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,000
+Veilnexa | Privacy Beyond the Surface
+
+2
+00:00:04,000 --> 00:00:08,000
+Yalnız kurgusal örneklerle demo
+
+3
+00:00:08,000 --> 00:00:13,000
+Gerçek Tesseract tur+eng OCR · 4 hassas veri türü
+
+4
+00:00:13,000 --> 00:00:23,000
+Kutuları çiz, taşı, boyutlandır; sonucu gözden geçir
+
+5
+00:00:23,000 --> 00:00:26,000
+Ek kutuyu kaldır; incelemeyi tamamla
+
+6
+00:00:26,000 --> 00:00:31,000
+Onaydan sonra kalıcı piksel sansürü ve PNG indirme
+
+7
+00:00:31,000 --> 00:00:37,000
+108 bağımsız sentetik belge: precision/recall/F1 %100
+Kapsama %99,90 · P95 2,92 sn (yerel referans)
+Gerçek belge garantisi değildir
+
+8
+00:00:37,000 --> 00:00:44,000
+GitHub: pellindemirell/veilnexa
+Mevcut main demosu: veilnexa.streamlit.app
+Yeni recall akışı henüz canlıya alınmadı

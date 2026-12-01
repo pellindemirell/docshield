@@ -4,11 +4,17 @@
 
 Intelligent Sensitive Data Redaction Studio — Türkçe odaklı, insan incelemeli görüntü sansürleme stüdyosu.
 
+## Veilnexa nedir?
+
+Belge veya ekran görüntüsü paylaşırken kimlik, banka ve iletişim bilgilerini gözden kaçırmak kolaydır. Veilnexa bu alanları inceleme adayı olarak işaretler; son kararı kullanıcı verir. Çıktı, seçilen alanların gerçekten siyah piksellerle değiştirildiği yeni bir görüntüdür.
+
 PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adaylarını OCR ile bulur. Kutuları inceleyin, çizin, taşıyın veya boyutlandırın; onaydan sonra seçilen pikselleri opak siyaha dönüştüren yeni PNG indirin.
 
-**Sürüm adayı: v0.1.0 — canlı demo ve release yayını beklemede.** Mevcut [GitHub deposu](https://github.com/pellindemirell/veilnexa) Public olarak gözlendi; kullanıcının son talimatıyla görünürlüğüne dokunulmadı. Kaynak kodu kullanıcı onayıyla [MIT lisanslıdır](LICENSE).
+**Sürüm adayı: v0.1.0; recall geliştirmesi inceleme branch'inde.** [Public GitHub deposu](https://github.com/pellindemirell/veilnexa), [MIT lisansı](LICENSE). Mevcut [main demosu](https://veilnexa.streamlit.app/) iki temiz anonim Chromium oturumunda OCR, kutu düzenleme ve gerçek PNG indirme ile doğrulandı. Bu README `codex/recall-launch-readiness` adayını da açıklar; aday henüz main'e veya canlıya alınmadı. GitHub Release yayımlanmadı.
 
 ![Veilnexa inceleme stüdyosu](assets/screenshots/02-review-editor.png)
+
+[Ana ekran](assets/screenshots/01-sample-selection.png) · [Önce/sonra](assets/screenshots/03-before-after.png) · [43,92 sn gerçek aday videosu](assets/promo/veilnexa-demo.mp4) · [1200×630 kapak](assets/social-preview.png). [Release açıklaması](docs/RELEASE-NOTES-v0.1.0.md) ve [TR/EN LinkedIn taslakları](docs/MARKETING.md) incelemeye hazır; yayımlanmadı.
 
 ## Ne yapar?
 
@@ -19,6 +25,8 @@ PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adayların
 - Onaylı alanları kalıcı piksel değişimiyle kapatma; kaynak metadata içermeyen RGB PNG, önce/sonra önizleme ve indirme.
 
 OCR hazır Tesseract teknolojisidir; model eğitimi yapılmadı. Projeye özel geliştirilen kısımlar kural dedektörleri, token/koordinat eşlemesi, inceleme düzenleyicisi, redaksiyon ve doğrulamadır. Dış OCR API'si, GPU, LLM, hesap veya veri tabanı yoktur.
+
+Teknolojiler: Python, Streamlit Custom Components v2, Pillow, NumPy ve Tesseract/pytesseract; saf HTML/CSS/JavaScript SVG editörü. Doğrulama pytest ve gerçek Chromium/Playwright ile yapılır; benchmark bellek ölçümü psutil kullanır. Aday OCR akışı yön kontrolü, seçilmiş üç geçiş (PSM6, sparse PSM11, yerel eşikleme), koşullu deskew/büyütme, çok satırlı eşleme ve kaynak koordinatlarında kutu füzyonu içerir. CLAHE ve geniş karakter düzeltmesi yalnız deney seçenekleridir, zorunlu akışta değildir.
 
 ## İki çalışma modu
 
@@ -38,6 +46,8 @@ Doğrulanan geliştirme ortamı: Python **3.13.14**, Streamlit **1.67.0**, Pillo
 ```powershell
 git clone https://github.com/pellindemirell/veilnexa.git
 cd veilnexa
+# Yalnız recall adayını incelemek için (main kararlı kaynak olarak ayrı kalır):
+git switch codex/recall-launch-readiness
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
@@ -90,7 +100,7 @@ Windows yerel sonuçları ile Linux CI sonucu ayrı kaydedilir: [uygulama durumu
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe scripts/evaluate.py
+.\.venv\Scripts\python.exe scripts/evaluate.py --output-dir artifacts/original-holdout
 .\.venv\Scripts\python.exe scripts/generate_samples.py
 ```
 
@@ -99,6 +109,27 @@ Tesseract PATH'te değilse önce ortam değişkenini tanımlayın. Portable orta
 [Ölçüm raporu](docs/EVALUATION.md) sabit 20 belgeli sentetik holdout'ta gerçek OCR sonuçlarını içerir; bunlar gerçek belge performansı değildir. Tür eşitliği ve union IoU ≥ 0.5 ile bire bir eşleme; precision/recall/F1, piksel kapsaması, fazla kapatılan alan ve p50/p95 süreleri raporlanır. Henüz doğrulanmamış uzak CI başarısı iddia edilmez.
 
 1 Aralık 2026 doğrulaması: **93 yerel test geçti** (gerçek OCR ve 3 Chromium E2E dahil). [Linux CI çalışması](https://github.com/pellindemirell/docshield/actions/runs/46689330020) başarılı. Windows sentetik holdout: precision **%96,72**, recall **%81,94**, F1 **%88,72**, piksel kapsaması **%83,89**; **13 FN** ve **2 FP**. Bu rakamlar gerçek belge garantisi değildir; kalite grupları ve yanlış negatifler raporda yer alır.
+
+2 Aralık aday kalite kapısı: **125 test geçti**, hata/başarısız/atlanan yok; mevcut93 ve32 yeni test. [Geliştirme deneyleri](docs/benchmarks/development-ablation-initial.md), [aday seçimi](docs/benchmarks/development-chosen.md), [veri protokolü](data/recall-v1/PROTOCOL.md). 36 geliştirme ve108 yeni değerlendirme belgesinin şablon aileleri ayrıldı ve hash'leri optimizasyondan önce kilitlendi. Geliştirme skorları bağımsız başarı olarak sunulmaz; eski20 belge ve docs/evaluation.json tarihsel baseline olarak korunur.
+
+Ek freeze bütünlüğü testiyle **126 farklı kontrol** vardır; [Linux CI](https://github.com/pellindemirell/veilnexa/actions/runs/46751934863) başarılı. [Draft PR #14](https://github.com/pellindemirell/veilnexa/pull/14), [son denetim ve tüm dosya/commit envanteri](docs/FINAL-AUDIT.md). Henüz main'e merge edilmedi.
+
+Nihai bağımsız karşılaştırma, aday kaynak hash'leri dondurulduktan sonra tek kez yapılır. Tür eşitliği ve union IoU>=0.5 eşlemesi, TP/FP/FN, tür/kalite grupları, hassas piksel kapsaması, fazla sansür, P50/P95 ve örneklenmiş süreç ağacı belleği raporlanır. Referans: i7-13700H, 31,7 GiB RAM, Windows/Python 3.13.14, OMP_THREAD_LIMIT=1. Gerçek belgeler ve farklı cihazlar için hız/başarı garantisi yoktur.
+
+**Tek seferlik bağımsız sonuç — 108 yeni sentetik belge:**
+
+| Ölçüm | Aynı sette önceki pipeline | Dondurulmuş aday |
+|---|---:|---:|
+| TP / FP / FN | 302 / 4 / 82 | 384 / 0 / 0 |
+| Precision | %98,69 | %100 |
+| Recall | %78,65 | %100 |
+| F1 | %87,54 | %100 |
+| Hassas piksel kapsaması | %76,08 | %99,90 |
+| Fazla sansür oranı | %18,59 | %21,04 |
+| P50 / P95 analiz | 0,387 / 0,572 sn | 1,415 / 2,920 sn |
+| Örneklenmiş tepe süreç ağacı RSS | 158,4 MiB | 173,3 MiB |
+
+[Tam rapor ve tür/kalite dökümü](docs/benchmarks/independent-recall-v1.md), [ham ölçüm JSON'u](docs/benchmarks/independent-recall-v1.json). Bu sette bütün hedefler sağlandı; tek font/sınırlı şablon çeşitliliği gerçek belge genellemesini kanıtlamaz. P95 hedefinde yaklaşık80ms pay vardır. Daha fazla kapsama, daha fazla sansür ve gecikme getirdi. Yeni setin baseline skorları ile eski20 belgenin tarihsel skorları farklı veri setleri oldukları için karıştırılmamalıdır.
 
 ## Mimari ve gizlilik
 
@@ -118,7 +149,7 @@ Görüntüler ve OCR metni global cache'e, uygulama loguna veya kullanıcı veri
 
 ## Yayın ve katkı
 
-Streamlit Community Cloud için `app.py`, `requirements.txt`, `constraints.txt` ve `packages.txt` kökte hazırdır. Kullanıcı daha önce sentetik demo deploy'unu ve v0.1.0 release oluşturulmasını onayladı; son talimatı **“Görünürlüğe dokunma; yayını beklet”** olduğundan ikisi de bekletiliyor. Mevcut repo yeniden oluşturulmadan `veilnexa` olarak adlandırıldı; görünürlük değiştirilmedi. Doğrulanmış canlı demo adresi yoktur. Kurulum ve yayın kapıları: [RELEASE.md](docs/RELEASE.md).
+Mevcut Streamlit uygulaması aynı repo/main/app.py bağlantısıyla korunuyor. Kullanıcı mevcut main için yeniden başlatmayı onayladı; marka düzeldi. Recall adayının main'e birleştirilmesi, canlı sürüm güncellemesi ve release/final lansman ayrı onay bekler. Cloud loglarında Python3.14.10 ve platformun PyArrow26.0.1→24.0.0 değişikliği görüldü; yerel/CI3.13 ile tam ortam eşitliği iddia edilmez. Yeni deployment, URL veya görünürlük değişikliği yapılmadı. Ayrıntılar: [lansman denetimi](docs/LAUNCH-AUDIT.md), [yayın kapıları](docs/RELEASE.md).
 
 Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje kaynak kodu MIT lisanslıdır; mevcut LICENSE ve tarihsel telif satırı korundu. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
 

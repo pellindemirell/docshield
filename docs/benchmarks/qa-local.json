@@ -1,0 +1,12 @@
+{
+  "tests": "125",
+  "errors": "0",
+  "failures": "0",
+  "skipped": "0",
+  "time": "60.758",
+  "command": "python -m pytest -q --tb=short",
+  "python": "3.13.14",
+  "OMP_THREAD_LIMIT": "1",
+  "pip_check": "passed",
+  "scope": "93 original +32 new; real tur+eng OCR and3 Chromium E2E included"
+}
