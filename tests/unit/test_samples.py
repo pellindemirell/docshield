@@ -29,3 +29,10 @@ def test_public_allowlist(sample_id):
 
 def test_union_area_counts_overlap_once():
     assert union_area([Box(0, 0, 10, 10), Box(5, 0, 15, 10)]) == 150
+
+
+def test_manifest_path_is_checked_against_public_root(monkeypatch):
+    import src.image_io as module
+    monkeypatch.setattr(module, "sample_manifest", lambda:[dict(sample_id="unsafe",public=True,image_path="../outside.png")])
+    with pytest.raises(ImageInputError,match="dışında"):
+        module.sample_bytes("unsafe")
