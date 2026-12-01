@@ -1,9 +1,121 @@
 # DocShield
 
-Türkçe odaklı, kullanıcı onaylı görüntü sansürleme stüdyosu. PNG/JPEG içindeki hassas alanları OCR ile bulur; kullanıcı incelemesinden sonra seçilen pikselleri siyaha dönüştürerek yeni PNG üretir.
+**Hassas bilgileri paylaşmadan önce kontrol sizde.** Türkçe odaklı, insan incelemeli görüntü sansürleme stüdyosu.
 
-**Geliştirme sürümü — henüz canlı yayın veya güvenlik garantisi yok.** Varsayılan demo yalnız sentetik örnekleri açacaktır. Gerçek belge kullanımı yalnız açıkça etkinleştirilen yerel mod içindir.
+PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adaylarını OCR ile bulur. Kutuları inceleyin, çizin, taşıyın veya boyutlandırın; onaydan sonra seçilen pikselleri opak siyaha dönüştüren yeni PNG indirin.
 
-Uygulama durumu: [Faz takibi](docs/IMPLEMENTATION-STATUS.md).
+**Sürüm adayı: v0.1.0 — henüz canlı yayın yok.** GitHub deposu private. Kaynak kodunun lisans seçimi bekleniyor; şu anda açık kaynak lisansı verilmemiştir.
 
-Lisans kararı bekleniyor; henüz açık kaynak lisansı verilmemiştir.
+![DocShield inceleme stüdyosu](assets/screenshots/02-review-editor.png)
+
+## Ne yapar?
+
+- PNG/JPEG doğrulama: en fazla 10 MiB, 12 milyon piksel, 6000 px kenar. EXIF yön düzeltme; şeffaflığı beyaz zeminle birleştirme.
+- Tesseract `tur+eng` ile konum bilgili OCR; satır içindeki parçalı alanları eşleştirme. Düşük güvenli tokenlar da incelenir.
+- TCKN ve TR IBAN checksum, Türkiye telefon biçimi, pratik ASCII e-posta kuralları. OCR kaynaklı IBAN O/0 ve I/1 karışıklıkları kesinleştirilmeden inceleme adayıdır.
+- Custom Components v2 ile çift yönlü SVG düzenleyici: çizme, seçme, silme, taşıma, köşe tutamaçlarıyla boyutlandırma, X/Y/genişlik/yükseklik alanları ve klavye alternatifleri.
+- Onaylı alanları kalıcı piksel değişimiyle kapatma; kaynak metadata içermeyen RGB PNG, önce/sonra önizleme ve indirme.
+
+OCR hazır Tesseract teknolojisidir; model eğitimi yapılmadı. Projeye özel geliştirilen kısımlar kural dedektörleri, token/koordinat eşlemesi, inceleme düzenleyicisi, redaksiyon ve doğrulamadır. Dış OCR API'si, GPU, LLM, hesap veya veri tabanı yoktur.
+
+## İki çalışma modu
+
+| Mod | Girdi | Kullanım |
+|---|---|---|
+| Demo (varsayılan) | Manifestteki 5 sentetik örnek | Gerçek belge yükleme yok; bilinmeyen ortam değeri de bu moda düşer |
+| Yerel (`DOCSHIELD_MODE=local`) | PNG/JPEG ve sentetik örnekler | Yalnız kendi bilgisayarınızda, `127.0.0.1` üzerinde |
+
+Tarayıcı dosyayı Streamlit sunucusuna gönderir; OCR tarayıcının içinde çalışmaz. Gerçek belgeler için yalnız yerel modu kullanın. Yerel modu buluta deploy etmeyin. Otomatik tespit alan kaçırabilir; paylaşmadan önce tüm belgeyi gözle kontrol edin. Format/checksum tutarlılığı aidiyet doğrulaması değildir. Hukuki uyumluluk veya kusursuz güvenlik garantisi yoktur.
+
+PDF, video, yüz tanıma, NER, el yazısı garantisi, hesaplar ve abonelikler bu sürüme dahil değildir. EXIF bilgisi olmayan dönük görüntüler ve satır sonuna bölünen alanlar elle incelenmelidir.
+
+## Windows / PowerShell kurulumu
+
+Doğrulanan geliştirme ortamı: Python **3.13.14**, Streamlit **1.67.0**, Pillow **13.0.0**, pytesseract **0.3.13**, Tesseract **5.5.3.20260724**. Tam paket sürümleri `constraints.txt` içindedir. `py` launcher bu makinede Python bulamadığından `python` kullanıldı.
+
+```powershell
+git clone https://github.com/pellindemirell/docshield.git
+cd docshield
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+```
+
+Private repoyu klonlamak için GitHub erişiminiz olmalıdır. Tesseract ve Türkçe/İngilizce dil paketlerini [resmî Windows yönergesine](https://tesseract-ocr.github.io/tessdoc/Installation.html#windows) göre ayrıca kurun. İhtiyaç varsa yalnız terminal oturumunda yolu tanımlayın:
+
+```powershell
+$env:DOCSHIELD_TESSERACT_CMD = 'C:\Program Files\Tesseract-OCR\tesseract.exe'
+& $env:DOCSHIELD_TESSERACT_CMD --version
+& $env:DOCSHIELD_TESSERACT_CMD --list-langs
+```
+
+Listede hem `tur` hem `eng` olmalıdır. Kodda kişisel makine yolu sabitlenmez. Bu çalışma dizininde hazırlanan portable `.tools/tesseract` ortamı varsa aşağıdaki yardımcı script onu kullanır; `.tools` Git'e eklenmez ve klonla gelmez. Türkçe yol içeren portable ortam için yardımcı script göreli `TESSDATA_PREFIX` ayarlar.
+
+```powershell
+# Varsayılan güvenli demo
+.\scripts\start.ps1
+
+# Gerçek belgeyle yalnız yerel çalışma
+.\scripts\start.ps1 -Mode local -Port 8502
+
+# Tüm testler (gerçek OCR ve gerçek Chromium dahil)
+.\scripts\test.ps1 -q
+```
+
+Script çalıştırma politikanız izin vermiyorsa politikayı değiştirmeden doğrudan komutları kullanın:
+
+```powershell
+$env:DOCSHIELD_MODE = 'local'
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+## Linux kurulumu
+
+```bash
+sudo apt-get update
+sudo apt-get install -y tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m playwright install --with-deps chromium
+tesseract --list-langs
+.venv/bin/python -m pytest -q
+DOCSHIELD_MODE=local .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Windows yerel sonuçları ile Linux CI sonucu ayrı kaydedilir: [uygulama durumu](docs/IMPLEMENTATION-STATUS.md). Yalnız çalıştırma için `requirements.txt` yeterlidir; pytest/Playwright geliştirme bağımlılığıdır. Node derlemesi gerekmiyor; bileşenin HTML/CSS/JS dosyaları sürümleniyor.
+
+## Test ve değerlendirme
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/evaluate.py
+.\.venv\Scripts\python.exe scripts/generate_samples.py
+```
+
+Tesseract PATH'te değilse önce ortam değişkenini tanımlayın. Portable ortamda `TESSDATA_PREFIX='.tools/tesseract/tessdata'` de gereklidir. OCR ortamı yoksa gerçek OCR testleri başarısız olur; sahte sonuçla geçmez. Yalnız OCR gerektirmeyen kontroller: `python -m pytest -m "not ocr and not browser"`.
+
+[Ölçüm raporu](docs/EVALUATION.md) sabit 20 belgeli sentetik holdout'ta gerçek OCR sonuçlarını içerir; bunlar gerçek belge performansı değildir. Tür eşitliği ve union IoU ≥ 0.5 ile bire bir eşleme; precision/recall/F1, piksel kapsaması, fazla kapatılan alan ve p50/p95 süreleri raporlanır. Henüz doğrulanmamış uzak CI başarısı iddia edilmez.
+
+## Mimari ve gizlilik
+
+```mermaid
+flowchart LR
+  A[Yerel PNG/JPEG veya demo örneği] --> B[Doğrulama ve EXIF]
+  B --> C[Tesseract tur+eng]
+  C --> D[Satır/token haritası ve kurallar]
+  D --> E[İnsan incelemesi ve SVG editörü]
+  E --> F[Revizyona bağlı onay]
+  F --> G[Opak RGB pikseller ve temiz PNG]
+```
+
+Kutular EXIF normalize edilmiş orijinal görüntüde yarı açık piksel aralıklarıdır. Her belge ayrı kimlik ve revizyon alır; eski olaylar reddedilir. Düzenleme/yeniden analiz belge onayını ve çıktısını iptal eder. Temizle, oturumdaki belgeyi ve çıktıyı kaldırır.
+
+Görüntüler ve OCR metni global cache'e, uygulama loguna veya kullanıcı veri deposuna yazılmaz. pytesseract kısa ömürlü geçici dosyalar kullanır ve normal başarı/hata akışında temizler. İşletim sistemi, tarayıcı veya host düzeyinde kesin bellek silme iddiası yoktur. [Gizlilik sınırları](docs/PRIVACY.md), [mimari sözleşme](docs/ARCHITECTURE.md), [sentetik veri](docs/DATA.md).
+
+## Yayın ve katkı
+
+Streamlit Community Cloud için `app.py`, `requirements.txt`, `constraints.txt` ve `packages.txt` kökte hazırdır. Canlı demo, public repo, proje lisansı ve release kararı beklenmektedir. Gerçek canlı bağlantı doğrulanana kadar canlı URL eklenmez. Kurulum ve yayın kapıları: [RELEASE.md](docs/RELEASE.md).
+
+Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje için öneri MIT; kullanıcı onaylamadan LICENSE eklenmez. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
+
+Geri bildirim ve test örnekleri yalnız sentetik olmalı; gerçek kimlik, banka, telefon, müşteri belgesi veya secret içeren issue/PR göndermeyin.
