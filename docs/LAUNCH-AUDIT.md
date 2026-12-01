@@ -13,6 +13,12 @@
 
 ## Yöntem
 
+## Faz 2 — Complete rebranding
+
+Kaynak marka denetimi PASS: app.py başlığı/sloganı/PNG adı, src/ui/styles.py marka/açıklaması, README, sosyal görsel ve sentetik başlıklar Veilnexa. Favicon ve logo simgesinde eski marka metni yok; tasarım aynı. DOCSHIELD_* ve çalışan teknik tanımlayıcılar geriye uyumluluk için korunuyor; LICENSE telif satırı ve tarihsel kayıtlar yeniden yazılmıyor. Origin ve GitHub adı doğru. Cloud wordmark tutarsızlığı hâlâ BLOCKED; çalışan uygulama yeni bir onay olmadan güncellenmeyecek.
+
+## Benchmark yöntemi
+
 Önce bağımsız veri sabitlenecek, sonra yalnız geliştirme verisiyle deney yapılacak. Önceden var olan 20 holdout belge/manifest ve eski benchmark raporu korunacak. En az 100 yeni bağımsız belge, şablon aileleri geliştirme setinden ayrı olacak şekilde hash kilidiyle sürümlenecek. Nihai holdout yalnız seçilen pipeline dondurulduktan sonra bir kez eski/yeni karşılaştırmasına açılacak; hedefler tutmazsa sonuçlar değiştirilmeden raporlanacak.
 
 Önceki V1.1 talimatlarının ayrı bir dosyası bu çalışma alanında bulunmadı; kullanıcının bu görevdeki açık hedefleri ve algoritma listesi uygulanır. Testler ve demo güvenlik kısıtlamaları gevşetilmeyecek. Ücretli servis veya gerçek kullanıcı belgesi kullanılmayacak.

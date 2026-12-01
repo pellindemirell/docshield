@@ -4,6 +4,8 @@ Hedef: v0.1.0. Tarih: 1 Aralık 2026. Yerel branch: `main`.
 
 **Güncel marka ve yayın kararı:** Veilnexa; mevcut repo Public olarak gözlendi ve kullanıcının “Görünürlüğe dokunma; yayını beklet” talimatıyla görünürlüğü değiştirilmedi. Canlı demo ve release yayını bekliyor. Aşağıdaki P01–P12 tablosu ve önceki doğrulama/onay kayıtları tarihsel kayıttır; güncel ek rapor dosyanın sonundadır.
 
+2 Aralık 2026 yeni görev: repository/QA/lansman hazırlığı ve bağımsız recall geliştirmesi `codex/recall-launch-readiness` branch'inde yürütülüyor. Mevcut Cloud uygulaması bulundu; canlı wordmark eski, kaynak yeni. Main merge, canlı güncelleme ve release onay bekler. Güncel faz kanıtları: [LAUNCH-AUDIT.md](LAUNCH-AUDIT.md).
+
 Durumlar: TODO, IN_PROGRESS, PASS, BLOCKED. PASS yalnız gerçekleşmiş kabul koşulları içindir. Uzak CI ile yerel sonuçlar ayrı izlenir. GitHub Issues mevcut olmadığında bu dosya yerel kayıt olarak kullanılır.
 
 | Faz | Durum | Kanıt / komut | Test sayısı | Commit | Açık risk / sonraki adım |
