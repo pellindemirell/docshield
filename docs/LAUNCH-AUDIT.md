@@ -1,5 +1,6 @@
 # Veilnexa lansman hazırlığı — 2 Aralık 2026
 
+**Onay sonrası güncel durum:** PR #14, d82d652 ile main’e merge edildi; mevcut Cloud yeni akışı yükledi ve anonim kabul tekrar geçti. Recall #13 tamamlanıp kapatıldı; #11 ortam farkı, #12 ayrı release/final lansman için açık. Aşağıdaki önceki kayıtlar kendi zamanlarına aittir. Güncel tablo: [POST-MERGE-VERIFICATION.md](POST-MERGE-VERIFICATION.md).
 ## Faz 1 — Repository audit
 
 - Başlangıç: yerel `main` ve uzak `origin/main` aynı `85b2a972517187eff80bddee8d7e6d595cb07774`; 17 commit. Fetch ve uzak branch/tag listesi doğrulandı. Tag veya release yok.

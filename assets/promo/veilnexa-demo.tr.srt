@@ -31,5 +31,5 @@ Gerçek belge garantisi değildir
 8
 00:00:37,000 --> 00:00:44,000
 GitHub: pellindemirell/veilnexa
-Mevcut main demosu: veilnexa.streamlit.app
-Yeni recall akışı henüz canlıya alınmadı
+Canlı demo: veilnexa.streamlit.app
+Yalnız kurgusal belgeler · İnsan incelemesi gerekir

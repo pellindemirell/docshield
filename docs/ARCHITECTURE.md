@@ -10,7 +10,7 @@ Her yeni belge rastgele bir kimlik alır. Düzenlemeler revizyonu artırır; esk
 
 ## Kapsam
 
-Recall geliştirme branch'inde analiz çağrısı `src/high_recall.analyze_document` kullanır; main'deki önceki tek geçiş `src.ocr.extract_tokens` + `detect` baseline olarak korunur. Aday, geliştirme ablation'larıyla seçilen yön kontrollü PSM6, deskew/upscale PSM11 ve yerel eşikleme PSM6 geçişlerini ortak30sn bütçede çalıştırır. Büyütme yalnız en büyük kenarı1000px altında olan görüntüde2× uygulanır; deskew projeksiyon katkı eşiğine bağlıdır. CLAHE/geniş karakter düzeltmesi deney seçenekleri olarak kalır.
+Onaylı main merge sonrası analiz çağrısı `src/high_recall.analyze_document` kullanır; orijinal tek geçiş `src.ocr.extract_tokens` + `detect` baseline olarak korunur. Aday, geliştirme ablation'larıyla seçilen yön kontrollü PSM6, deskew/upscale PSM11 ve yerel eşikleme PSM6 geçişlerini ortak30sn bütçede çalıştırır. Büyütme yalnız en büyük kenarı1000px altında olan görüntüde2× uygulanır; deskew projeksiyon katkı eşiğine bağlıdır. CLAHE/geniş karakter düzeltmesi deney seçenekleri olarak kalır.
 
 Her görüntü dönüşümü orijinal→OCR affine matrisi taşır. Kutuların dört köşesi ters matrisle kaynak koordinatlarına alınır, dışa yuvarlanır ve sınırlara kırpılır; boş kutular düşürülür. Çok satırlı e-posta/IBAN yalnız yakın ve hizalı satırlar arasında aday olur, ayrı satır kutuları korunur. Aynı türde yüksek örtüşen OCR adayları tekilleştirilir; benzer boyutlarda union, büyük anlaşmazlıkta önceden seçilmiş eşikleme/deskew geometrisi kullanılır. Eksiksiz tespit veya güvenlik garantisi yoktur.
 

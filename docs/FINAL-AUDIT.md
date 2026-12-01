@@ -1,5 +1,6 @@
 # Veilnexa — final audit / 2 Aralık 2026
 
+**Onay sonrası güncel durum:** PR #14, d82d652 ile main’e merge edildi; mevcut Cloud yeni akışı yükledi ve anonim kabul tekrar geçti. Recall #13 tamamlanıp kapatıldı; #11 ortam farkı, #12 ayrı release/final lansman için açık. Aşağıdaki önceki kayıtlar kendi zamanlarına aittir. Güncel tablo: [POST-MERGE-VERIFICATION.md](POST-MERGE-VERIFICATION.md).
 İnceleme: [Draft PR #14](https://github.com/pellindemirell/veilnexa/pull/14). Branch: `codex/recall-launch-readiness`. Main `85b2a97` olarak korundu; force push/hard reset/silme/merge yapılmadı. Public repo ve MIT değişmedi. İki izlenmeyen kullanıcı Markdown dosyası korunuyor, commit edilmedi.
 
 | Kontrol | Durum | Kanıt |

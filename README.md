@@ -10,7 +10,7 @@ Belge veya ekran görüntüsü paylaşırken kimlik, banka ve iletişim bilgiler
 
 PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adaylarını OCR ile bulur. Kutuları inceleyin, çizin, taşıyın veya boyutlandırın; onaydan sonra seçilen pikselleri opak siyaha dönüştüren yeni PNG indirin.
 
-**Sürüm adayı: v0.1.0; recall geliştirmesi inceleme branch'inde.** [Public GitHub deposu](https://github.com/pellindemirell/veilnexa), [MIT lisansı](LICENSE). Mevcut [main demosu](https://veilnexa.streamlit.app/) iki temiz anonim Chromium oturumunda OCR, kutu düzenleme ve gerçek PNG indirme ile doğrulandı. Bu README `codex/recall-launch-readiness` adayını da açıklar; aday henüz main'e veya canlıya alınmadı. GitHub Release yayımlanmadı.
+**Sürüm adayı: v0.1.0; yeni OCR main ve canlı demoda.** [Public GitHub deposu](https://github.com/pellindemirell/veilnexa), [MIT lisansı](LICENSE). [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) açık kullanıcı onayıyla merge edildi. Aynı [canlı demo](https://veilnexa.streamlit.app/) yeni kaynak yüklendikten sonra iki temiz anonim Chromium oturumunda OCR, kutu düzenleme ve gerçek PNG indirme/piksel/metadata kontrolünü geçti. GitHub Release ve LinkedIn yayını ayrı onay bekler. [Güncel kabul tablosu](docs/POST-MERGE-VERIFICATION.md).
 
 ![Veilnexa inceleme stüdyosu](assets/screenshots/02-review-editor.png)
 
@@ -26,7 +26,7 @@ PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adayların
 
 OCR hazır Tesseract teknolojisidir; model eğitimi yapılmadı. Projeye özel geliştirilen kısımlar kural dedektörleri, token/koordinat eşlemesi, inceleme düzenleyicisi, redaksiyon ve doğrulamadır. Dış OCR API'si, GPU, LLM, hesap veya veri tabanı yoktur.
 
-Teknolojiler: Python, Streamlit Custom Components v2, Pillow, NumPy ve Tesseract/pytesseract; saf HTML/CSS/JavaScript SVG editörü. Doğrulama pytest ve gerçek Chromium/Playwright ile yapılır; benchmark bellek ölçümü psutil kullanır. Aday OCR akışı yön kontrolü, seçilmiş üç geçiş (PSM6, sparse PSM11, yerel eşikleme), koşullu deskew/büyütme, çok satırlı eşleme ve kaynak koordinatlarında kutu füzyonu içerir. CLAHE ve geniş karakter düzeltmesi yalnız deney seçenekleridir, zorunlu akışta değildir.
+Teknolojiler: Python, Streamlit Custom Components v2, Pillow, NumPy ve Tesseract/pytesseract; saf HTML/CSS/JavaScript SVG editörü. Doğrulama pytest ve gerçek Chromium/Playwright ile yapılır; benchmark bellek ölçümü psutil kullanır. Güncel OCR akışı yön kontrolü, seçilmiş üç geçiş (PSM6, sparse PSM11, yerel eşikleme), koşullu deskew/büyütme, çok satırlı eşleme ve kaynak koordinatlarında kutu füzyonu içerir. CLAHE ve geniş karakter düzeltmesi yalnız deney seçenekleridir, zorunlu akışta değildir.
 
 ## İki çalışma modu
 
@@ -46,8 +46,6 @@ Doğrulanan geliştirme ortamı: Python **3.13.14**, Streamlit **1.67.0**, Pillo
 ```powershell
 git clone https://github.com/pellindemirell/veilnexa.git
 cd veilnexa
-# Yalnız recall adayını incelemek için (main kararlı kaynak olarak ayrı kalır):
-git switch codex/recall-launch-readiness
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
@@ -112,7 +110,7 @@ Tesseract PATH'te değilse önce ortam değişkenini tanımlayın. Portable orta
 
 2 Aralık aday kalite kapısı: **125 test geçti**, hata/başarısız/atlanan yok; mevcut93 ve32 yeni test. [Geliştirme deneyleri](docs/benchmarks/development-ablation-initial.md), [aday seçimi](docs/benchmarks/development-chosen.md), [veri protokolü](data/recall-v1/PROTOCOL.md). 36 geliştirme ve108 yeni değerlendirme belgesinin şablon aileleri ayrıldı ve hash'leri optimizasyondan önce kilitlendi. Geliştirme skorları bağımsız başarı olarak sunulmaz; eski20 belge ve docs/evaluation.json tarihsel baseline olarak korunur.
 
-Ek freeze bütünlüğü testiyle **126 farklı kontrol** vardır; [Linux CI](https://github.com/pellindemirell/veilnexa/actions/runs/46751934863) başarılı. [Draft PR #14](https://github.com/pellindemirell/veilnexa/pull/14), [son denetim ve tüm dosya/commit envanteri](docs/FINAL-AUDIT.md). Henüz main'e merge edilmedi.
+Ek freeze bütünlüğü testiyle **126 farklı kontrol** vardır; [merge main CI](https://github.com/pellindemirell/veilnexa/actions/runs/46754749874) başarılı. [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) merge edildi; [güncel kabul tablosu](docs/POST-MERGE-VERIFICATION.md), [geliştirme dosya/commit envanteri](docs/FINAL-AUDIT.md).
 
 Nihai bağımsız karşılaştırma, aday kaynak hash'leri dondurulduktan sonra tek kez yapılır. Tür eşitliği ve union IoU>=0.5 eşlemesi, TP/FP/FN, tür/kalite grupları, hassas piksel kapsaması, fazla sansür, P50/P95 ve örneklenmiş süreç ağacı belleği raporlanır. Referans: i7-13700H, 31,7 GiB RAM, Windows/Python 3.13.14, OMP_THREAD_LIMIT=1. Gerçek belgeler ve farklı cihazlar için hız/başarı garantisi yoktur.
 
@@ -149,7 +147,7 @@ Görüntüler ve OCR metni global cache'e, uygulama loguna veya kullanıcı veri
 
 ## Yayın ve katkı
 
-Mevcut Streamlit uygulaması aynı repo/main/app.py bağlantısıyla korunuyor. Kullanıcı mevcut main için yeniden başlatmayı onayladı; marka düzeldi. Recall adayının main'e birleştirilmesi, canlı sürüm güncellemesi ve release/final lansman ayrı onay bekler. Cloud loglarında Python3.14.10 ve platformun PyArrow26.0.1→24.0.0 değişikliği görüldü; yerel/CI3.13 ile tam ortam eşitliği iddia edilmez. Yeni deployment, URL veya görünürlük değişikliği yapılmadı. Ayrıntılar: [lansman denetimi](docs/LAUNCH-AUDIT.md), [yayın kapıları](docs/RELEASE.md).
+Mevcut Streamlit uygulaması aynı repo/main/app.py bağlantısıyla korunuyor. Kullanıcı mevcut main için yeniden başlatmayı onayladı; marka düzeldi. Recall akışı onaylı PR #14 merge ve otomatik mevcut-uygulama güncellemesiyle main/canlıda; release ve final lansman ayrı onay bekler. Cloud loglarında Python3.14.10 ve platformun PyArrow26.0.1→24.0.0 değişikliği görüldü; yerel/CI3.13 ile tam ortam eşitliği iddia edilmez. Yeni deployment, URL veya görünürlük değişikliği yapılmadı. Ayrıntılar: [lansman denetimi](docs/LAUNCH-AUDIT.md), [yayın kapıları](docs/RELEASE.md).
 
 Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje kaynak kodu MIT lisanslıdır; mevcut LICENSE ve tarihsel telif satırı korundu. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
 

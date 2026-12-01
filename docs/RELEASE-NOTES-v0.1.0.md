@@ -1,6 +1,6 @@
 # Veilnexa v0.1.0 — prepared release notes
 
-**READY as a review draft; NOT PUBLISHED.** No tag or GitHub Release was created. Target commit is selected only after approved main merge; the candidate is on `codex/recall-launch-readiness`. Current live demo still runs main's earlier pipeline.
+**READY as a review draft; NOT PUBLISHED.** No tag or GitHub Release was created. PR #14 was merged with explicit approval as d82d652, preserving all13 phase commits. The same live app now runs the frozen pipeline and passed renewed anonymous checks. Release/tag publication still needs separate approval.
 
 Privacy Beyond the Surface · Intelligent Sensitive Data Redaction Studio.
 
@@ -34,7 +34,7 @@ Reference: i7-13700H,31.7GiB RAM, Windows/Python3.13.14, Tesseract5.5.3, OMP_THR
 
 125-test full local run passed, plus the new source-freeze integrity gate (126 distinct checks); original93 tests preserved. Real OCR,3 Chromium E2E scenarios, box transforms, PNG pixels, metadata and demo restrictions covered. Linux CI status is recorded separately in LAUNCH-AUDIT.md.
 
-The existing [main demo](https://veilnexa.streamlit.app/) passed two clean anonymous Chromium sessions after the approved reboot. Actual OCR, edit/approval/export/download, all output pixels and metadata were verified; a visitor query could not enable local upload. The candidate is not deployed there.
+The existing [main demo](https://veilnexa.streamlit.app/) passed two clean anonymous Chromium sessions after the approved reboot. Actual OCR, edit/approval/export/download, all output pixels and metadata were verified; a visitor query could not enable local upload. After the approved merge/update, two new anonymous contexts verified the frozen recall pipeline there; see live-recall-qa.json.
 
 All results are limited synthetic measurements with one font family and a small set of programmatic layouts. They do not guarantee real-document recall, regulatory compliance or complete privacy. Excess redaction and latency increased; P95 is only about80ms below the reference target. Unselected sensitive areas remain visible. Review every output.
 
@@ -42,7 +42,7 @@ Cloud currently uses Python3.14.10 and overrides pinned PyArrow26.0.1 with24.0.0
 
 ## Approval gates
 
-- Main merge and candidate live update require user approval.
+- Main merge and existing-app update were approved and completed; renewed live acceptance passed.
 - Recheck live acceptance after any candidate deployment.
 - Resolve or explicitly decide the Cloud runtime/dependency discrepancy.
 - Create v0.1.0 tag/release only after separate approval; publish LinkedIn material only after final launch approval.

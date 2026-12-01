@@ -1,6 +1,6 @@
 # Veilnexa — paylaşım materyalleri
 
-Durum: hazırlanmış taslaklar; LinkedIn'e gönderilmedi. Main merge, yeni canlı sürüm ve nihai lansman/release ayrı onay bekler. Video gerçek yerel adaydan çekilmiştir; mevcut Cloud main demosuyla sürüm farkı açıkça belirtilir.
+Durum: hazırlanmış taslaklar; LinkedIn'e gönderilmedi. Main merge ve mevcut Cloud güncellemesi açık onayla tamamlandı; nihai lansman/release ayrı onay bekler. Video, canlıya alınan aynı dondurulmuş akışın gerçek yerel kaydıdır.
 
 Marka: **Veilnexa** · **Privacy Beyond the Surface** · **Intelligent Sensitive Data Redaction Studio**.
 
@@ -8,15 +8,15 @@ Marka: **Veilnexa** · **Privacy Beyond the Surface** · **Intelligent Sensitive
 
 Veilnexa — Privacy Beyond the Surface.
 
-Belge ve ekran görüntülerindeki hassas alanları paylaşmadan önce incelemek ve kalıcı olarak kapatmak için geliştirdiğim Intelligent Sensitive Data Redaction Studio'nun yeni OCR adayını hazırladım.
+Belge ve ekran görüntülerindeki hassas alanları paylaşmadan önce incelemek ve kalıcı olarak kapatmak için geliştirdiğim Intelligent Sensitive Data Redaction Studio'nun güncel OCR akışını hazırladım.
 
 Tesseract Türkçe/İngilizce OCR; kimlik, TR IBAN, telefon ve e-posta adayları; elle düzenlenen kutular ve kaynak metadata taşımayan PNG çıktısı. Yeni akışta yön kontrolü, seçilmiş OCR geçişleri, deskew/büyütme ve çok satırlı eşleme birlikte çalışıyor.
 
 Optimizasyondan önce sabitlenen 108 bağımsız sentetik belgede eski pipeline 302 TP / 4 FP / 82 FN, aday 384 TP / 0 FP / 0 FN verdi. Aday precision/recall/F1 %100, piksel kapsaması %99,90; i7-13700H Windows referansında P95 2,92 sn. Fazla sansür oranı %18,59’dan %21,04’e çıktı. Bu sınırlı, tek font ailesiyle üretilmiş setteki sonuçlar gerçek belge garantisi değildir; insan incelemesi gerekir.
 
-Gerçek ürün akışı videoda. Aday kod ve benchmark: https://github.com/pellindemirell/veilnexa/tree/codex/recall-launch-readiness
+Gerçek ürün akışı videoda. Kod ve benchmark: https://github.com/pellindemirell/veilnexa
 
-Mevcut main demosu: https://veilnexa.streamlit.app/ — yalnız kurgusal örnekler; yeni recall akışı henüz bu demoya alınmadı. Birleştirme/yayın onayı bekliyor.
+Canlı demo: https://veilnexa.streamlit.app/ — yalnız kurgusal örnekler. Yeni akış main ve canlıda doğrulandı; GitHub Release/final lansman onayı ayrıca bekleniyor.
 
 #Python #OpenSource #DataPrivacy #ComputerVision
 
@@ -30,9 +30,9 @@ Turkish/English Tesseract OCR identifies candidate Turkish IDs, TR IBANs, phone 
 
 On 108 independent synthetic documents frozen before optimization, the baseline produced 302 TP / 4 FP / 82 FN and the candidate 384 TP / 0 FP / 0 FN. Candidate precision/recall/F1 were 100%, pixel coverage 99.90%, and P95 analysis 2.92 s on the documented i7-13700H Windows reference. Excess redaction increased from 18.59% to 21.04%. These limited, single-font synthetic results do not establish real-document accuracy or safety; human review remains necessary.
 
-The video shows the actual local candidate. Code and benchmark: https://github.com/pellindemirell/veilnexa/tree/codex/recall-launch-readiness
+The video shows the actual local application with the same frozen pipeline now deployed. Code and benchmark: https://github.com/pellindemirell/veilnexa
 
-Current main demo: https://veilnexa.streamlit.app/ — fictional examples only. The new recall pipeline is not deployed there yet; merge/publication approval is pending.
+Live demo: https://veilnexa.streamlit.app/ — fictional examples only. The new pipeline was merged and verified live with approval. GitHub Release/final launch approval remains separate.
 
 #Python #OpenSource #DataPrivacy #ComputerVision
 

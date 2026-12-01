@@ -5,6 +5,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import subprocess
 
 from PIL import Image, ImageChops, ImageDraw
 from playwright.sync_api import expect, sync_playwright
@@ -85,7 +86,8 @@ def verify():
                         'real OCR4 candidates (runtime requires tur+eng)','draw/move/resize/delete',
                         'approval gate','PNG download name','all output pixels','RGB/no metadata',
                         'no uploader','query cannot enable local mode'],
-                limitation='Existing main only; candidate branch not deployed. No second physical device. Live Python3.14.10/PyArrow24 differs from local/CI pins.')
+                local_checkout_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+                limitation='Checks the existing live UI; server revision/runtime are established separately from deployment logs. No second physical device used.')
     (output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False))
 

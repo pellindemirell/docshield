@@ -1,5 +1,6 @@
 # Veilnexa uygulama durumu
 
+**Onay sonrası güncel durum:** PR #14, d82d652 ile main’e merge edildi; mevcut Cloud yeni akışı yükledi ve anonim kabul tekrar geçti. Recall #13 tamamlanıp kapatıldı; #11 ortam farkı, #12 ayrı release/final lansman için açık. Aşağıdaki önceki kayıtlar kendi zamanlarına aittir. Güncel tablo: [POST-MERGE-VERIFICATION.md](POST-MERGE-VERIFICATION.md).
 Hedef: v0.1.0. Tarih: 1 Aralık 2026. Yerel branch: `main`.
 
 **Güncel durum:** Public repo ve MIT korunur. Onaylı reboot sonrası mevcut main demosu Veilnexa markasıyla anonim işlevsel kontrolü geçti. Recall adayı ayrı branch'te; main merge, aday canlı güncelleme ve release/final lansman onay bekler. Cloud runtime farkı açıktır. Aşağıdaki P01–P12 tablosu ve önceki onay kayıtları tarihseldir; yeni görev kanıtları [LAUNCH-AUDIT.md](LAUNCH-AUDIT.md) içindedir.
