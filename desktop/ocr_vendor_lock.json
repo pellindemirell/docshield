@@ -1,0 +1,38 @@
+{
+  "sources": {
+    "tesseract": {
+      "repository": "https://github.com/tesseract-ocr/tesseract.git",
+      "commit": "4292f6890aa86ef64eba32090358f40f69dd6d28",
+      "version": "5.5.5",
+      "verified_tag_object": "9a4ea5129422277b3bf316e2c29bd57544981aae"
+    },
+    "leptonica": {
+      "repository": "https://github.com/DanBloomberg/leptonica.git",
+      "commit": "13275a278eb55b5746e33f95fbf5a2c8f604b3ab",
+      "version": "1.87.0"
+    },
+    "vcpkg": {
+      "repository": "https://github.com/microsoft/vcpkg.git",
+      "commit": "fc552522c802fb725096eae0db11a108133b08e7",
+      "ports": {"libpng": "1.6.59#1", "zlib": "1.4"}
+    }
+  },
+  "downloads": {
+    "eng.traineddata": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/eng.traineddata",
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+    },
+    "tur.traineddata": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/tur.traineddata",
+      "sha256": "7393381111e1152420fc4092cb44eef4237580d21b92bf30d7d221aad192c6b7"
+    },
+    "tessdata-license.txt": {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/65727574dfcd264acbb0c3e07860e4e9e9b22185/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "python-3.13.14-embed-amd64.zip": {
+      "url": "https://www.python.org/ftp/python/3.13.14/python-3.13.14-embed-amd64.zip",
+      "sha256": "90b4e5b9898b72d744650524bff92377c367f44bd5fbd09e3148656c080ad907"
+    }
+  }
+}

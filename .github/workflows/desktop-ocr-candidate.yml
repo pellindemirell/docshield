@@ -1,0 +1,75 @@
+name: Windows OCR candidate (not a release)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/desktop-ocr-candidate.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.14'
+          architecture: x64
+      - name: Validate recipe and compile pinned OCR source
+        shell: pwsh
+        run: |
+          python -m unittest discover -s desktop -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $vswhere = Join-Path "${env:ProgramFiles(x86)}" 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'MSVC tools not found on the runner' }
+          $dump = Get-ChildItem -Path "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" -File | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $dump) { throw 'dumpbin not found on the runner' }
+          python desktop/build_ocr_vendor.py --dumpbin $dump.FullName --output "$env:RUNNER_TEMP/ocr-candidate"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build desktop ZIP and test packaged entry point with PNG and JPEG
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $lock = Get-Content 'desktop/ocr_vendor_lock.json' -Raw | ConvertFrom-Json
+          $runtime = $lock.downloads.'python-3.13.14-embed-amd64.zip'
+          $embed = Join-Path $env:RUNNER_TEMP 'python-3.13.14-embed-amd64.zip'
+          curl.exe --fail --silent --show-error --location --proto '=https' $runtime.url --output $embed
+          $ocr = Join-Path $env:RUNNER_TEMP 'ocr-candidate/tesseract-5.5.5-win-x64-candidate.zip'
+          $ocrHash = (Get-Content "$ocr.sha256" -Raw).Split(' ')[0]
+          python -m pip install 'PyInstaller==6.16.0' -r requirements-dev.txt
+          python -m playwright install chromium
+          $output = Join-Path $env:RUNNER_TEMP 'desktop-candidate'
+          python desktop/build_windows.py --python-zip $embed --python-sha256 $runtime.sha256 --ocr-zip $ocr --ocr-sha256 $ocrHash --output $output
+          $zip = Join-Path $output 'Veilnexa-Windows-x64.zip'
+          $extracted = Join-Path $env:RUNNER_TEMP 'Türkçe test folder'
+          Expand-Archive -LiteralPath $zip -DestinationPath $extracted
+          $package = Join-Path $extracted 'Veilnexa-Windows-x64'
+          $ocrProof = Join-Path $env:RUNNER_TEMP 'ocr-candidate'
+          foreach ($format in @('PNG','JPEG')) {
+            python desktop/verify_windows_package.py --package $package --fixture data/sample/public/sample-01.png --input-format $format | Tee-Object -FilePath "$ocrProof/packaged-$format.txt"
+          }
+          Copy-Item -LiteralPath "$package/BUILD.json" -Destination "$ocrProof/desktop-BUILD.json"
+          Copy-Item -LiteralPath "$zip.sha256" -Destination "$ocrProof/desktop-zip.sha256"
+      - name: Retain verification evidence only (no executable or ZIP)
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-ocr-candidate-evidence
+          path: |
+            ${{ runner.temp }}/ocr-candidate/vendor-inventory.json
+            ${{ runner.temp }}/ocr-candidate/tesseract-pe-dependencies.txt
+            ${{ runner.temp }}/ocr-candidate/packaged-*.txt
+            ${{ runner.temp }}/ocr-candidate/desktop-BUILD.json
+            ${{ runner.temp }}/ocr-candidate/desktop-zip.sha256
+          if-no-files-found: warn
+          retention-days: 7

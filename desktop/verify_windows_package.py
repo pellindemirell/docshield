@@ -11,6 +11,7 @@ import platform
 from queue import Empty, Queue
 import re
 import subprocess
+import sys
 import threading
 import time
 from urllib.request import ProxyHandler, build_opener
@@ -24,7 +25,7 @@ def consume_output(pipe, queue):
         queue.put(line.rstrip())
 
 
-def run_browser(address, fixture, browser_channel):
+def run_browser(address, fixture, browser_channel, input_format):
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=browser_channel)
         context = browser.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
@@ -37,9 +38,12 @@ def run_browser(address, fixture, browser_channel):
         with Image.open(fixture) as input_image:
             source = input_image.convert("RGB")
         source_bytes = BytesIO()
-        source.save(source_bytes, "PNG")
+        source.save(source_bytes, input_format, **({"quality": 96} if input_format == "JPEG" else {}))
+        with Image.open(BytesIO(source_bytes.getvalue())) as uploaded_image:
+            source = uploaded_image.convert("RGB")
         page.locator('input[type="file"]').set_input_files({
-            "name": "test-fixture.png", "mimeType": "image/png", "buffer": source_bytes.getvalue(),
+            "name": f"test-fixture.{input_format.lower()}",
+            "mimeType": f"image/{input_format.lower()}", "buffer": source_bytes.getvalue(),
         })
         page.get_by_role("button", name="Yüklenen görüntüyü aç", exact=True).click()
         expect(page.locator("svg.canvas")).to_be_visible()
@@ -73,7 +77,7 @@ def run_browser(address, fixture, browser_channel):
         browser.close()
 
 
-def verify(package, fixture, browser_channel):
+def verify(package, fixture, browser_channel, input_format):
     assert os.name == "nt"
     package = package.resolve(strict=True)
     launch = package / "Veilnexa.exe"
@@ -98,12 +102,12 @@ def verify(package, fixture, browser_channel):
                         raise RuntimeError("Packaged launcher failed before readiness.")
                     continue
                 print(line, flush=True)
-                found = re.search(r"http://127\.0\.0\.1:\d+", line)
+                found = re.fullmatch(r"Veilnexa hazır: (http://127\.0\.0\.1:\d+)", line)
                 if found:
-                    ready = found.group(0)
+                    ready = found.group(1)
                     break
             assert ready is not None, "Packaged launcher did not report a loopback address."
-            run_browser(ready, fixture.resolve(strict=True), browser_channel)
+            run_browser(ready, fixture.resolve(strict=True), browser_channel, input_format)
             process.stdin.write("\n")
             process.stdin.flush()
             assert process.wait(timeout=20) == 0
@@ -117,7 +121,7 @@ def verify(package, fixture, browser_channel):
                 "platform": platform.platform(),
                 "launcher_sha256": launcher_sha256,
                 "source_commit": json.loads((package / "BUILD.json").read_text(encoding="utf-8"))["source_commit"],
-                "checks": ["packaged EXE", "loopback", "local upload of synthetic PNG", "real OCR four candidates",
+                "checks": ["packaged EXE", "loopback", f"local upload of synthetic {input_format}", "real OCR four candidates",
                            "delete and add boxes", "review gate", "actual PNG download", "all pixels", "no source metadata",
                            "server stops after Enter"],
                 "limitation": "Automation alone does not prove a clean OS or the default-browser handoff; record these separately."
@@ -134,8 +138,13 @@ def main():
     parser.add_argument("--package", type=Path, required=True, help="Extracted Veilnexa-Windows-x64 directory.")
     parser.add_argument("--fixture", type=Path, required=True, help="Only data/sample/public/sample-01.png from this repository.")
     parser.add_argument("--browser-channel", choices=("msedge", "chrome"), default=None)
+    parser.add_argument("--input-format", choices=("PNG", "JPEG"), default="PNG")
     args = parser.parse_args()
-    print(json.dumps(verify(args.package, args.fixture, args.browser_channel), ensure_ascii=False, indent=2))
+    # Keep Turkish packaged output and diagnostics readable when redirected by Windows CI.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    print(json.dumps(verify(args.package, args.fixture, args.browser_channel, args.input_format), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
