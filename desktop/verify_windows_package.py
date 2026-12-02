@@ -11,6 +11,7 @@ import platform
 from queue import Empty, Queue
 import re
 import subprocess
+import sys
 import threading
 import time
 from urllib.request import ProxyHandler, build_opener
@@ -139,6 +140,10 @@ def main():
     parser.add_argument("--browser-channel", choices=("msedge", "chrome"), default=None)
     parser.add_argument("--input-format", choices=("PNG", "JPEG"), default="PNG")
     args = parser.parse_args()
+    # Keep Turkish packaged output and diagnostics readable when redirected by Windows CI.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     print(json.dumps(verify(args.package, args.fixture, args.browser_channel, args.input_format), ensure_ascii=False, indent=2))
 
 

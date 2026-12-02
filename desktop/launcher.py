@@ -11,6 +11,7 @@ import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 from urllib.request import ProxyHandler, build_opener
 import webbrowser
@@ -169,14 +170,16 @@ def serve(root, no_browser):
             raise ctypes.WinError(ctypes.get_last_error())
     for _ in range(3):
         port = available_port()
-        with subprocess.Popen(
+        with tempfile.TemporaryFile() as startup_log, subprocess.Popen(
             [str(python), "-X", "utf8", "-m", "streamlit", "run", str(app),
              "--server.address", ADDRESS, "--server.port", str(port),
              "--server.headless", "true", "--server.fileWatcherType", "none",
              "--server.enableCORS", "true", "--server.enableXsrfProtection", "true",
              "--server.maxUploadSize", "10", "--browser.gatherUsageStats", "false"],
             cwd=app.parent, env=packaged_env(ocr, tessdata),
-            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL,
+            stdout=startup_log if no_browser else subprocess.DEVNULL,
+            stderr=subprocess.STDOUT if no_browser else subprocess.DEVNULL,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP,
         ) as process:
             job = None
@@ -184,6 +187,11 @@ def serve(root, no_browser):
                 job = ProcessJob()
                 job.attach(process.pid)
                 if not healthy(port, process, time.monotonic() + 45):
+                    if no_browser:
+                        size = startup_log.seek(0, os.SEEK_END)
+                        startup_log.seek(max(0, size - 4096))
+                        print(f"Packaged startup attempt failed (code={process.poll()}):", flush=True)
+                        print(startup_log.read().decode("utf-8", errors="backslashreplace"), flush=True)
                     continue  # If ownership changed, use a different available port.
                 url = f"http://{ADDRESS}:{port}"
                 print(f"Veilnexa hazır: {url}", flush=True)
@@ -214,6 +222,7 @@ def main():
     args = parser.parse_args()
     if args.no_browser and hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     try:
         root = Path(sys.executable).resolve().parent
         serve(root, args.no_browser)
