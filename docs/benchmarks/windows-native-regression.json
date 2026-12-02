@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-02",
+  "purpose": "New native OCR regression only; no tuning and no recall-v1 evaluation access",
+  "dataset": "Original 20 known synthetic holdout documents; not a new blind test",
+  "documents": 20,
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tesseract": "5.5.5",
+  "languages": [
+    "tur",
+    "eng"
+  ],
+  "omp_thread_limit": 1,
+  "ocr_errors": 0,
+  "overall": {
+    "tp": 70,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9722222222222222,
+    "f1": 0.9859154929577465
+  },
+  "geometry": {
+    "expected_pixels": 434123,
+    "covered_pixels": 419549,
+    "redacted_pixels": 552161,
+    "excess_pixels": 132612
+  },
+  "p50_seconds": 1.4820223999995505,
+  "p95_seconds": 3.2522930649976844,
+  "input_sha256": {
+    "sample-21": "6e59b695840e4951d4b77771d81475f278183fe04fa6eace09b6c1ad8f83d535",
+    "sample-22": "a5bfddd2ec8300e43a5534d6bdd5b12d88336614cf30d2026bc9194ebcb25036",
+    "sample-23": "c237aab05bd554674218e19b48a826f3cec850550359cc0e311d6ac8e7f046fd",
+    "sample-24": "23a08b41fa181a15bb00eab0b8295f5c0299ee5a821b77d27da6dc4e527432fb",
+    "sample-25": "c4132c3bae6ef8fedb1ba424110fdf5604676c24d8870c7d5089f252e9b18172",
+    "sample-26": "ac66f56d09f6f4cef056771f6540207af4845afb7e6569add1d47e70af9640ec",
+    "sample-27": "ebb9520873e2d5465439a4d847d356ab33c394d71aea16526debaa51dd8bc325",
+    "sample-28": "4665e54a26450c69d1de1d4dcd2854ed91085795db913bde910bc34cc352bfd8",
+    "sample-29": "8e921c82a6286a849f89809f6cb8a478ab774f07b381c08c4a214789e43293ca",
+    "sample-30": "b7298b42861712beb7917bde68b213f4f9917d3e5666d495d0ffe8a97e832ec3",
+    "sample-31": "245d8c8cac10e94490e6b456cc344d188fdbc28fef67904aa716e58187c03276",
+    "sample-32": "48bfe2efe42987608d42ec9153ad40d22c3a90c7e60a8d3dca8d889763eb3318",
+    "sample-33": "0dad4a4c5da115d4dc47ebd85ed4338ec45f37cccda7cf313cbae3530969b14c",
+    "sample-34": "aa3ba67d3d1fa4d03f3ed0ee389047a74591a989890cef38c352e4f28cfda178",
+    "sample-35": "089898fe320e13d355b1761b0a6714a35fd0c0f1cb73a02b362e6943d327fc4a",
+    "sample-36": "2709197b31eaf1f0b4c421316fda8124bacd9bcf1fbdf89280a402b5765a0d89",
+    "sample-37": "d75e33b432bf14aa4fba036bc3d1010c6e756e5fafe1a504d6d85b840e58fc7d",
+    "sample-38": "97ad4341e5a03913d6d9ed46dc99d160b0b5d1a084e0511729a466244b0a47ff",
+    "sample-39": "dabd22e9004a324c28cee84daadd3dd1f244dd9bc4dc149377ae8756e2784298",
+    "sample-40": "24557ceab915e252194d2f9f226d1f38b8911ce15b0e89d1276c6307c96b4962"
+  },
+  "manifest_sha256": "a78ef2d0b42bd1811a0f90a859bb2cdf317f90534c2d78041a531309d6fbdb55",
+  "limitation": "Single developer-host run using extracted package runtime and native OCR. No clean-OS, memory-peak, Cloud latency or 108-document benchmark claim.",
+  "archive_sha256": "79736f209bbb7dafd32adab4953d492d980d34fb5ff88e25fc55ec2aeaf77644",
+  "source_commit": "3e446a46c32d7c3c2e4a4740ee29fda5ecf0fe92",
+  "measurement_script_sha256": "f676213a1507fc2ab04e42970813f3a4c40f09b30484d34dfc0c352b1b9f631f"
+}

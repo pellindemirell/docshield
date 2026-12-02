@@ -2,12 +2,15 @@
 
 ## Güncel durum | 2 Aralık 2026
 
-- Public depo ve MIT lisansı korunuyor. Ana dal: `0f549604f594159f35664fb257ca86b21a1e3479`. Son işlevsel kaynak değişikliği, birleşen [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) ile `d82d652`; sonrasındaki doğrulama kaydı ve medya değişiklikleri ayrı kaydedildi.
-- [Canlı demo](https://veilnexa.streamlit.app/) sentetik örneklerle çalışır. Yeni OCR akışı mevcut adreste doğrulandı; gerçek belge yükleme yalnız yerel modda sunulur.
-- 108 bağımsız sentetik belgede precision/recall/F1 %100, hassas piksel kapsaması %99,90, referans P95 2,920 sn. Bu rakamlar gerçek belge performansı garantisi değildir. [Ölçüm raporu](EVALUATION.md).
-- [Main Linux CI](https://github.com/pellindemirell/veilnexa/actions/runs/46756901181) başarılı. Dondurulmuş OCR kaynakları bu teslim çalışmasında değiştirilmedi.
-- [#11](https://github.com/pellindemirell/veilnexa/issues/11) ortam farkı için, [#12](https://github.com/pellindemirell/veilnexa/issues/12) yayın için açık. [#13](https://github.com/pellindemirell/veilnexa/issues/13) kapalı.
-- Windows ZIP temiz Windows x64 kabulünden geçmeden ve sürüm yayımlanmadan proje Completed olarak işaretlenmez. [Yayın kapıları](RELEASE.md) · [Teslim durumu](FINAL-DELIVERY-REPORT.md).
+- **BLOCKED, Completed değil.** P01–P10 tekrar uygulanmadı. Repo görünürlüğü Public ve MIT/commit geçmişi korunur.
+- [PR #20](https://github.com/pellindemirell/veilnexa/pull/20): Windows kaynak/paketleme ve lisans kontrolleri, mevcut Cloud çiftinin CI doğrulaması, yeni teslim kanıtları. Paket kaynak commit'i `3e446a46c32d7c3c2e4a4740ee29fda5ecf0fe92`; uygulamanın dondurulmuş 26 girdisi aynı.
+- Gerçek yerel `Veilnexa-Windows-x64.zip` **113.800.751 bayt**, SHA-256 `79736f209bbb7dafd32adab4953d492d980d34fb5ff88e25fc55ec2aeaf77644`. Lisans ve bütünlük kontrolü; geliştirici Windows'ta EXE/Edge ile PNG+JPEG OCR, kutular, onay, tam PNG pikselleri/metadata ve kapanış PASS. Temiz Windows ve varsayılan tarayıcı aktarımı **NOT RUN**.
+- 11 paketleme kontrolü ve [Windows native CI](https://github.com/pellindemirell/veilnexa/actions/runs/46892744954) PASS. [İki Linux profilinde](https://github.com/pellindemirell/veilnexa/actions/runs/46892734397) **126'şar test PASS**; orijinal 93 test korunuyor.
+- Mevcut [canlı demo](https://veilnexa.streamlit.app/) ve anonim işlevsel kabulü korunur. Python3.14.10/PyArrow24 profili CI'da doğrulandı; tam eşitlik, silip yeniden deploy gerektirdiği için **BLOCKED**, #11 açık.
+- Paket runtime'ının 20 bilinen eski holdout belgesinde ayrı gözlem ölçümü: 70 TP/0 FP/2 FN, P95 3,252 sn. Bu koşudan sonra ayar yapılmadı. Tarihsel 108 belge/384-0-0 ve P95 2,920 sn ile eski 20 belge/59-2-13 raporları değiştirilmedi; 108 set yeniden çalıştırılmadı.
+- Kullanıcı zorunlu koşullardan sonra otonom Release yetkisi verdi; yeni onay beklenmiyor. Temiz Windows kabulü ve açık koşullar nedeniyle tag/Release/indirme linki oluşturulmadı. #12/#16 açık; LinkedIn gönderisi yok.
+- Merkezi portfolio-roadmap deposu başlangıçta boş bulundu. PROJECT-STATUS.md `012db14482d8a92f57014eebc3579c15df4054f9` commit’iyle gönderildi; Veilnexa BLOCKED, Completed değil. BillParse başlatılmadı; projects/02-billparse.md henüz yok.
+- Ayrıntılar: [Nihai teslim raporu](FINAL-DELIVERY-REPORT.md), [lisanslar](WINDOWS-LICENSE-AUDIT.md), [Cloud kararı](CLOUD-RUNTIME-DECISION.md).
 
 ## Tarihsel faz notları
 

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Europe/Istanbul",
+  "windows_caption": "Microsoft Windows 11 Pro",
+  "windows_version": "10.0.26300",
+  "architecture": "64 bit",
+  "elevated": false,
+  "system_sandbox_binary_exists": false,
+  "available_vm_commands": {
+    "vmrun.exe": false,
+    "WindowsSandbox.exe": false,
+    "VBoxManage.exe": false,
+    "qemu-system-x86_64.exe": false,
+    "docker.exe": true
+  },
+  "sandbox_feature_query": "İstenen işlem için yükseltme gerekiyor.\r\n",
+  "clean_windows_acceptance": "NOT RUN",
+  "reason": "This developer host already has Python, Git and a native build toolchain. No accessible approved clean Windows x64 guest was found. No Windows feature, UAC or security setting was changed.",
+  "docker_daemon": "NOT AVAILABLE: dockerDesktopLinuxEngine named pipe absent; docker CLI alone is installed"
+}

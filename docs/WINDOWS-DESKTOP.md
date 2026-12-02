@@ -1,6 +1,6 @@
 # Veilnexa Desktop: Windows x64
 
-**Durum: kaynak kodu ve kabul aracı hazır; Windows dağıtım dosyası henüz doğrulanmadı.** Bir ZIP üretilebilse bile temiz ortam kabulü ve bileşen lisans denetimi tamamlanmadan yayımlanmaz. Var olmayan bir indirme bağlantısını paylaşmayın.
+**Durum: yerel ZIP/SHA-256, lisans/bütünlük kontrolü ve geliştirici Windows’ta gerçek EXE kabulü hazır; temiz Windows x64 kabulü NOT RUN.** [Paket kimliği ve gerçek testler](FINAL-DELIVERY-REPORT.md) · [Lisans incelemesi](WINDOWS-LICENSE-AUDIT.md). Temiz ortam kabulü tamamlanmadan yayımlanmaz; var olmayan indirme bağlantısı paylaşılmaz.
 
 ## Tasarım
 
@@ -57,7 +57,7 @@ Yeni ayrılmış bir build venv yolu kullanın. Derleyici doğruladığı commit
 1. **Otomasyon:** ZIP'i farklı yerde çıkarın (boşluk ve Türkçe karakterli bir yol da sınayın). Geliştirici ortamında `requirements-dev.txt` ve Chromium mevcutken, aşağıdaki araç çıkarılmış **EXE**'yi başlatır. Yerel moda fixture yükler, gerçek OCR ile 4 aday arar, kutu siler/ekler, inceleme onayı olmadan dışa aktarımı engeller, indirilen PNG'nin her pikselini ve metadata'sını karşılaştırır, Enter ile sunucunun kapandığını doğrular. Çıktıdaki SHA-256 ve commit'i saklayın. GitHub'ın önceden Python ve Git içeren çalışma makinesi bu aşamayı çalıştırabilir, ancak temiz işletim sistemi değildir.
 
    ```powershell
-   python desktop\verify_windows_package.py --package 'C:\build\çıkarılan dosyalar\Veilnexa-Windows-x64' --fixture data\sample\public\sample-01.png
+   python desktop\verify_windows_package.py --package 'C:\build\çıkarılan dosyalar\Veilnexa-Windows-x64' --fixture data\sample\public\sample-01.png --browser-channel msedge
    ```
 
 2. **Temiz Windows x64, manuel:** Mevcut/onaylı bir [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file) veya temiz bir Windows x64 test makinesi kullanın. Güvenlik korumaları çalışır durumda kalmalı. Ağ kapalı, girdi klasörü salt okunur olacak şekilde yalnız ZIP, SHA-256 ve sentetik örneği aktarın; uygulamayı test makinesinde yazılabilir bir klasöre çıkarın. Python/Git/Tesseract’ın sistemde kurulu olmadığını (bir mağaza takma adı kurulum değildir) ve standart kullanıcıyla çalıştığınızı belgeleyin. Ayrıca geliştirici bilgisayarındaki Visual C++ DLL’lerine, tarayıcıya veya kurulu OCR kütüphanelerine gizli bağımlılık olmadığını kontrol edin; yalnız Windows bileşenleri ve mevcut varsayılan tarayıcıya güvenilebilir. `Get-FileHash -Algorithm SHA256` sonucu ile sidecar'ı karşılaştırın. EXE'ye çift tıklayın ve varsayılan tarayıcının açıldığını, `127.0.0.1` adresini, sentetik PNG'de gerçek OCR sonuçlarını, kutu düzenlemeyi ve PNG indirmeyi kontrol edin. Enter sonrası önceki adresin artık cevap vermediğini doğrulayın. Windows sürümü/temizlik kanıtı, tarih, ZIP SHA-256, commit ve sonuçları raporlayın. Windows koruması engellerse korumayı kapatmayın; testi BLOCKED olarak kaydedin.

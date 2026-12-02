@@ -13,4 +13,8 @@ Gerçek bir belgeniz varsa yalnızca kendi bilgisayarınızda çalışan yerel m
 
 Kaynak kod ve ölçümler: https://github.com/pellindemirell/veilnexa
 
+Windows adayı farklı bir native OCR sürümü kullanıyor. Özgün 20 bilinen kurgu belgede ayrı ölçüm 70 doğru tespit, 0 yanlış pozitif, 2 kaçırılan alan ve P95 3,252 sn verdi; 108 belgelik önceki sonuç pakete taşınarak garanti edilmiyor.
+
+Editör notu — henüz paylaşmayın: Temiz Windows kabulü ve paketli Release bekleniyor. Doğrulanmış doğrudan indirme bağlantısı oluşmadığından bu taslağa eklenmedi. Güncel durum: https://github.com/pellindemirell/veilnexa/blob/main/docs/FINAL-DELIVERY-REPORT.md
+
 #Python #AçıkKaynak #VeriGizliliği

@@ -13,4 +13,8 @@ For personal documents, use the local mode on your own computer. Windows setup a
 
 Source code and benchmark: https://github.com/pellindemirell/veilnexa
 
+The Windows candidate uses a different native OCR build. A separate observation on the original 20 known synthetic documents found 70 true positives, no false positives and 2 missed fields, with P95 3.252 s. The historical 108-document result is not a performance guarantee for this package.
+
+Editorial note — do not publish yet: Clean Windows acceptance and the packaged release are pending. There is no verified direct download URL to add to this draft. Current status: https://github.com/pellindemirell/veilnexa/blob/main/docs/FINAL-DELIVERY-REPORT.md
+
 #Python #OpenSource #DataPrivacy

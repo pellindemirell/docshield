@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-02",
+  "browser": "Microsoft Edge, fresh Playwright contexts",
+  "archive_sha256": "79736f209bbb7dafd32adab4953d492d980d34fb5ff88e25fc55ec2aeaf77644",
+  "clean_windows_acceptance": "NOT RUN",
+  "default_browser_handoff": "NOT RUN",
+  "signature": "NotSigned",
+  "attempt_note": "Bundled Chromium helper did not complete on this developer host and was stopped. No security setting was changed. The identical acceptance helper completed with its existing msedge option.",
+  "PNG": {
+    "status": "PASS",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "launcher_sha256": "89ada34c8b3edf728148d88f5e3a560b8958bcfdcd0be6aa01a29455cec9b8ae",
+    "source_commit": "3e446a46c32d7c3c2e4a4740ee29fda5ecf0fe92",
+    "checks": [
+      "packaged EXE",
+      "loopback",
+      "local upload of synthetic PNG",
+      "real OCR four candidates",
+      "delete and add boxes",
+      "review gate",
+      "actual PNG download",
+      "all pixels",
+      "no source metadata",
+      "server stops after Enter"
+    ],
+    "limitation": "Automation alone does not prove a clean OS or the default-browser handoff; record these separately."
+  },
+  "JPEG": {
+    "status": "PASS",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "launcher_sha256": "89ada34c8b3edf728148d88f5e3a560b8958bcfdcd0be6aa01a29455cec9b8ae",
+    "source_commit": "3e446a46c32d7c3c2e4a4740ee29fda5ecf0fe92",
+    "checks": [
+      "packaged EXE",
+      "loopback",
+      "local upload of synthetic JPEG",
+      "real OCR four candidates",
+      "delete and add boxes",
+      "review gate",
+      "actual PNG download",
+      "all pixels",
+      "no source metadata",
+      "server stops after Enter"
+    ],
+    "limitation": "Automation alone does not prove a clean OS or the default-browser handoff; record these separately."
+  }
+}
