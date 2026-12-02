@@ -1,4 +1,5 @@
 """Unit checks for the new packaging code; never a substitute for Windows acceptance."""
+import json
 from pathlib import Path
 import socket
 import tempfile
@@ -63,6 +64,10 @@ class DesktopTests(unittest.TestCase):
             self.assertTrue((app / ".streamlit/config.toml").is_file())
             self.assertFalse((app / ".git").exists())
             self.assertFalse((app / "data/recall-v1").exists())
+            self.assertFalse((app / "data/sample/fixtures").exists())
+            manifest = json.loads((app / "data/sample/manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(manifest["samples"]), 5)
+            self.assertTrue(all(sample["public"] is True for sample in manifest["samples"]))
             self.assertFalse((app / "assets/promo").exists())
 
 

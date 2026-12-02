@@ -20,7 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = "Veilnexa-Windows-x64"
 PYTHON_VERSION = "3.13.14"
 PYINSTALLER_VERSION = "6.16.0"
-TRACKED_INPUTS = ("app.py", "src", "data/sample", "assets/favicon.svg", "assets/fonts", ".streamlit/config.toml")
+TRACKED_INPUTS = (
+    "app.py", "src", "data/sample/manifest.json", "data/sample/public",
+    "assets/favicon.svg", "assets/fonts", ".streamlit/config.toml",
+)
 
 
 def digest(path: Path) -> str:
@@ -82,6 +85,16 @@ def copy_tracked(app: Path) -> None:
         if (ROOT / relative).is_symlink():
             raise ValueError(f"Unexpected symlink in checkout: {relative}")
         shutil.copy2(ROOT / relative, target)
+    manifest_file = app / "data/sample/manifest.json"
+    manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
+    manifest["samples"] = [sample for sample in manifest["samples"] if sample.get("public") is True]
+    for sample in manifest["samples"]:
+        relative = Path(sample["image_path"])
+        sample_root = manifest_file.parent.resolve()
+        image = (sample_root / relative).resolve()
+        if not image.is_relative_to(sample_root / "public") or not image.is_file():
+            raise ValueError(f"Sample missing from public runtime assets: {sample['sample_id']}")
+    manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def copy_launcher_notices(destination: Path) -> None:
