@@ -15,6 +15,8 @@ import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from redistribution import add_runtime_notices
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = "Veilnexa-Windows-x64"
@@ -158,6 +160,7 @@ def package(args) -> None:
             "--only-binary=:all:", "--no-compile", "--target", str(runtime / "packages"),
             "--report", str(root / "PYTHON-DEPENDENCIES.json"), "-r", str(ROOT / "requirements.txt"),
             cwd=scratch)
+        add_runtime_notices(runtime / "packages", root / "third-party")
         copy_tracked(app)
         shutil.copyfile(ROOT / "LICENSE", root / "LICENSE.txt")
         shutil.copyfile(ROOT / "desktop/README-Windows.txt", root / "README-Windows.txt")

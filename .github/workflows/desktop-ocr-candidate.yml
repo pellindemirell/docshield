@@ -55,6 +55,13 @@ jobs:
           Expand-Archive -LiteralPath $zip -DestinationPath $extracted
           $package = Join-Path $extracted 'Veilnexa-Windows-x64'
           $ocrProof = Join-Path $env:RUNNER_TEMP 'ocr-candidate'
+          $notices = Join-Path $package 'third-party'
+          $noticeFiles = @('streamlit/LICENSE','streamlit/NOTICES','streamlit/SOURCE.txt','certifi/SOURCE.txt')
+          $noticeHashes = foreach ($name in $noticeFiles) {
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $notices $name)).Hash.ToLower()
+            "$hash  $name"
+          }
+          $noticeHashes | Set-Content -Encoding UTF8 "$ocrProof/runtime-notices.sha256"
           foreach ($format in @('PNG','JPEG')) {
             python desktop/verify_windows_package.py --package $package --fixture data/sample/public/sample-01.png --input-format $format | Tee-Object -FilePath "$ocrProof/packaged-$format.txt"
           }
@@ -71,5 +78,6 @@ jobs:
             ${{ runner.temp }}/ocr-candidate/packaged-*.txt
             ${{ runner.temp }}/ocr-candidate/desktop-BUILD.json
             ${{ runner.temp }}/ocr-candidate/desktop-zip.sha256
+            ${{ runner.temp }}/ocr-candidate/runtime-notices.sha256
           if-no-files-found: warn
           retention-days: 7
