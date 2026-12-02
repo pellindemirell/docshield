@@ -1,0 +1,57 @@
+"""Collect extra upstream notices that are not shipped in the runtime wheels."""
+from __future__ import annotations
+
+import hashlib
+from importlib.metadata import distributions
+from pathlib import Path
+from urllib.request import urlopen
+
+
+STREAMLIT_COMMIT = "89f84a3a8abf0ca28226ad902c945c854e4a763a"  # tag 1.67.0
+_STREAMLIT_RAW = f"https://raw.githubusercontent.com/streamlit/streamlit/{STREAMLIT_COMMIT}"
+STREAMLIT_NOTICES = {
+    "LICENSE": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+    "NOTICES": "91b92f3f3ef6a69efc35f2975a5e9ef08bdcdb3d7ce5f1c11553afce02aeec73",
+}
+PACKAGE_VERSIONS = {"streamlit": "1.67.0", "certifi": "2026.11.20"}
+_CERTIFI_SOURCE = (
+    "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/"
+    "certifi-2026.11.20.tar.gz"
+)
+_CERTIFI_SHA256 = "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
+_MAX_NOTICE_BYTES = 2 * 1024 * 1024
+
+
+def fetch_notice(name: str, expected: str) -> bytes:
+    with urlopen(f"{_STREAMLIT_RAW}/{name}", timeout=30) as response:
+        data = response.read(_MAX_NOTICE_BYTES + 1)
+    if len(data) > _MAX_NOTICE_BYTES or hashlib.sha256(data).hexdigest() != expected:
+        raise RuntimeError(f"Upstream Streamlit notice verification failed: {name}")
+    return data
+
+
+def add_runtime_notices(packages: Path, destination: Path) -> None:
+    versions = {dist.metadata["Name"].lower(): dist.version for dist in distributions(path=[str(packages)])}
+    for name, version in PACKAGE_VERSIONS.items():
+        if versions.get(name) != version:
+            raise RuntimeError(f"Re-audit bundled notices for {name}: expected {version}, got {versions.get(name)}")
+
+    notices = {name: fetch_notice(name, expected) for name, expected in STREAMLIT_NOTICES.items()}
+    streamlit_dir = destination / "streamlit"
+    streamlit_dir.mkdir(parents=True)
+    for name, data in notices.items():
+        (streamlit_dir / name).write_bytes(data)
+    (streamlit_dir / "SOURCE.txt").write_text(
+        f"Streamlit {PACKAGE_VERSIONS['streamlit']} (commit {STREAMLIT_COMMIT})\n"
+        f"https://github.com/streamlit/streamlit/tree/{STREAMLIT_COMMIT}\n",
+        encoding="utf-8",
+    )
+
+    certifi_dir = destination / "certifi"
+    certifi_dir.mkdir(parents=True)
+    (certifi_dir / "SOURCE.txt").write_text(
+        "Source for the bundled certifi release (Mozilla Public License 2.0):\n"
+        f"{_CERTIFI_SOURCE}\nSHA-256: {_CERTIFI_SHA256}\n"
+        "See the license included with the installed wheel under runtime/packages.\n",
+        encoding="utf-8",
+    )
