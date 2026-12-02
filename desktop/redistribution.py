@@ -105,3 +105,22 @@ def add_runtime_notices(packages: Path, destination: Path) -> None:
         "See the license included with the installed wheel under runtime/packages.\n",
         encoding="utf-8",
     )
+
+    elk_dir = destination / "elkjs"
+    elk_dir.mkdir(parents=True)
+    (elk_dir / "SOURCE.txt").write_text(
+        "Streamlit 1.67.0 frontend: elkjs 0.9.3 (EPL-2.0).\n"
+        f"Version evidence: {_STREAMLIT_RAW}/frontend/yarn.lock\n"
+        "Obtain the source and build instructions without charge:\n"
+        "https://github.com/kieler/elkjs/tree/a8304cf79fde75bc2ab1a89d28320f53f8637436\n"
+        "https://github.com/kieler/elkjs/archive/a8304cf79fde75bc2ab1a89d28320f53f8637436.tar.gz\n"
+        "Upstream release notes identify ELK 0.9.1 plus the unreleased ELK #955 fix:\n"
+        "https://github.com/kieler/elkjs/releases/tag/0.9.3\n"
+        "https://github.com/eclipse-elk/elk/tree/62d5909f96fad541bc101ad52dabaece6b7eab7e\n"
+        "https://github.com/eclipse-elk/elk/commit/7ca51784e42a24201f29bc13e458728b6fc61cdc\n"
+        "Wrapper src/, Java sources, build scripts and the unminified worker are available there.\n"
+        "Veilnexa does not modify elkjs/ELK. The full EPL-2.0 text is retained in\n"
+        "third-party/streamlit/NOTICES (elkjs section); this source-access notice\n"
+        "and that license must remain with redistributions of the component.\n",
+        encoding="utf-8",
+    )

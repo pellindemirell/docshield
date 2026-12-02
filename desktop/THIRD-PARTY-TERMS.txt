@@ -53,3 +53,8 @@ Streamlit and its frontend notices: third-party/streamlit/. certifi's unmodified
 MPL-2.0 component and corresponding versioned source location/hash:
 third-party/certifi/SOURCE.txt and its runtime wheel license. Other runtime
 wheel notices remain in runtime/packages/*dist-info/.
+Streamlit's elkjs 0.9.3 component retains EPL-2.0. Exact wrapper source, ELK Java
+base and upstream fix access instructions are in third-party/elkjs/SOURCE.txt;
+the component's full license is in Streamlit NOTICES. Retain this source notice.
+For JSZip's dual license we select MIT; for DOMPurify we select Apache-2.0.
+Streamlit's Source Code/Sans/Serif font notices (OFL-1.1) are retained in NOTICES.
