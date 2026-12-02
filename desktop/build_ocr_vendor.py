@@ -72,6 +72,8 @@ def configure(source, build, install, vcpkg, settings):
     command("cmake", "-S", source, "-B", build, "-A", "x64",
             f"-DCMAKE_TOOLCHAIN_FILE={vcpkg / 'scripts/buildsystems/vcpkg.cmake'}",
             f"-DVCPKG_TARGET_TRIPLET={TRIPLET}", "-DVCPKG_MANIFEST_MODE=OFF",
+            # Leptonica supports CMake 3.10; opt in to the runtime selection policy there as well.
+            "-DCMAKE_POLICY_DEFAULT_CMP0091=NEW",
             "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded$<$<CONFIG:Debug>:Debug>",
             f"-DCMAKE_INSTALL_PREFIX={install}",
             *[f"-D{name}={value}" for name, value in settings.items()])
