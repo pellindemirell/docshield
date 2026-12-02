@@ -172,6 +172,8 @@ def serve(root, no_browser):
         port = available_port()
         with tempfile.TemporaryFile() as startup_log, subprocess.Popen(
             [str(python), "-X", "utf8", "-m", "streamlit", "run", str(app),
+             # The embedded runtime uses a nonstandard package directory.
+             "--global.developmentMode", "false",
              "--server.address", ADDRESS, "--server.port", str(port),
              "--server.headless", "true", "--server.fileWatcherType", "none",
              "--server.enableCORS", "true", "--server.enableXsrfProtection", "true",
