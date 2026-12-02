@@ -10,7 +10,7 @@ Belge veya ekran görüntüsü paylaşırken kimlik, banka ve iletişim bilgiler
 
 PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adaylarını OCR ile bulur. Kutuları inceleyin, çizin, taşıyın veya boyutlandırın; onaydan sonra seçilen pikselleri opak siyaha dönüştüren yeni PNG indirin.
 
-**Sürüm adayı: v0.1.0; yeni OCR main ve canlı demoda.** [Public GitHub deposu](https://github.com/pellindemirell/veilnexa), [MIT lisansı](LICENSE). [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) açık kullanıcı onayıyla merge edildi. Aynı [canlı demo](https://veilnexa.streamlit.app/) yeni kaynak yüklendikten sonra iki temiz anonim Chromium oturumunda OCR, kutu düzenleme ve gerçek PNG indirme/piksel/metadata kontrolünü geçti. GitHub Release ve LinkedIn yayını ayrı onay bekler. [Güncel kabul tablosu](docs/POST-MERGE-VERIFICATION.md).
+**Sürüm adayı: v0.1.0; yeni OCR main ve canlı demoda.** [Public GitHub deposu](https://github.com/pellindemirell/veilnexa), [MIT lisansı](LICENSE). [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) açık kullanıcı onayıyla merge edildi. Aynı [canlı demo](https://veilnexa.streamlit.app/) yeni kaynak yüklendikten sonra iki temiz anonim Chromium oturumunda OCR, kutu düzenleme ve gerçek PNG indirme/piksel/metadata kontrolünü geçti. GitHub Release için temiz Windows x64 paket doğrulaması bekleniyor. LinkedIn taslakları yayımlanmadı. [Güncel kabul tablosu](docs/POST-MERGE-VERIFICATION.md).
 
 ![Veilnexa inceleme stüdyosu](assets/screenshots/02-review-editor.png)
 
@@ -27,6 +27,8 @@ PNG/JPEG içindeki T.C. kimlik, TR IBAN, Türkiye telefonu ve e-posta adayların
 OCR hazır Tesseract teknolojisidir; model eğitimi yapılmadı. Projeye özel geliştirilen kısımlar kural dedektörleri, token/koordinat eşlemesi, inceleme düzenleyicisi, redaksiyon ve doğrulamadır. Dış OCR API'si, GPU, LLM, hesap veya veri tabanı yoktur.
 
 Teknolojiler: Python, Streamlit Custom Components v2, Pillow, NumPy ve Tesseract/pytesseract; saf HTML/CSS/JavaScript SVG editörü. Doğrulama pytest ve gerçek Chromium/Playwright ile yapılır; benchmark bellek ölçümü psutil kullanır. Güncel OCR akışı yön kontrolü, seçilmiş üç geçiş (PSM6, sparse PSM11, yerel eşikleme), koşullu deskew/büyütme, çok satırlı eşleme ve kaynak koordinatlarında kutu füzyonu içerir. CLAHE ve geniş karakter düzeltmesi yalnız deney seçenekleridir, zorunlu akışta değildir.
+
+[Portföy ve paylaşım materyalleri](docs/marketing/README.md) · [Windows kullanım rehberi](docs/marketing/WINDOWS-KULLANIM.md) · [Teslim ve kabul durumu](docs/FINAL-DELIVERY-REPORT.md) · [Windows paketleme durumu](docs/WINDOWS-DESKTOP.md)
 
 ## İki çalışma modu
 
@@ -106,7 +108,7 @@ Tesseract PATH'te değilse önce ortam değişkenini tanımlayın. Portable orta
 
 [Ölçüm raporu](docs/EVALUATION.md) sabit 20 belgeli sentetik holdout'ta gerçek OCR sonuçlarını içerir; bunlar gerçek belge performansı değildir. Tür eşitliği ve union IoU ≥ 0.5 ile bire bir eşleme; precision/recall/F1, piksel kapsaması, fazla kapatılan alan ve p50/p95 süreleri raporlanır. Henüz doğrulanmamış uzak CI başarısı iddia edilmez.
 
-1 Aralık 2026 doğrulaması: **93 yerel test geçti** (gerçek OCR ve 3 Chromium E2E dahil). [Linux CI çalışması](https://github.com/pellindemirell/docshield/actions/runs/46689330020) başarılı. Windows sentetik holdout: precision **%96,72**, recall **%81,94**, F1 **%88,72**, piksel kapsaması **%83,89**; **13 FN** ve **2 FP**. Bu rakamlar gerçek belge garantisi değildir; kalite grupları ve yanlış negatifler raporda yer alır.
+1 Aralık 2026 doğrulaması: **93 yerel test geçti** (gerçek OCR ve 3 Chromium E2E dahil). [Linux CI çalışması](https://github.com/pellindemirell/veilnexa/actions/runs/46689330020) başarılı. Windows sentetik holdout: precision **%96,72**, recall **%81,94**, F1 **%88,72**, piksel kapsaması **%83,89**; **13 FN** ve **2 FP**. Bu rakamlar gerçek belge garantisi değildir; kalite grupları ve yanlış negatifler raporda yer alır.
 
 2 Aralık aday kalite kapısı: **125 test geçti**, hata/başarısız/atlanan yok; mevcut93 ve32 yeni test. [Geliştirme deneyleri](docs/benchmarks/development-ablation-initial.md), [aday seçimi](docs/benchmarks/development-chosen.md), [veri protokolü](data/recall-v1/PROTOCOL.md). 36 geliştirme ve108 yeni değerlendirme belgesinin şablon aileleri ayrıldı ve hash'leri optimizasyondan önce kilitlendi. Geliştirme skorları bağımsız başarı olarak sunulmaz; eski20 belge ve docs/evaluation.json tarihsel baseline olarak korunur.
 

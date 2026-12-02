@@ -1,6 +1,18 @@
 # Veilnexa uygulama durumu
 
-**Onay sonrası güncel durum:** PR #14, d82d652 ile main’e merge edildi; mevcut Cloud yeni akışı yükledi ve anonim kabul tekrar geçti. Recall #13 tamamlanıp kapatıldı; #11 ortam farkı, #12 ayrı release/final lansman için açık. Aşağıdaki önceki kayıtlar kendi zamanlarına aittir. Güncel tablo: [POST-MERGE-VERIFICATION.md](POST-MERGE-VERIFICATION.md).
+## Güncel durum | 2 Aralık 2026
+
+- Public depo ve MIT lisansı korunuyor. Ana dal: `0f549604f594159f35664fb257ca86b21a1e3479`. Son işlevsel kaynak değişikliği, birleşen [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) ile `d82d652`; sonrasındaki doğrulama kaydı ve medya değişiklikleri ayrı kaydedildi.
+- [Canlı demo](https://veilnexa.streamlit.app/) sentetik örneklerle çalışır. Yeni OCR akışı mevcut adreste doğrulandı; gerçek belge yükleme yalnız yerel modda sunulur.
+- 108 bağımsız sentetik belgede precision/recall/F1 %100, hassas piksel kapsaması %99,90, referans P95 2,920 sn. Bu rakamlar gerçek belge performansı garantisi değildir. [Ölçüm raporu](EVALUATION.md).
+- [Main Linux CI](https://github.com/pellindemirell/veilnexa/actions/runs/46756901181) başarılı. Dondurulmuş OCR kaynakları bu teslim çalışmasında değiştirilmedi.
+- [#11](https://github.com/pellindemirell/veilnexa/issues/11) ortam farkı için, [#12](https://github.com/pellindemirell/veilnexa/issues/12) yayın için açık. [#13](https://github.com/pellindemirell/veilnexa/issues/13) kapalı.
+- Windows ZIP temiz Windows x64 kabulünden geçmeden ve sürüm yayımlanmadan proje Completed olarak işaretlenmez. [Yayın kapıları](RELEASE.md) · [Teslim durumu](FINAL-DELIVERY-REPORT.md).
+
+## Tarihsel faz notları
+
+Aşağıdaki kayıtlar önceki tarihlerdeki durumu gösterir. Açık issue, yayın ve ortam bilgileri için yukarıdaki güncel bölümü kullanın.
+
 Hedef: v0.1.0. Tarih: 1 Aralık 2026. Yerel branch: `main`.
 
 **Güncel durum:** Public repo ve MIT korunur. Onaylı reboot sonrası mevcut main demosu Veilnexa markasıyla anonim işlevsel kontrolü geçti. Recall adayı ayrı branch'te; main merge, aday canlı güncelleme ve release/final lansman onay bekler. Cloud runtime farkı açıktır. Aşağıdaki P01–P12 tablosu ve önceki onay kayıtları tarihseldir; yeni görev kanıtları [LAUNCH-AUDIT.md](LAUNCH-AUDIT.md) içindedir.

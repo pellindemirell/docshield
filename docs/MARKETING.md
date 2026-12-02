@@ -1,5 +1,7 @@
 # Veilnexa — paylaşım materyalleri
 
+Güncel metinler, CV açıklaması, kullanım rehberi ve grafik: [portföy paketi](marketing/README.md). Aşağıdaki metinler önceki yayın hazırlığının kaydıdır.
+
 Durum: hazırlanmış taslaklar; LinkedIn'e gönderilmedi. Main merge ve mevcut Cloud güncellemesi açık onayla tamamlandı; nihai lansman/release ayrı onay bekler. Video, canlıya alınan aynı dondurulmuş akışın gerçek yerel kaydıdır.
 
 Marka: **Veilnexa** · **Privacy Beyond the Surface** · **Intelligent Sensitive Data Redaction Studio**.
