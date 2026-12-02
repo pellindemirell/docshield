@@ -1,0 +1,28 @@
+name: Windows packaging source checks
+
+on:
+  push:
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/desktop-source-checks.yml'
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/desktop-source-checks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  packaging-source:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Packaging source checks
+        run: |
+          python -m compileall -q desktop
+          python -m unittest discover -s desktop -v
