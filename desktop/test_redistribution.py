@@ -1,5 +1,6 @@
 import hashlib
 import io
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -9,6 +10,22 @@ import redistribution as notices
 
 
 class RuntimeNoticeTests(unittest.TestCase):
+    def test_inventory_rejects_missing_notices_and_hashes_present_notice(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            metadata = root / "example-1.0.dist-info"
+            metadata.mkdir()
+            (metadata / "METADATA").write_text("Name: example\nVersion: 1.0\nLicense-Expression: MIT\n", encoding="utf-8")
+            (metadata / "RECORD").write_text("example-1.0.dist-info/LICENSE,,\n", encoding="utf-8")
+            output = root / "inventory.json"
+            with self.assertRaisesRegex(RuntimeError, "No bundled license notice"):
+                notices.write_license_inventory(root, output)
+            license_file = metadata / "LICENSE"
+            license_file.write_bytes(b"upstream license")
+            notices.write_license_inventory(root, output)
+            record = json.loads(output.read_text(encoding="utf-8"))["distributions"][0]
+            self.assertEqual(record["notice_sha256"]["example-1.0.dist-info/LICENSE"], hashlib.sha256(license_file.read_bytes()).hexdigest())
+
     def test_fetch_notice_requires_expected_content(self):
         expected = hashlib.sha256(b"example").hexdigest()
         with patch.object(notices, "urlopen", return_value=io.BytesIO(b"example")):

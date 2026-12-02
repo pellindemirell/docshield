@@ -4,11 +4,22 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import build_ocr_vendor as vendor
 from build_ocr_vendor import LOCK_FILE, assert_x64_pe, parse_dlls
 
 
 class VendorRecipeTests(unittest.TestCase):
+    def test_generators_use_platform_only_for_visual_studio(self):
+        for generator in ("Visual Studio 17 2022", "NMake Makefiles"):
+            with self.subTest(generator=generator), patch.object(vendor.os, "environ", {"CMAKE_GENERATOR": generator}), patch.object(vendor, "command") as command:
+                vendor.configure(Path("src"), Path("build"), Path("install"), Path("vcpkg"), {})
+                configure = command.call_args_list[0].args
+                self.assertEqual(configure[1:3], ("-G", generator))
+                self.assertIn("-DCMAKE_BUILD_TYPE=Release", configure)
+                self.assertEqual("-A" in configure, generator.startswith("Visual Studio "))
+
     def test_pins_are_full_length_and_https(self):
         lock = json.loads(LOCK_FILE.read_text(encoding="utf-8"))
         for source in lock["sources"].values():

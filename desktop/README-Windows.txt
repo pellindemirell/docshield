@@ -19,3 +19,6 @@ Windows veya kurum güvenlik politikanız engelliyorsa çalıştırmayın.
 Python ve Python bağımlılıkları runtime/ içindedir. OCR bileşenlerinin
 bildirimleri ocr/licenses/ dizinindedir. BUILD.json kaynak commit ve paket
 girdisi bütünlüğünü, PYTHON-DEPENDENCIES.json Python paket envanterini belirtir.
+Ek native Python bildirimleri third-party/python/ altındadır. Paketlenen tüm
+bağımlılıklar kendi lisansını korur; THIRD-PARTY-TERMS.txt ve
+LICENSE-INVENTORY.json dosyalarını da okuyun ve yeniden dağıtımda koruyun.

@@ -30,6 +30,8 @@ Teknolojiler: Python, Streamlit Custom Components v2, Pillow, NumPy ve Tesseract
 
 [Portföy ve paylaşım materyalleri](docs/marketing/README.md) · [Windows kullanım rehberi](docs/marketing/WINDOWS-KULLANIM.md) · [Teslim ve kabul durumu](docs/FINAL-DELIVERY-REPORT.md) · [Windows paketleme durumu](docs/WINDOWS-DESKTOP.md)
 
+Windows dağıtım adayı ve SHA-256 yerelde üretildi; temiz Windows x64 kabulü geçmeden halka açık paket indirme bağlantısı yayımlanmaz. [Yeniden dağıtım lisans incelemesi](docs/WINDOWS-LICENSE-AUDIT.md) · [Cloud sürüm farkı ve iki profilin CI kanıtı](docs/CLOUD-RUNTIME-DECISION.md).
+
 ## İki çalışma modu
 
 | Mod | Girdi | Kullanım |
@@ -149,7 +151,7 @@ Görüntüler ve OCR metni global cache'e, uygulama loguna veya kullanıcı veri
 
 ## Yayın ve katkı
 
-Mevcut Streamlit uygulaması aynı repo/main/app.py bağlantısıyla korunuyor. Kullanıcı mevcut main için yeniden başlatmayı onayladı; marka düzeldi. Recall akışı onaylı PR #14 merge ve otomatik mevcut-uygulama güncellemesiyle main/canlıda; release ve final lansman ayrı onay bekler. Cloud loglarında Python3.14.10 ve platformun PyArrow26.0.1→24.0.0 değişikliği görüldü; yerel/CI3.13 ile tam ortam eşitliği iddia edilmez. Yeni deployment, URL veya görünürlük değişikliği yapılmadı. Ayrıntılar: [lansman denetimi](docs/LAUNCH-AUDIT.md), [yayın kapıları](docs/RELEASE.md).
+Mevcut Streamlit uygulaması aynı repo/main/app.py bağlantısıyla korunuyor. Kullanıcı mevcut main için yeniden başlatmayı onayladı; marka düzeldi. Recall akışı onaylı PR #14 merge ve otomatik mevcut-uygulama güncellemesiyle main/canlıda. Kullanıcı zorunlu kabul koşulları sağlandığında paketli release için otonom yayın yetkisi verdi; temiz Windows kabulü ve açık ortam koşulları bekleniyor. Cloud loglarında Python3.14.10 ve platformun PyArrow26.0.1→24.0.0 değişikliği görüldü. İki sürüm çifti CI'da ayrı ayrı test edildi; tam ortam eşitliği iddia edilmez. Yeni deployment, URL veya görünürlük değişikliği yapılmadı. Ayrıntılar: [Cloud kararı](docs/CLOUD-RUNTIME-DECISION.md), [yayın kapıları](docs/RELEASE.md).
 
 Bağımlılık/font lisansları proje lisansından ayrıdır. Noto Sans, OFL-1.1 ile kendi lisans metniyle birlikte dağıtılır. Proje kaynak kodu MIT lisanslıdır; mevcut LICENSE ve tarihsel telif satırı korundu. [Üçüncü taraf bileşenler](docs/THIRD-PARTY.md).
 

@@ -19,3 +19,5 @@ Noto Sans Regular, SIL OFL-1.1; fontla birlikte tam lisans `assets/fonts/OFL.txt
 Transitif paketlerin tam sürümleri constraints.txt içinde sabitlenir. Public release öncesinde dağıtım şartları tekrar incelenmeli; bu envanter hukuki uygunluk garantisi değildir.
 
 NumPy/psutil bilgileri kurulu dağıtım metadata'sından doğrulandı. Video üretimindeki portable FFmpeg yalnız yerel `.tools` altında kullanıldı; uygulama bağımlılığı veya dağıtılan yürütülebilir değildir. MIT proje lisansı ve Noto OFL metni değiştirilmedi.
+
+Windows dağıtım adayı ayrı, sabit kaynaklardan Tesseract **5.5.5** ve Leptonica **1.87.0** kullanır; geliştirici araçlarının yukarıdaki tarihsel 5.5.3 kaydıyla karıştırılmaz. Gerçek 35 runtime wheel’i, ek Python native bildirimleri, frontend EPL kaynak erişimi ve yeniden dağıtım koşulları: [Windows lisans incelemesi](WINDOWS-LICENSE-AUDIT.md) ve [pakete özgü lisans envanteri](benchmarks/windows-runtime-license-inventory.json). FFmpeg/Git/pytest/Playwright son kullanıcı ZIP’ine dahil edilmedi.

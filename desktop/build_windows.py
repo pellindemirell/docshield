@@ -15,7 +15,7 @@ import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from redistribution import add_runtime_notices
+from redistribution import add_python_notices, add_runtime_notices, write_license_inventory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,6 +161,9 @@ def package(args) -> None:
             "--report", str(root / "PYTHON-DEPENDENCIES.json"), "-r", str(ROOT / "requirements.txt"),
             cwd=scratch)
         add_runtime_notices(runtime / "packages", root / "third-party")
+        add_python_notices(root / "third-party")
+        shutil.copyfile(ROOT / "desktop/THIRD-PARTY-TERMS.txt", root / "THIRD-PARTY-TERMS.txt")
+        write_license_inventory(runtime / "packages", root / "LICENSE-INVENTORY.json")
         copy_tracked(app)
         shutil.copyfile(ROOT / "LICENSE", root / "LICENSE.txt")
         shutil.copyfile(ROOT / "desktop/README-Windows.txt", root / "README-Windows.txt")

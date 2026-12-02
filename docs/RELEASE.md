@@ -1,15 +1,20 @@
 # Veilnexa v0.1.0 yayın kapıları
 
-**Durum: canlı demo doğrulandı; doğrulanmış Windows paketi ve GitHub Release henüz yok.** [Public repo](https://github.com/pellindemirell/veilnexa), [mevcut demo](https://veilnexa.streamlit.app/), MIT lisansı ve Git geçmişi korunur.
+**Durum: Windows adayı yerelde üretildi ve geliştirici EXE kabulü geçti; temiz Windows kabulü ve GitHub Release bekliyor.** [Public repo](https://github.com/pellindemirell/veilnexa), [mevcut demo](https://veilnexa.streamlit.app/), MIT lisansı ve Git geçmişi korunur.
 
 | Kontrol | Durum | Kanıt |
 |---|---|---|
 | Marka ve doğrulanmış kaynak | PASS | `d82d652` [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) ile main'e alındı; [son main CI](https://github.com/pellindemirell/veilnexa/actions/runs/46756901181) geçti. |
 | Anonim canlı kabul | PASS | [İşlevsel kabul kaydı](POST-MERGE-VERIFICATION.md): HTTPS, 5 sentetik örnek, tur+eng OCR, kutu düzenleme, onay ve gerçek PNG çıktısı. |
+| Cloud profili uyumluluğu | PASS | [İki gerçek sürüm çiftiyle 126’şar test](CLOUD-RUNTIME-DECISION.md). |
 | Cloud ile yerel/CI ortam eşitliği | BLOCKED | Cloud Python 3.14.10 ve PyArrow 24.0.0, yerel/CI Python 3.13 ve PyArrow 26.0.1. Mevcut demo işlevsel; ortamın aynı olduğu iddia edilmez. |
-| Windows x64 paketi | BLOCKED | Python, Git ve Tesseract önceden bulunmayan temiz Windows x64 ortamında ZIP ve iş akışı doğrulanmalı. |
+| Windows ZIP/SHA ve bildirimler | PASS | [Gerçek paket kimliği, lisanslar ve bütünlük kanıtı](FINAL-DELIVERY-REPORT.md). |
+| Geliştirici Windows / gerçek EXE | PASS | Aynı ZIP’ten PNG/JPEG OCR, düzenleme, onay, tam PNG piksel/metadata, indirme ve kapanış; Edge. |
+| Temiz Windows x64 | BLOCKED | Python/Git/Tesseract önceden bulunmayan erişilebilir temiz konuğun ve varsayılan tarayıcı kabulünün kanıtı yok. |
 | v0.1.0 tag, GitHub Release ve indirme | BLOCKED | Doğrulanmış paket ve SHA-256 olmadan yayımlanmaz. Repo görünürlüğü değişmez. |
 | Portföy materyalleri | PASS | [Tanıtım paketi](marketing/README.md), [sürüm notu taslağı](RELEASE-NOTES-v0.1.0.md), üç gerçek ekran, kapak ve 43,92 saniyelik gerçek akış videosu. LinkedIn'de hiçbir gönderi yayımlanmadı. |
+
+Kullanıcı bütün zorunlu koşullardan sonra otonom yayın yetkisi verdi; yeni onay beklenmiyor. Koşul engelleri onay engeli olarak gösterilmez. Windows runtime’ının ayrı 20 bilinen belge ölçümünde 2 FN ve P95 3,252 sn bulundu; bu sınır ve yeni motorun eski 108 belgelik sonuçlarla aynı olmadığı sürüm notlarında korunmalı.
 
 ## Canlı uygulamayı koruma
 

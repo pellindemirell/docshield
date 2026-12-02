@@ -1,4 +1,6 @@
-# Veilnexa — onay sonrası güncel kabul raporu
+# Veilnexa — onay sonrası tarihsel kabul raporu
+
+2 Aralık 2026 teslim devamı: kullanıcı zorunlu kapılar sağlanınca otonom Release yetkisi verdi; artık yeni onay beklenmiyor. Aşağıdaki eski yayın/onay durumları tarihsel kayıttır. Windows paketi, yeni CI uyumluluk kanıtı ve güncel engeller için [nihai teslim raporunu](FINAL-DELIVERY-REPORT.md) esas alın.
 
 2 Aralık 2026. Kullanıcı PR #14 main merge ve aynı Cloud uygulamasının otomatik güncellemesini açıkça onayladı. [PR #14](https://github.com/pellindemirell/veilnexa/pull/14) **d82d6529ff0d367ce470c75e9e3c6bf81d4329f7** merge commit'iyle birleştirildi; 13 geliştirme/faz commit'i ve önceki geçmiş aynen korundu. Yerel main fast-forward ile origin/main'e eşitlendi. Uygulama/repo/branch silinmedi, URL ve Public görünürlük aynı.
 

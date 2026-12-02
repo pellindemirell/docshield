@@ -2,6 +2,8 @@
 
 Sadece denemek için [canlı demoyu](https://veilnexa.streamlit.app/) açıp kurgusal bir görsel seçin. Kişisel belgeleri yalnızca kendi bilgisayarınızda çalışan yerel modda açın.
 
+Taşınabilir Windows ZIP adayı henüz temiz Windows x64 kabulünden geçmediği için yayımlanmış paket indirme bağlantısı yok. [Güncel teslim durumu](../FINAL-DELIVERY-REPORT.md) ve [lisans incelemesi](../WINDOWS-LICENSE-AUDIT.md) bu kapıyı izler. Aşağıdaki kaynak ZIP'i, bağımsız EXE paketi değildir.
+
 ## Kaynak kodla kurulum
 
 Bu yöntem Python ve Tesseract kurulumu gerektirir; kurulum gerektirmeyen bağımsız bir Windows paketi değildir. Geliştirme ortamında doğrulanan sürümler ve sorun giderme adımları için [ana kurulum kılavuzuna](../../README.md#windows--powershell-kurulumu) bakın.

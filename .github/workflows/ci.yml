@@ -10,6 +10,10 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14.10"]
     timeout-minutes: 15
     env:
       DOCSHIELD_MODE: demo
@@ -18,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: |
             requirements.txt
@@ -35,6 +39,17 @@ jobs:
           python -m pip install -r requirements-dev.txt
           python -m pip check
           python -m playwright install --with-deps chromium
+      - name: Match the existing Community Cloud dependency profile
+        if: matrix.python-version == '3.14.10'
+        run: |
+          python -m pip install --only-binary=:all: --no-deps pyarrow==24.0.0
+          python -m pip check
+      - name: Record and assert the tested runtime profile
+        env:
+          EXPECTED_ARROW: ${{ matrix.python-version == '3.14.10' && '24.0.0' || '26.0.1' }}
+        run: |
+          mkdir -p artifacts
+          python -c 'import importlib.metadata as m, json, os, platform; r={"python":platform.python_version(),"streamlit":m.version("streamlit"),"pyarrow":m.version("pyarrow")}; assert r["pyarrow"]==os.environ["EXPECTED_ARROW"]; print(json.dumps(r))' | tee artifacts/runtime-profile.json
       - name: Compile smoke check
         run: python -m compileall -q app.py src scripts
       - name: Unit, real OCR and browser E2E
@@ -45,6 +60,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: synthetic-test-results
+          name: synthetic-test-results-${{ matrix.python-version }}
           path: artifacts/
           retention-days: 7

@@ -2,7 +2,7 @@
 
 Güncel metinler, CV açıklaması, kullanım rehberi ve grafik: [portföy paketi](marketing/README.md). Aşağıdaki metinler önceki yayın hazırlığının kaydıdır.
 
-Durum: hazırlanmış taslaklar; LinkedIn'e gönderilmedi. Main merge ve mevcut Cloud güncellemesi açık onayla tamamlandı; nihai lansman/release ayrı onay bekler. Video, canlıya alınan aynı dondurulmuş akışın gerçek yerel kaydıdır.
+Durum: hazırlanmış taslaklar; LinkedIn'e gönderilmedi. Main merge ve mevcut Cloud güncellemesi açık onayla tamamlandı; kullanıcı zorunlu kapılardan sonra otonom Release yetkisi verdi; temiz Windows ve açık ortam koşulları beklenir. Video, canlıya alınan aynı dondurulmuş akışın gerçek yerel kaydıdır.
 
 Marka: **Veilnexa** · **Privacy Beyond the Surface** · **Intelligent Sensitive Data Redaction Studio**.
 
@@ -18,7 +18,7 @@ Optimizasyondan önce sabitlenen 108 bağımsız sentetik belgede eski pipeline 
 
 Gerçek ürün akışı videoda. Kod ve benchmark: https://github.com/pellindemirell/veilnexa
 
-Canlı demo: https://veilnexa.streamlit.app/ — yalnız kurgusal örnekler. Yeni akış main ve canlıda doğrulandı; GitHub Release/final lansman onayı ayrıca bekleniyor.
+Canlı demo: https://veilnexa.streamlit.app/ — yalnız kurgusal örnekler. Yeni akış main ve canlıda doğrulandı; GitHub Release temiz Windows kabulü ve açık ortam koşulları nedeniyle bekliyor.
 
 #Python #OpenSource #DataPrivacy #ComputerVision
 
@@ -34,10 +34,12 @@ On 108 independent synthetic documents frozen before optimization, the baseline 
 
 The video shows the actual local application with the same frozen pipeline now deployed. Code and benchmark: https://github.com/pellindemirell/veilnexa
 
-Live demo: https://veilnexa.streamlit.app/ — fictional examples only. The new pipeline was merged and verified live with approval. GitHub Release/final launch approval remains separate.
+Live demo: https://veilnexa.streamlit.app/ — fictional examples only. The new pipeline was merged and verified live with approval. The GitHub release awaits clean Windows acceptance and the unresolved environment gate.
 
 #Python #OpenSource #DataPrivacy #ComputerVision
 
 ## Kullanım
 
 Üç gerçek ekran: assets/screenshots. Aynı 1200×630 sosyal şablon: assets/social-preview.png. Gerçek video ve altyazı: assets/promo/veilnexa-demo.mp4 ve veilnexa-demo.tr.srt. Videodaki benchmark ayrı kilitli 108 değerlendirme belgesine aittir; eski 20 belgenin tarihsel metrikleriyle karıştırılmaz. Yayın sonrası metin ancak gerçekten onaylı sürüm canlıda tekrar doğrulandığında güncellenir; yayınlanmış release linki yokken link uydurulmaz.
+
+Windows paket adayı için ayrı 20 bilinen sentetik belge gözleminde 70 TP/0 FP/2 FN ve P95 3,252 sn ölçüldü; bu rakamlar yukarıdaki tarihsel 108 belgelik Windows/Tesseract5.5.3 sonucunun yerine geçmez. Paket Tesseract5.5.5 kullanır ve 108 belgede yeniden ölçülmedi. Doğrulanmış doğrudan indirme linki henüz yok. [Güncel teslim durumu](FINAL-DELIVERY-REPORT.md).
