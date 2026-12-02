@@ -24,6 +24,16 @@ Başlatıcı kendi dizinini bulur, alt sürece yalnız paketli OCR motorunu ve d
 
 Lisans kanıtı olmadan bir OCR girdisini alıp yayımlamayın. Python paket bilgileri `PYTHON-DEPENDENCIES.json` ve wheel `*.dist-info` içinde; CPython ve PyInstaller bildirimleri paket içinde; OCR lisansları `ocr/licenses/` içinde. Bunları ve gömülü yerel kütüphaneleri yayın öncesi tek envanter olarak gözden geçirin.
 
+## Sabit kaynaklardan minimum OCR adayı
+
+Önerilen aday [Tesseract 5.5.5](https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.5). Bu sürümün imzalı upstream etiketi daha eski OCR motorunda bulunan güvenlik sorunları için düzeltmeler içerir. `desktop/ocr_vendor_lock.json` kaynak commit’lerini ve gerçekten indirilen dosyaların SHA-256 değerlerini kaydeder. İngilizce ve Türkçe modeller upstream tessdata_fast 4.1.0 commit’inden alınır; resmi MSYS2 paketlerinden çıkarılan model baytlarıyla da eşleşmiştir. CPython x64 gömülü ZIP’i Python.org üzerinden alınır ve aynı kilit dosyasında doğrulanır. SHA-256 değeri bağımsız bir imza doğrulamasının yerini tutmaz.
+
+`desktop/build_ocr_vendor.py` yerel Visual Studio derleyicisi ile yalnız PNG ve zlib destekli statik Leptonica ve Tesseract üretir. JPEG/kaynak görüntü dosyası Tesseract’a doğrudan verilmez: `src/image_io.py` kabul edilen PNG/JPEG verisini yeni bir temiz RGB Pillow nesnesine dönüştürür, [pytesseract 0.3.13](https://github.com/madmaze/pytesseract/blob/v0.3.13/pytesseract/pytesseract.py) biçim etiketi olmayan bu nesneyi PNG geçici dosyasına yazar. Uygulama ileride özgün yol veya JPEG biçimi taşıyan bir nesne göndermeye başlarsa minimum vendor profili yeniden değerlendirilmelidir.
+
+Varsayılan MSYS2 UCRT64 5.5.5 paketi doğrulanabilir bir taşıma adayı olsa da, PE incelemesinde libtiff/JBIG-KIT, libiconv ve ağ/arşiv yığını gibi geniş bir bağımlılık ve lisans zinciri görülmüştür. Minimum kaynak tarifi bu zinciri başlangıçtan kaldırır; derleme sonrası dumpbin sonucu beklenmedik sistem dışı DLL veya WS2_32 ithalatında durur. Leptonica, Tesseract ve dil modelleri için lisanslar, libpng/zlib için vcpkg copyright ve SPDX dosyaları pakete eklenir. Bir envanterin hazırlanması lisans ve yeniden dağıtım kararının yerini tutmaz.
+
+`Windows OCR candidate (not a release)` GitHub Actions denemesi yalnız aynı repo PR’larında veya manuel çalıştırılır. Arşivi Windows test makinesinde geçici olarak oluşturur; çıkarılmış EXE üzerinden hem PNG hem JPEG ile OCR, kutu düzenleme, piksel/metadata ve kapanış testlerini çalıştırır. Yalnız metin ve hash kanıtı saklanır, çalıştırılabilir dosya/ZIP yayımlanmaz. GitHub'ın hazır Windows makinesi temiz son kullanıcı ortamı veya bağımsız Windows kabulü değildir. Yeni OCR motorunda sentetik regresyon ve performans ayrıca ölçülür; eski motorun metrikleri bu sürüme kopyalanmaz ve kilitli eval seti yeniden ayar yapmak için kullanılmaz.
+
 ## Derleme
 
 Temiz, commit edilmiş checkout kullanın. Hazırlanan OCR ve Python ZIP'leri ile çıktı klasörünü checkout dışında tutun. PowerShell:
