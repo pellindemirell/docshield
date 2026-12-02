@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -69,7 +70,9 @@ def parse_dlls(dump):
 
 
 def configure(source, build, install, vcpkg, settings):
-    command("cmake", "-S", source, "-B", build, "-A", "x64",
+    generator = os.environ.get("CMAKE_GENERATOR", "Visual Studio 17 2022")
+    platform = ("-A", "x64") if generator.startswith("Visual Studio ") else ()
+    command("cmake", "-G", generator, "-S", source, "-B", build, *platform,
             f"-DCMAKE_TOOLCHAIN_FILE={vcpkg / 'scripts/buildsystems/vcpkg.cmake'}",
             f"-DVCPKG_TARGET_TRIPLET={TRIPLET}", "-DVCPKG_MANIFEST_MODE=OFF",
             # Leptonica supports CMake 3.10; opt in to the runtime selection policy there as well.

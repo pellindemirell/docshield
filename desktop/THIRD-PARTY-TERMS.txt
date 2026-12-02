@@ -1,0 +1,47 @@
+Veilnexa Windows distribution - third-party terms
+
+Veilnexa source is MIT licensed (LICENSE.txt). Each bundled dependency retains
+its own license. Retain the complete runtime, OCR, third-party notices and this
+file when redistributing the package. No upstream component is relicensed MIT.
+
+Python 3.13.14: runtime/LICENSE.txt contains the PSF and historical licenses
+and the "Additional Conditions for this Windows binary build". The original
+binary is unmodified; only its import search path is configured for this app.
+Further CPython/stdlib/native notices are in third-party/python/. SQLite is
+public domain (https://www.sqlite.org/copyright.html); XZ's bundled liblzma is
+public domain per xz-COPYING.txt. XZ command-line tools are not included.
+
+Microsoft Distributable Code is present in Python/compiled Windows components.
+By copying, distributing or using that code you agree to its conditions in
+runtime/LICENSE.txt. Preserve copyright, trademark and patent notices. Do not
+use Microsoft's trademarks to suggest origin or endorsement; redistribute it
+only for Microsoft operating systems/runtime/application platforms; do not
+include it in malicious, deceptive or unlawful programs. These restrictions
+apply to Microsoft Distributable Code, not to Veilnexa's MIT source or Python
+programs. No Microsoft debug redistributables or Windows system DLLs are copied.
+
+Tesseract and eng/tur models: Apache-2.0. Leptonica: BSD-2-Clause. libpng and
+zlib: their permissive licenses. Complete notices and pinned source provenance
+are in ocr/licenses/, ocr/vendor-lock.json and ocr/vendor-inventory.json.
+
+PyInstaller 6.16.0's unmodified bootloader is used under its GPL exception;
+the generated application can retain its own license. Notices: third-party/.
+
+Pillow and its bundled codecs retain the notices in
+runtime/packages/pillow-13.0.0.dist-info/licenses/LICENSE. We select the FreeType
+License (FTL) option, rather than its alternative GPL option:
+Portions of this software are copyright (c) 1996-2026 The FreeType Project
+(https://freetype.org). All rights reserved.
+This product includes libjpeg-turbo, libpng/zlib-ng, libtiff, libwebp, libavif,
+OpenJPEG, Little CMS and Brotli as documented in Pillow's complete notice file.
+
+NumPy's bundled numerical libraries and Arrow's native libraries retain their
+complete notices under their *.dist-info/licenses directories. See also
+LICENSE-INVENTORY.json and PYTHON-DEPENDENCIES.json for exact wheel versions,
+notice hashes, download origins and wheel hashes. These inventories establish
+provenance; they do not replace the actual license texts.
+
+Streamlit and its frontend notices: third-party/streamlit/. certifi's unmodified
+MPL-2.0 component and corresponding versioned source location/hash:
+third-party/certifi/SOURCE.txt and its runtime wheel license. Other runtime
+wheel notices remain in runtime/packages/*dist-info/.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from importlib.metadata import distributions
 from pathlib import Path
 from urllib.request import urlopen
@@ -22,12 +23,57 @@ _CERTIFI_SHA256 = "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588
 _MAX_NOTICE_BYTES = 2 * 1024 * 1024
 
 
-def fetch_notice(name: str, expected: str) -> bytes:
-    with urlopen(f"{_STREAMLIT_RAW}/{name}", timeout=30) as response:
+def fetch_verified(url: str, expected: str) -> bytes:
+    with urlopen(url, timeout=30) as response:
         data = response.read(_MAX_NOTICE_BYTES + 1)
     if len(data) > _MAX_NOTICE_BYTES or hashlib.sha256(data).hexdigest() != expected:
-        raise RuntimeError(f"Upstream Streamlit notice verification failed: {name}")
+        raise RuntimeError(f"Upstream notice verification failed: {url}")
     return data
+
+
+def fetch_notice(name: str, expected: str) -> bytes:
+    return fetch_verified(f"{_STREAMLIT_RAW}/{name}", expected)
+
+
+def add_python_notices(destination: Path) -> None:
+    lock = json.loads(Path(__file__).with_name("python_native_notices.json").read_text(encoding="utf-8"))
+    python_dir = destination / "python"
+    python_dir.mkdir(parents=True)
+    for entry in lock["notices"]:
+        (python_dir / entry["file"]).write_bytes(fetch_verified(entry["url"], entry["sha256"]))
+    (python_dir / "SOURCES.json").write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8")
+
+
+def write_license_inventory(packages: Path, destination: Path) -> None:
+    records = []
+    for dist in sorted(distributions(path=[str(packages)]), key=lambda item: item.metadata["Name"].lower()):
+        name = dist.metadata["Name"]
+        notices = {}
+        for entry in dist.files or ():
+            if ".dist-info" not in str(entry) or not (
+                any(part.lower() == "licenses" for part in entry.parts)
+                or entry.name.lower().startswith(("license", "copying", "notice", "authors"))
+            ):
+                continue
+            source = dist.locate_file(entry)
+            if source.is_file():
+                notices[str(entry)] = hashlib.sha256(source.read_bytes()).hexdigest()
+        if name.lower() == "streamlit":
+            for file, checksum in STREAMLIT_NOTICES.items():
+                notices[f"third-party/streamlit/{file}"] = checksum
+        if not notices:
+            raise RuntimeError(f"No bundled license notice found for {name} {dist.version}")
+        records.append({
+            "name": name, "version": dist.version,
+            "license_expression": dist.metadata.get("License-Expression"),
+            "license_metadata": dist.metadata.get("License"),
+            "license_classifiers": [value for value in dist.metadata.get_all("Classifier", []) if value.startswith("License ::")],
+            "notice_sha256": notices,
+        })
+    destination.write_text(json.dumps({
+        "scope": "Installed runtime wheel notices; presence and hashes, not an automatic legal approval",
+        "distributions": records,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def add_runtime_notices(packages: Path, destination: Path) -> None:

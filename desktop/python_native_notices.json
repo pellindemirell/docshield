@@ -1,0 +1,35 @@
+{
+  "python_version": "3.13.14",
+  "notices": [
+    {
+      "file": "CPython-3.13.14-license.rst",
+      "url": "https://raw.githubusercontent.com/python/cpython/fd17997c3866d61e0e7bd8201b1d8f35b40a40bd/Doc/license.rst",
+      "sha256": "62f2c9c2c75d511170eb464ad5f83b78cc1f37eb2eb49c2846c9aa6c4557ee99"
+    },
+    {
+      "file": "expat-COPYING.txt",
+      "url": "https://raw.githubusercontent.com/python/cpython/fd17997c3866d61e0e7bd8201b1d8f35b40a40bd/Modules/expat/COPYING",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87"
+    },
+    {
+      "file": "openssl-LICENSE.txt.txt",
+      "url": "https://raw.githubusercontent.com/python/cpython-source-deps/460451a0bb19cdbf0ab1add4de1420d143995467/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+    },
+    {
+      "file": "zlib-LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/python/cpython-source-deps/4dc98e1909830e2bdc2a9cc2236e3c5d5037335b/LICENSE",
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+    },
+    {
+      "file": "xz-COPYING.txt",
+      "url": "https://raw.githubusercontent.com/python/cpython-source-deps/c6bc0c612605622aaef101a33a751f9de2ecc193/COPYING",
+      "sha256": "bcb02973ef6e87ea73d331b3a80df7748407f17efdb784b61b47e0e610d3bb5c"
+    },
+    {
+      "file": "mpdecimal-COPYRIGHT.txt",
+      "url": "https://raw.githubusercontent.com/python/cpython-source-deps/48316ec025c1ebe500854c332be0a12c640c7301/COPYRIGHT.txt",
+      "sha256": "2713324211652ce4a60e6e21e54f9dc3004299e591b0933a352f1a89c5fb53c2"
+    }
+  ]
+}
