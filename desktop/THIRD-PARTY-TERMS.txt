@@ -40,6 +40,14 @@ complete notices under their *.dist-info/licenses directories. See also
 LICENSE-INVENTORY.json and PYTHON-DEPENDENCIES.json for exact wheel versions,
 notice hashes, download origins and wheel hashes. These inventories establish
 provenance; they do not replace the actual license texts.
+NumPy's GCC runtime is distributed with GCC Runtime Library Exception 3.1;
+the unmodified wheel includes both that exception and the GPL text.
+For any bundled legacy OpenSSL/SSLeay code covered by Arrow's notices:
+This product includes software developed by the OpenSSL Project for use in
+the OpenSSL Toolkit (http://www.openssl.org/).
+This product includes cryptographic software written by Eric Young
+(eay@cryptsoft.com), and software written by Tim Hudson (tjh@cryptsoft.com).
+This software is based in part on the work of the Independent JPEG Group.
 
 Streamlit and its frontend notices: third-party/streamlit/. certifi's unmodified
 MPL-2.0 component and corresponding versioned source location/hash:

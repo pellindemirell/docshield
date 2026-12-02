@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
 from importlib.metadata import distributions
 from pathlib import Path
@@ -45,6 +46,7 @@ def add_python_notices(destination: Path) -> None:
 
 
 def write_license_inventory(packages: Path, destination: Path) -> None:
+    importlib.invalidate_caches()
     records = []
     for dist in sorted(distributions(path=[str(packages)]), key=lambda item: item.metadata["Name"].lower()):
         name = dist.metadata["Name"]
@@ -77,6 +79,8 @@ def write_license_inventory(packages: Path, destination: Path) -> None:
 
 
 def add_runtime_notices(packages: Path, destination: Path) -> None:
+    # The target can have been populated since the previous metadata lookup.
+    importlib.invalidate_caches()
     versions = {dist.metadata["Name"].lower(): dist.version for dist in distributions(path=[str(packages)])}
     for name, version in PACKAGE_VERSIONS.items():
         if versions.get(name) != version:

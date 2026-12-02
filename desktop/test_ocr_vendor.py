@@ -17,6 +17,7 @@ class VendorRecipeTests(unittest.TestCase):
                 vendor.configure(Path("src"), Path("build"), Path("install"), Path("vcpkg"), {})
                 configure = command.call_args_list[0].args
                 self.assertEqual(configure[1:3], ("-G", generator))
+                self.assertIn("-DCMAKE_BUILD_TYPE=Release", configure)
                 self.assertEqual("-A" in configure, generator.startswith("Visual Studio "))
 
     def test_pins_are_full_length_and_https(self):
