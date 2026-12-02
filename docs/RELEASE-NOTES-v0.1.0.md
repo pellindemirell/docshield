@@ -1,6 +1,6 @@
 # Veilnexa v0.1.0 — prepared release notes
 
-**READY as a review draft; NOT PUBLISHED.** No tag or GitHub Release was created. PR #14 was merged with explicit approval as d82d652, preserving all13 phase commits. The same live app now runs the frozen pipeline and passed renewed anonymous checks. Release/tag publication still needs separate approval.
+**READY as a review draft; NOT PUBLISHED.** No tag or GitHub Release was created. PR #14 was merged with explicit approval as d82d652, preserving all13 phase commits. The same live app now runs the frozen pipeline and passed renewed anonymous checks. Final publication is gated on verified Windows x64 acceptance and release assets.
 
 Privacy Beyond the Surface · Intelligent Sensitive Data Redaction Studio.
 
@@ -40,11 +40,11 @@ All results are limited synthetic measurements with one font family and a small 
 
 Cloud currently uses Python3.14.10 and overrides pinned PyArrow26.0.1 with24.0.0; local/CI use3.13. Full environment synchronization is unresolved. The existing app was preserved; no delete/redeploy was performed.
 
-## Approval gates
+## Publication gates
 
 - Main merge and existing-app update were approved and completed; renewed live acceptance passed.
 - Recheck live acceptance after any candidate deployment.
 - Resolve or explicitly decide the Cloud runtime/dependency discrepancy.
-- Create v0.1.0 tag/release only after separate approval; publish LinkedIn material only after final launch approval.
+- Build and accept the Windows x64 ZIP on a clean test host, then publish v0.1.0 with the verified ZIP and SHA-256. There is no portable download link yet. Do not publish the LinkedIn drafts on the account owner's behalf.
 
-License: [MIT](../LICENSE). [Turkish/English launch drafts](MARKETING.md), actual screenshots/social preview and the local candidate video accompany this draft.
+License: [MIT](../LICENSE). [Turkish/English launch drafts](marketing/README.md), actual screenshots/social preview and the local candidate video accompany this draft.

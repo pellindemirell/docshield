@@ -28,7 +28,7 @@ OCR hazır Tesseract teknolojisidir; model eğitimi yapılmadı. Projeye özel g
 
 Teknolojiler: Python, Streamlit Custom Components v2, Pillow, NumPy ve Tesseract/pytesseract; saf HTML/CSS/JavaScript SVG editörü. Doğrulama pytest ve gerçek Chromium/Playwright ile yapılır; benchmark bellek ölçümü psutil kullanır. Güncel OCR akışı yön kontrolü, seçilmiş üç geçiş (PSM6, sparse PSM11, yerel eşikleme), koşullu deskew/büyütme, çok satırlı eşleme ve kaynak koordinatlarında kutu füzyonu içerir. CLAHE ve geniş karakter düzeltmesi yalnız deney seçenekleridir, zorunlu akışta değildir.
 
-[Portföy ve paylaşım materyalleri](docs/marketing/README.md) · [Windows kullanım rehberi](docs/marketing/WINDOWS-KULLANIM.md) · [Teslim ve kabul durumu](docs/FINAL-DELIVERY-REPORT.md)
+[Portföy ve paylaşım materyalleri](docs/marketing/README.md) · [Windows kullanım rehberi](docs/marketing/WINDOWS-KULLANIM.md) · [Teslim ve kabul durumu](docs/FINAL-DELIVERY-REPORT.md) · [Windows paketleme durumu](docs/WINDOWS-DESKTOP.md)
 
 ## İki çalışma modu
 
