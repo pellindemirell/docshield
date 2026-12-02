@@ -102,9 +102,9 @@ def verify(package, fixture, browser_channel, input_format):
                         raise RuntimeError("Packaged launcher failed before readiness.")
                     continue
                 print(line, flush=True)
-                found = re.search(r"http://127\.0\.0\.1:\d+", line)
+                found = re.fullmatch(r"Veilnexa hazır: (http://127\.0\.0\.1:\d+)", line)
                 if found:
-                    ready = found.group(0)
+                    ready = found.group(1)
                     break
             assert ready is not None, "Packaged launcher did not report a loopback address."
             run_browser(ready, fixture.resolve(strict=True), browser_channel, input_format)
