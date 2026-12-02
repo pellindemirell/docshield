@@ -27,7 +27,7 @@ class DesktopTests(unittest.TestCase):
             self.assertNotIn("PYTHONPATH", env)
             self.assertEqual(env["DOCSHIELD_MODE"], "local")
             self.assertEqual(env["DOCSHIELD_TESSERACT_CMD"], str(ocr))
-            self.assertEqual((app.parent / env["TESSDATA_PREFIX"]).resolve(), tessdata)
+            self.assertEqual((app.parent / env["TESSDATA_PREFIX"]).resolve(), tessdata.resolve())
             self.assertEqual(launcher.ADDRESS, "127.0.0.1")
             with socket.socket() as occupied:
                 occupied.bind((launcher.ADDRESS, 0))
@@ -50,7 +50,11 @@ class DesktopTests(unittest.TestCase):
                 directory = Path(temp)
                 archive = directory / "fixture.zip"
                 with ZipFile(archive, "w") as z:
-                    z.writestr(name, "")
+                    z.writestr(name.replace(chr(92), "/"), "")
+                if chr(92) in name:
+                    # zipfile's writer may canonicalize separators; keep the fixture byte-exact.
+                    original = name.replace(chr(92), "/").encode("ascii")
+                    archive.write_bytes(archive.read_bytes().replace(original, name.encode("ascii")))
                 with self.assertRaises(ValueError):
                     builder.extract_vendor(archive, directory / "out")
 

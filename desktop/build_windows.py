@@ -41,7 +41,8 @@ def extract_vendor(archive: Path, target: Path) -> None:
     with ZipFile(archive) as source:
         seen = set()
         for member in source.infolist():
-            name = member.filename
+            # ZipInfo.filename normalizes Windows separators; validate the original entry name.
+            name = member.orig_filename
             raw_parts = name.rstrip("/").split("/")
             if (
                 not raw_parts
